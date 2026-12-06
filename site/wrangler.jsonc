@@ -1,0 +1,7 @@
+{
+  // Local workerd/Wrangler preview of the same files Sites deploys.
+  "name": "python-etl-course",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-29",
+  "assets": { "directory": "./public", "binding": "ASSETS" }
+}

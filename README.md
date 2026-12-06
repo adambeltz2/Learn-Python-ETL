@@ -1,0 +1,64 @@
+# Python for ETL — a hands-on course
+
+A beginner course that teaches Python by building a real, small ETL pipeline: read
+messy CSV files, clean them, load them into SQLite, then query the warehouse back to
+prove the load happened.
+
+**Read it here:** open [`index.html`](index.html) — the whole course is one
+self-contained page (no network, no fonts, no scripts from anywhere). Bookmarks and the
+contents menu work offline. It is also served at
+<https://adambeltz2.github.io/Learning-Python-ETL/> once GitHub Pages is switched on for
+this repo.
+
+Want it on a phone? Download [`etl-course.zip`](etl-course.zip), unzip it, and open
+`course.html` in the phone's browser.
+
+## What is in here
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | The course, as one self-contained page. **Generated — do not edit by hand.** |
+| `etl-course/` | The companion scripts the course walks through, plus the same `course.html` and a `README.md` with setup steps. |
+| `_build/md/` | The course text, one Markdown file per section. **This is the source of truth.** |
+| `_build/build.py` | Turns the Markdown into `index.html` and the site copies. |
+| `_build/build_all.sh` | Rebuild everything: page, zip, served copies. |
+| `site/` | Freebuff Sites deployment config (`worker.js`, `deploy.json`) for the preview URL below. |
+| `etl-course.zip` | The `etl-course/` folder as one download. |
+
+## Run the code
+
+    cd etl-course
+    python3 -m venv .venv
+    source .venv/bin/activate          # Windows: .venv\Scripts\activate
+    pip install -r requirements.txt
+
+    python make_data.py                        # writes data/raw/*.csv (20 messy rows)
+    python clean_orders.py                     # the pandas cleaning walk-through
+    python pipeline.py --run-date 2026-01-06   # the capstone pipeline
+    python query.py                            # reads the warehouse back with SQL
+    python -m pytest -q                        # the tests
+
+`pipeline.py` is safe to re-run — it upserts into `data/warehouse.db`, and checks its own
+load with a `SELECT COUNT(*)` after the upsert.
+
+## Editing the course
+
+The Markdown in `_build/md/` is the single source. `index.html`, `etl-course/course.html`
+and the site copies are all generated from it, so editing the HTML directly will be
+overwritten on the next build.
+
+    pip install markdown          # the only build dependency
+    ./_build/build_all.sh
+
+That script rebuilds the page, refreshes `etl-course.zip`, and copies both into
+`site/public/`. Code examples in the Markdown must stay byte-identical to the shipped
+scripts in `etl-course/` — the course says "type what you see", so a drift there is a bug.
+
+## Live copies
+
+- Preview (safe to share, not the final address): <https://python-for-etl-course-3cycpo-preview.freebuff.site>
+- Production Freebuff site: not published yet.
+
+## Licence
+
+Course text and code are free to use for your own learning.
