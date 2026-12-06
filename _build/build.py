@@ -15,7 +15,7 @@ ROOT = HERE.parent / "index.html"
 # The footer stamp on every copy of the page. Bump VERSION by hand when the
 # course changes in a way worth telling a reader about; the date is the day
 # the page was built, so a rebuilt page shows when it was rebuilt.
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 BUILD_DATE = date.today().isoformat()
 
 TABS = [
@@ -245,10 +245,10 @@ def build():
 
 <main class="wrap" id="top">
   <div class="hero">
-    <p class="eyebrow">Freebuff · offline edition</p>
+    <p class="eyebrow">Single-file edition</p>
     <h1>Python for ETL</h1>
     <p>a hands-on course for complete beginners</p>
-    <p class="byline">As of 2026-11-29 · Freebuff · single file, no network needed</p>
+    <p class="byline">As of 2026-11-29 · single file, no network needed</p>
   </div>
 
 {chr(10).join(sections)}

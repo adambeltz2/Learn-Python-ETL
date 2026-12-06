@@ -1,6 +1,6 @@
 # Python for ETL: from zero to a working pipeline
 
-*As of 2026-11-29 · Freebuff*
+*As of 2026-11-29*
 
 You have never written a line of code. Six weeks from now you can build a program that reads a folder of messy spreadsheets, cleans them, throws out the broken rows with a written reason, and loads the good ones into a database — safely, so that running it twice does not duplicate anything. That is the job. This course is the shortest honest path to it.
 
