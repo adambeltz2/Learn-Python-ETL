@@ -1,6 +1,7 @@
 """Build one self-contained, offline course.html from the Markdown sources."""
 
 import re
+from datetime import date
 from pathlib import Path
 
 import markdown
@@ -10,6 +11,12 @@ MD_DIR = HERE / "md"
 OUT = HERE.parent / "etl-course" / "course.html"
 SITE = HERE.parent / "site" / "public"
 ROOT = HERE.parent / "index.html"
+
+# The footer stamp on every copy of the page. Bump VERSION by hand when the
+# course changes in a way worth telling a reader about; the date is the day
+# the page was built, so a rebuilt page shows when it was rebuilt.
+VERSION = "1.0.0"
+BUILD_DATE = date.today().isoformat()
 
 TABS = [
     ("start", "Start here", "01_start.md"),
@@ -135,6 +142,7 @@ figure.fig figcaption{margin:.7rem 0 .2rem;font-size:.8rem;line-height:1.45;colo
 
 footer{margin-top:3.4rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
 footer p{margin:.4rem 0}
+footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 
 @media (max-width:520px){body{font-size:1rem}.wrap{padding:0 1rem 4rem}}
 @media print{.site-header{display:none}pre{white-space:pre-wrap;border:1px solid #ccc}
@@ -251,6 +259,7 @@ def build():
     <p>The companion scripts are in the same folder: <code>make_data.py</code>,
     <code>clean_orders.py</code>, <code>pipeline.py</code>, <code>query.py</code>,
     <code>test_pipeline.py</code>, <code>requirements.txt</code>.</p>
+    <p class="build-stamp">Version {VERSION} · built {BUILD_DATE}</p>
   </footer>
 </main>
 
