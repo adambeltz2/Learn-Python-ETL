@@ -52,6 +52,8 @@ details.contents>summary::before{content:"\2630  "}
 .hero h1{font-size:clamp(1.85rem,7vw,2.7rem);line-height:1.08;letter-spacing:-.022em;margin:0}
 .hero p{margin:.55rem 0 0;color:var(--muted)}
 .hero p.byline{font-size:.8rem;margin-top:.9rem}
+.hero p.zip-line{margin-top:1.1rem;font-size:.9rem}
+.hero p.zip-line a{font-weight:660}
 
 /* type */
 h1,h2,h3,h4{line-height:1.25;letter-spacing:-.012em;scroll-margin-top:4.6rem}
@@ -137,6 +139,7 @@ footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-
     <h1>Python for ETL</h1>
     <p>a hands-on course for complete beginners</p>
     <p class="byline">As of 2026-11-29 · single file, no network needed</p>
+    <p class="zip-line"><a href="https://adambeltz2.github.io/Learn-Python-ETL/etl-course.zip">Download the whole course as one zip</a> — this page, the scripts and the tests, to keep or read on a phone.</p>
   </div>
 
 <section class="tab" id="tab-start">
@@ -3609,10 +3612,11 @@ WHERE c.customer_id IS NULL;
   <footer>
     <p><strong>Python for ETL</strong> — everything on this page was run before it was written down
     (Python 3.12, pandas 3.1).</p>
-    <p>The companion scripts are in the same folder: <code>make_data.py</code>,
-    <code>clean_orders.py</code>, <code>pipeline.py</code>, <code>query.py</code>,
-    <code>test_pipeline.py</code>, <code>requirements.txt</code>.</p>
-    <p class="build-stamp">Version 1.0.1 · built 2026-12-06</p>
+    <p>The companion scripts are in the <code>etl-course</code> folder of the repo —
+    <code>make_data.py</code>, <code>clean_orders.py</code>, <code>pipeline.py</code>,
+    <code>query.py</code>, <code>test_pipeline.py</code>, <code>requirements.txt</code> —
+    and they sit beside <code>course.html</code> inside the zip.</p>
+    <p class="build-stamp">Version 1.0.2 · built 2026-12-07</p>
   </footer>
 </main>
 

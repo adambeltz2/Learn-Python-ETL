@@ -6,9 +6,8 @@ prove the load happened.
 
 **Read it here:** open [`index.html`](index.html) — the whole course is one
 self-contained page (no network, no fonts, no scripts from anywhere). Bookmarks and the
-contents menu work offline. It is also served at
-<https://adambeltz2.github.io/Learning-Python-ETL/> once GitHub Pages is switched on for
-this repo.
+contents menu work offline. It is also live at
+<https://adambeltz2.github.io/Learn-Python-ETL/>.
 
 Want it on a phone? Download [`etl-course.zip`](etl-course.zip), unzip it, and open
 `course.html` in the phone's browser.
