@@ -1,0 +1,51 @@
+name: Publish to GitHub Pages
+
+# Manual on purpose: this builds the page once and deploys that artifact, instead
+# of serving committed copies. It only works after the repository's
+# Settings → Pages → Source is set to "GitHub Actions" — until then, Pages serves
+# the committed index.html from main and this workflow would fail at deploy.
+#
+# Running it publishes whatever is on the branch it runs from. The verify
+# workflow still guards every push, so drift is caught before it gets here.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the page, the zip and the site folder
+        run: |
+          python -m pip install -r _build/requirements.txt
+          COURSE_BUILD_DATE="$(date -u +%F)" ./_build/build_all.sh
+          mkdir -p _site/etl-course
+          cp index.html _site/index.html
+          cp etl-course.zip _site/etl-course.zip
+          cp -r etl-course/. _site/etl-course/
+          rm -rf _site/etl-course/data _site/etl-course/__pycache__ _site/etl-course/.pytest_cache
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

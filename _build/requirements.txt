@@ -1,0 +1,3 @@
+# The only build dependency, pinned so a rebuild is byte-identical.
+# Installed by .github/workflows/verify.yml and by anyone editing the course.
+markdown==3.11.4

@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="A hands-on Python for ETL course for complete beginners. Self-contained, works offline.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Python for ETL — a hands-on course">
+<meta property="og:description" content="A hands-on Python for ETL course for complete beginners. Self-contained, works offline.">
+<meta property="og:url" content="https://adambeltz2.github.io/Learn-Python-ETL/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e5f'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-size='32' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EPy%3C/text%3E%3C/svg%3E">
 <title>Python for ETL — a hands-on course</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -111,6 +117,14 @@ figure.fig .arrowhead{fill:var(--muted)}
 figure.fig figcaption{margin:.7rem 0 .2rem;font-size:.8rem;line-height:1.45;color:var(--muted);text-align:center}
 @media (prefers-color-scheme:dark){figure.fig{background:#1a1e22}}
 
+/* map of the course */
+.map-list{list-style:none;padding:0;margin:1.2rem 0;columns:2;column-gap:2.2rem}
+.map-list>li{break-inside:avoid;margin:0 0 1rem}
+.map-list>li>a{font-weight:660;text-decoration:none}
+.map-list ul{list-style:none;padding-left:.75rem;margin:.25rem 0 0;border-left:2px solid var(--line)}
+.map-list ul a{font-size:.85rem;color:var(--muted);text-decoration:none}
+@media (max-width:640px){.map-list{columns:1}}
+
 footer{margin-top:3.4rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
 footer p{margin:.4rem 0}
 footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
@@ -127,7 +141,7 @@ footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-
     <details class="contents">
       <summary>Contents</summary>
       <nav class="nav-panel" aria-label="Contents">
-        <ol><li><a href="#tab-start">Start here</a><ul><li><a href="#what-etl-actually-means">What "ETL" actually means</a></li><li><a href="#what-you-will-be-able-to-do-at-the-end">What you will be able to do at the end</a></li><li><a href="#the-route">The route</a></li><li><a href="#setup-step-by-step">Setup, step by step</a></li><li><a href="#how-to-use-this-course">How to use this course</a></li><li><a href="#a-note-on-what-this-course-is-not">A note on what this course is not</a></li></ul></li><li><a href="#tab-basics">1 · Basics</a><ul><li><a href="#11-a-program-is-a-list-of-instructions">1.1 A program is a list of instructions</a></li><li><a href="#12-values-and-types">1.2 Values and types</a></li><li><a href="#13-variables">1.3 Variables</a></li><li><a href="#14-f-strings-how-you-will-build-every-message">1.4 f-strings: how you will build every message</a></li><li><a href="#15-strings-your-text-cleaning-toolkit">1.5 Strings: your text-cleaning toolkit</a></li><li><a href="#16-lists-an-ordered-pile-of-things">1.6 Lists: an ordered pile of things</a></li><li><a href="#17-dictionaries-one-record-with-named-fields">1.7 Dictionaries: one record, with named fields</a></li><li><a href="#18-a-list-of-dictionaries-is-a-table">1.8 A list of dictionaries is a table</a></li><li><a href="#19-if-elif-else">1.9 if, elif, else</a></li><li><a href="#110-loops">1.10 Loops</a></li><li><a href="#111-functions-named-reusable-steps">1.11 Functions: named, reusable steps</a></li><li><a href="#112-comprehensions-building-a-list-in-one-line">1.12 Comprehensions: building a list in one line</a></li><li><a href="#113-tallying-sorting-deduplicating">1.13 Tallying, sorting, deduplicating</a></li><li><a href="#114-putting-it-together-your-first-pure-python-cleaning-step">1.14 Putting it together: your first pure-Python cleaning step</a></li><li><a href="#115-libraries-the-code-you-did-not-write">1.15 Libraries: the code you did not write</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#errors-you-will-hit-in-week-one">Errors you will hit in week one</a></li></ul></li><li><a href="#tab-files">2 · Files</a><ul><li><a href="#21-where-your-program-thinks-it-is">2.1 Where your program thinks it is</a></li><li><a href="#22-pathlib-paths-as-objects">2.2 pathlib: paths as objects</a></li><li><a href="#23-reading-a-csv-with-the-standard-library">2.3 Reading a CSV with the standard library</a></li><li><a href="#24-writing-a-csv">2.4 Writing a CSV</a></li><li><a href="#25-json">2.5 JSON</a></li><li><a href="#26-try-except-handling-the-inevitable-bad-value">2.6 try / except: handling the inevitable bad value</a></li><li><a href="#27-raise-fail-loudly-at-the-boundary">2.7 raise: fail loudly at the boundary</a></li><li><a href="#28-logging-instead-of-print">2.8 logging instead of print</a></li><li><a href="#29-secrets-are-not-code">2.9 Secrets are not code</a></li><li><a href="#210-data-to-practise-on">2.10 Data to practise on</a></li><li><a href="#211-a-full-extract-and-write-script">2.11 A full extract-and-write script</a></li><li><a href="#212-exercises">2.12 Exercises</a></li><li><a href="#213-traps-that-will-actually-bite-you">2.13 Traps that will actually bite you</a></li></ul></li><li><a href="#tab-pandas">3 · pandas</a><ul><li><a href="#31-installing-and-importing">3.1 Installing and importing</a></li><li><a href="#32-series-and-dataframe">3.2 Series and DataFrame</a></li><li><a href="#33-reading-files">3.3 Reading files</a></li><li><a href="#34-selecting-and-filtering">3.4 Selecting and filtering</a></li><li><a href="#35-adding-and-changing-columns">3.5 Adding and changing columns</a></li><li><a href="#36-types-the-part-that-saves-you">3.6 Types: the part that saves you</a></li><li><a href="#37-text-operations-with-str">3.7 Text operations with .str</a></li><li><a href="#38-missing-values">3.8 Missing values</a></li><li><a href="#39-duplicates">3.9 Duplicates</a></li><li><a href="#310-joining-tables-merge">3.10 Joining tables (merge)</a></li><li><a href="#311-grouping-and-aggregating">3.11 Grouping and aggregating</a></li><li><a href="#312-sorting">3.12 Sorting</a></li><li><a href="#313-writing-results">3.13 Writing results</a></li><li><a href="#314-the-full-cleaning-script">3.14 The full cleaning script</a></li><li><a href="#315-parsing-dates-is-where-truth-goes-to-die">3.15 Parsing dates is where truth goes to die</a></li><li><a href="#316-pandas-3-what-changed-and-why-it-matters">3.16 pandas 3: what changed and why it matters</a></li><li><a href="#317-habits-that-keep-pandas-fast">3.17 Habits that keep pandas fast</a></li><li><a href="#318-exercises">3.18 Exercises</a></li><li><a href="#319-errors-you-will-hit">3.19 Errors you will hit</a></li></ul></li><li><a href="#tab-databases">4 · Databases</a><ul><li><a href="#41-why-not-just-write-another-csv">4.1 Why not just write another CSV?</a></li><li><a href="#42-sqlite-in-ten-lines">4.2 SQLite in ten lines</a></li><li><a href="#43-what-the-ddl-is-telling-you">4.3 What the DDL is telling you</a></li><li><a href="#44-inserting-many-rows">4.4 Inserting many rows</a></li><li><a href="#45-upsert-the-most-important-sql-you-will-write">4.5 Upsert: the most important SQL you will write</a></li><li><a href="#46-reading-data-back-with-pandas">4.6 Reading data back with pandas</a></li><li><a href="#47-parameterised-queries-always">4.7 Parameterised queries, always</a></li><li><a href="#48-incremental-loads-the-watermark">4.8 Incremental loads: the watermark</a></li><li><a href="#49-connections-transactions-and-closing">4.9 Connections, transactions, and closing</a></li><li><a href="#410-a-lesson-i-learned-the-hard-way-while-writing-this">4.10 A lesson I learned the hard way while writing this</a></li><li><a href="#411-indexes-briefly">4.11 Indexes, briefly</a></li><li><a href="#412-the-sql-you-actually-need">4.12 The SQL you actually need</a></li><li><a href="#413-moving-beyond-sqlite">4.13 Moving beyond SQLite</a></li><li><a href="#414-exercises">4.14 Exercises</a></li><li><a href="#415-errors-you-will-hit">4.15 Errors you will hit</a></li></ul></li><li><a href="#tab-capstone">5 · Capstone</a><ul><li><a href="#51-the-code">5.1 The code</a></li><li><a href="#52-running-it">5.2 Running it</a></li><li><a href="#53-check-the-load-with-sql-not-with-hope">5.3 Check the load with SQL, not with hope</a></li><li><a href="#54-why-it-is-built-this-way">5.4 Why it is built this way</a></li><li><a href="#55-scheduling-it">5.5 Scheduling it</a></li><li><a href="#56-the-checklist-before-you-call-it-done">5.6 The checklist before you call it done</a></li><li><a href="#57-ways-to-extend-it">5.7 Ways to extend it</a></li></ul></li><li><a href="#tab-next">6 · Next steps</a><ul><li><a href="#61-tests-the-cheapest-insurance-you-can-buy">6.1 Tests: the cheapest insurance you can buy</a></li><li><a href="#62-linting-and-formatting">6.2 Linting and formatting</a></li><li><a href="#63-version-control-in-six-commands">6.3 Version control, in six commands</a></li><li><a href="#64-orchestration-when-cron-stops-being-enough">6.4 Orchestration: when cron stops being enough</a></li><li><a href="#65-dbt-when-the-transforms-are-all-sql">6.5 dbt: when the transforms are all SQL</a></li><li><a href="#66-docker-same-environment-everywhere">6.6 Docker: same environment everywhere</a></li><li><a href="#67-pulling-from-an-api">6.7 Pulling from an API</a></li><li><a href="#68-files-in-the-cloud">6.8 Files in the cloud</a></li><li><a href="#69-scale-when-pandas-is-not-enough">6.9 Scale: when pandas is not enough</a></li><li><a href="#610-what-to-learn-next-in-order">6.10 What to learn next, in order</a></li><li><a href="#611-resources-worth-your-time">6.11 Resources worth your time</a></li><li><a href="#612-a-last-piece-of-advice">6.12 A last piece of advice</a></li></ul></li><li><a href="#tab-reference">Reference</a><ul><li><a href="#libraries-and-imports">Libraries and imports</a></li><li><a href="#python-essentials">Python essentials</a></li><li><a href="#files-and-paths">Files and paths</a></li><li><a href="#pandas">pandas</a></li><li><a href="#sql-and-sqlite3">SQL and sqlite3</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#error-decoder">Error decoder</a></li><li><a href="#answer-sketches">Answer sketches</a></li><li><a href="#the-one-paragraph-summary">The one-paragraph summary</a></li></ul></li></ol>
+        <ol><li><a href="#tab-start">Start here</a><ul><li><a href="#what-etl-actually-means">What "ETL" actually means</a></li><li><a href="#what-you-will-be-able-to-do-at-the-end">What you will be able to do at the end</a></li><li><a href="#the-route">The route</a></li><li><a href="#setup-step-by-step">Setup, step by step</a></li><li><a href="#how-to-use-this-course">How to use this course</a></li><li><a href="#a-note-on-what-this-course-is-not">A note on what this course is not</a></li></ul></li><li><a href="#tab-plan">Your six weeks</a><ul><li><a href="#what-a-session-looks-like">What a session looks like</a></li><li><a href="#the-three-checkpoints-that-matter">The three checkpoints that matter</a></li><li><a href="#when-a-week-goes-wrong">When a week goes wrong</a></li></ul></li><li><a href="#tab-basics">1 · Basics</a><ul><li><a href="#11-a-program-is-a-list-of-instructions">1.1 A program is a list of instructions</a></li><li><a href="#12-values-and-types">1.2 Values and types</a></li><li><a href="#13-variables">1.3 Variables</a></li><li><a href="#14-f-strings-how-you-will-build-every-message">1.4 f-strings: how you will build every message</a></li><li><a href="#15-strings-your-text-cleaning-toolkit">1.5 Strings: your text-cleaning toolkit</a></li><li><a href="#16-lists-an-ordered-pile-of-things">1.6 Lists: an ordered pile of things</a></li><li><a href="#17-dictionaries-one-record-with-named-fields">1.7 Dictionaries: one record, with named fields</a></li><li><a href="#18-a-list-of-dictionaries-is-a-table">1.8 A list of dictionaries is a table</a></li><li><a href="#19-if-elif-else">1.9 if, elif, else</a></li><li><a href="#110-loops">1.10 Loops</a></li><li><a href="#111-functions-named-reusable-steps">1.11 Functions: named, reusable steps</a></li><li><a href="#112-comprehensions-building-a-list-in-one-line">1.12 Comprehensions: building a list in one line</a></li><li><a href="#113-tallying-sorting-deduplicating">1.13 Tallying, sorting, deduplicating</a></li><li><a href="#114-putting-it-together-your-first-pure-python-cleaning-step">1.14 Putting it together: your first pure-Python cleaning step</a></li><li><a href="#115-libraries-the-code-you-did-not-write">1.15 Libraries: the code you did not write</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#errors-you-will-hit-in-week-one">Errors you will hit in week one</a></li></ul></li><li><a href="#tab-files">2 · Files</a><ul><li><a href="#21-where-your-program-thinks-it-is">2.1 Where your program thinks it is</a></li><li><a href="#22-pathlib-paths-as-objects">2.2 pathlib: paths as objects</a></li><li><a href="#23-reading-a-csv-with-the-standard-library">2.3 Reading a CSV with the standard library</a></li><li><a href="#24-writing-a-csv">2.4 Writing a CSV</a></li><li><a href="#25-json">2.5 JSON</a></li><li><a href="#26-try-except-handling-the-inevitable-bad-value">2.6 try / except: handling the inevitable bad value</a></li><li><a href="#27-raise-fail-loudly-at-the-boundary">2.7 raise: fail loudly at the boundary</a></li><li><a href="#28-logging-instead-of-print">2.8 logging instead of print</a></li><li><a href="#29-secrets-are-not-code">2.9 Secrets are not code</a></li><li><a href="#210-data-to-practise-on">2.10 Data to practise on</a></li><li><a href="#211-a-full-extract-and-write-script">2.11 A full extract-and-write script</a></li><li><a href="#212-exercises">2.12 Exercises</a></li><li><a href="#213-traps-that-will-actually-bite-you">2.13 Traps that will actually bite you</a></li></ul></li><li><a href="#tab-pandas">3 · pandas</a><ul><li><a href="#31-installing-and-importing">3.1 Installing and importing</a></li><li><a href="#32-series-and-dataframe">3.2 Series and DataFrame</a></li><li><a href="#33-reading-files">3.3 Reading files</a></li><li><a href="#34-selecting-and-filtering">3.4 Selecting and filtering</a></li><li><a href="#35-adding-and-changing-columns">3.5 Adding and changing columns</a></li><li><a href="#36-types-the-part-that-saves-you">3.6 Types: the part that saves you</a></li><li><a href="#37-text-operations-with-str">3.7 Text operations with .str</a></li><li><a href="#38-missing-values">3.8 Missing values</a></li><li><a href="#39-duplicates">3.9 Duplicates</a></li><li><a href="#310-joining-tables-merge">3.10 Joining tables (merge)</a></li><li><a href="#311-grouping-and-aggregating">3.11 Grouping and aggregating</a></li><li><a href="#312-sorting">3.12 Sorting</a></li><li><a href="#313-writing-results">3.13 Writing results</a></li><li><a href="#314-the-full-cleaning-script">3.14 The full cleaning script</a></li><li><a href="#315-parsing-dates-is-where-truth-goes-to-die">3.15 Parsing dates is where truth goes to die</a></li><li><a href="#316-pandas-3-what-changed-and-why-it-matters">3.16 pandas 3: what changed and why it matters</a></li><li><a href="#317-habits-that-keep-pandas-fast">3.17 Habits that keep pandas fast</a></li><li><a href="#318-exercises">3.18 Exercises</a></li><li><a href="#319-errors-you-will-hit">3.19 Errors you will hit</a></li></ul></li><li><a href="#tab-databases">4 · Databases</a><ul><li><a href="#41-why-not-just-write-another-csv">4.1 Why not just write another CSV?</a></li><li><a href="#42-sqlite-in-ten-lines">4.2 SQLite in ten lines</a></li><li><a href="#43-what-the-ddl-is-telling-you">4.3 What the DDL is telling you</a></li><li><a href="#44-inserting-many-rows">4.4 Inserting many rows</a></li><li><a href="#45-upsert-the-most-important-sql-you-will-write">4.5 Upsert: the most important SQL you will write</a></li><li><a href="#46-reading-data-back-with-pandas">4.6 Reading data back with pandas</a></li><li><a href="#47-parameterised-queries-always">4.7 Parameterised queries, always</a></li><li><a href="#48-incremental-loads-the-watermark">4.8 Incremental loads: the watermark</a></li><li><a href="#49-connections-transactions-and-closing">4.9 Connections, transactions, and closing</a></li><li><a href="#410-a-lesson-i-learned-the-hard-way-while-writing-this">4.10 A lesson I learned the hard way while writing this</a></li><li><a href="#411-indexes-briefly">4.11 Indexes, briefly</a></li><li><a href="#412-the-sql-you-actually-need">4.12 The SQL you actually need</a></li><li><a href="#413-moving-beyond-sqlite">4.13 Moving beyond SQLite</a></li><li><a href="#414-exercises">4.14 Exercises</a></li><li><a href="#415-errors-you-will-hit">4.15 Errors you will hit</a></li></ul></li><li><a href="#tab-capstone">5 · Capstone</a><ul><li><a href="#51-the-code">5.1 The code</a></li><li><a href="#52-running-it">5.2 Running it</a></li><li><a href="#53-check-the-load-with-sql-not-with-hope">5.3 Check the load with SQL, not with hope</a></li><li><a href="#54-why-it-is-built-this-way">5.4 Why it is built this way</a></li><li><a href="#55-scheduling-it">5.5 Scheduling it</a></li><li><a href="#56-the-checklist-before-you-call-it-done">5.6 The checklist before you call it done</a></li><li><a href="#57-ways-to-extend-it">5.7 Ways to extend it</a></li></ul></li><li><a href="#tab-next">6 · Next steps</a><ul><li><a href="#61-tests-the-cheapest-insurance-you-can-buy">6.1 Tests: the cheapest insurance you can buy</a></li><li><a href="#62-linting-and-formatting">6.2 Linting and formatting</a></li><li><a href="#63-version-control-in-six-commands">6.3 Version control, in six commands</a></li><li><a href="#64-orchestration-when-cron-stops-being-enough">6.4 Orchestration: when cron stops being enough</a></li><li><a href="#65-dbt-when-the-transforms-are-all-sql">6.5 dbt: when the transforms are all SQL</a></li><li><a href="#66-docker-same-environment-everywhere">6.6 Docker: same environment everywhere</a></li><li><a href="#67-pulling-from-an-api">6.7 Pulling from an API</a></li><li><a href="#68-files-in-the-cloud">6.8 Files in the cloud</a></li><li><a href="#69-scale-when-pandas-is-not-enough">6.9 Scale: when pandas is not enough</a></li><li><a href="#610-what-to-learn-next-in-order">6.10 What to learn next, in order</a></li><li><a href="#611-resources-worth-your-time">6.11 Resources worth your time</a></li><li><a href="#612-a-last-piece-of-advice">6.12 A last piece of advice</a></li></ul></li><li><a href="#tab-fix">When it breaks</a><ul><li><a href="#how-to-read-an-error-in-ten-seconds">How to read an error, in ten seconds</a></li><li><a href="#files-and-folders">Files and folders</a></li><li><a href="#pandas">pandas</a></li><li><a href="#the-database">The database</a></li><li><a href="#the-pipeline">The pipeline</a></li><li><a href="#tests">Tests</a></li><li><a href="#nothing-above-matches">Nothing above matches</a></li></ul></li><li><a href="#tab-reference">Reference</a><ul><li><a href="#libraries-and-imports">Libraries and imports</a></li><li><a href="#python-essentials">Python essentials</a></li><li><a href="#files-and-paths">Files and paths</a></li><li><a href="#pandas">pandas</a></li><li><a href="#sql-and-sqlite3">SQL and sqlite3</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#error-decoder">Error decoder</a></li><li><a href="#answer-sketches">Answer sketches</a></li><li><a href="#the-one-paragraph-summary">The one-paragraph summary</a></li></ul></li><li><a href="#tab-map">Map</a></li></ol>
       </nav>
     </details>
   </div>
@@ -442,6 +456,105 @@ print(f&quot;Order {order_id}: {amount:.2f} {currency}&quot;)
 </blockquote>
 <h2 id="a-note-on-what-this-course-is-not">A note on what this course is not</h2>
 <p>It is not a computer-science degree, a machine-learning course, or a pandas API tour. It skips classes, inheritance and decorators, which you can go years without writing as a data person. It teaches the small, boring, high-leverage subset of Python that actually moves data from A to B, and the habits that stop it from moving it wrongly.</p>
+</section>
+<section class="tab" id="tab-plan">
+<h1 id="your-six-weeks-start-to-finish">Your six weeks, start to finish</h1>
+<p>The route table back in <em>Start here</em> says how long each part takes. This page turns that into sittings: what to open each week, how to know you actually finished it, and what to do when a week goes sideways.</p>
+<p>Five sessions of about 90 minutes is the shape that works for most people. Forty-five minutes most days works just as well — the point is that it is regular, not heroic. Call it 50 hours of work in total, spread over six weeks.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th>You work through</th>
+<th>You are done when</th>
+<th>Hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><em>Start here</em>, steps 0–2b</td>
+<td><code>python3 hello.py</code> prints <code>Order 1001: 25.00 GBP</code></td>
+<td>~1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Part 1 · Basics, through lists</td>
+<td>You can loop over a list and print every value, without looking anything up</td>
+<td>6–8</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Part 1 · dicts and functions, then Part 2 · Files</td>
+<td>You can read a CSV of rows and skip a bad one with a logged reason</td>
+<td>8–10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Part 3 · pandas, first half</td>
+<td><code>orders.csv</code> opens in pandas and you can count the rows with a missing amount</td>
+<td>8–10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Part 3 · pandas, second half</td>
+<td>You clean a messy export and can say why each step exists</td>
+<td>8–10</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Part 4 · Databases, then Part 5 · Capstone</td>
+<td>The pipeline loads 15 rows, and running it a second time still leaves 15</td>
+<td>8–10</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Part 6 · Tests and next steps</td>
+<td><code>python -m pytest -q</code> is green and you can read the pipeline top to bottom</td>
+<td>6–8</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-a-session-looks-like">What a session looks like</h2>
+<ol>
+<li>Open the terminal, <code>cd ~/etl-course</code>, and activate the venv. Do this first, every time, before you wonder why something is missing.</li>
+<li>Re-read the last section you finished, quickly. It takes two minutes and saves twenty.</li>
+<li>Type the next section's code. Run it. If it fails, read the last line of the error before touching anything.</li>
+<li>Do the exercises. They are the only part that proves you can do this without the page open.</li>
+<li>Close the laptop knowing where you stopped. Write it in a file called <code>notes.txt</code>; future you will not remember.</li>
+</ol>
+<blockquote class="callout callout-tip"><p><strong class="callout-label">Tip</strong> Never end a session in the middle of a broken program. Fix it, or revert to the last version that ran, before you stop. Coming back to a red error you no longer remember is the fastest way to skip a week.</p>
+</blockquote>
+<h2 id="the-three-checkpoints-that-matter">The three checkpoints that matter</h2>
+<p>These are the moments where the course either worked or it did not. Run each one from inside <code>etl-course/</code>, and compare the <em>numbers</em>, not the exact timestamp.</p>
+<p><strong>End of week 2</strong> — you can make the practice data:</p>
+<pre><code class="language-bash">python3 make_data.py
+</code></pre>
+<pre><code class="language-text">wrote data/raw/orders.csv (20 rows)
+</code></pre>
+<p><strong>End of week 5</strong> — the pipeline loads, and the log line is honest about what it rejected:</p>
+<pre><code class="language-bash">python3 pipeline.py --run-date 2026-01-06
+</code></pre>
+<pre><code class="language-text">... INFO    transformed: 15 clean, 4 rejected (21% rejected)
+... INFO    loaded 15 rows; summary:
+</code></pre>
+<p>Run it a second time. It must still say <code>loaded 15 rows</code>. If it says 30, the upsert is not working and that is the single most important bug in this whole course.</p>
+<p><strong>End of week 5, part two</strong> — the warehouse reads back:</p>
+<pre><code class="language-bash">python3 query.py
+</code></pre>
+<pre><code class="language-text">data/warehouse.db: 15 rows, last loaded 2026-11-29T20:59:36+00:00
+</code></pre>
+<p>Your <code>last loaded</code> will be today. If your row counts are 15 / 4 / 20 at these three checkpoints, you are on track — regardless of which week it is.</p>
+<h2 id="when-a-week-goes-wrong">When a week goes wrong</h2>
+<ul>
+<li><strong>You missed the checkpoint.</strong> Stop and go back. The next part assumes the previous one worked; pushing on turns one confused hour into three lost days.</li>
+<li><strong>You are a week behind.</strong> Cut the exercises, keep the reading, move on. You can come back to the exercises from the Reference.</li>
+<li><strong>You are two weeks behind.</strong> Merge weeks 1 and 2, then weeks 3 and 4. The course is six parts, not six calendar weeks; nobody is marking this.</li>
+<li><strong>Life ate a month.</strong> Restart at the last checkpoint rather than the last page. That is why the checkpoints are commands and not feelings.</li>
+<li><strong>It is taking twice as long as the table says.</strong> Normal, and it says nothing about whether you can do the job. The table is a shape for your week, not a test.</li>
+</ul>
+<blockquote class="callout callout-important"><p><strong class="callout-label">Important</strong> If you are stuck on a specific error rather than the pace, the next section — <em>When it breaks</em> — is indexed by the message you are looking at.</p>
+</blockquote>
 </section>
 <section class="tab" id="tab-basics">
 <h1 id="part-1-python-basics-through-an-etl-lens">Part 1 · Python basics, through an ETL lens</h1>
@@ -3035,6 +3148,93 @@ print(duckdb.sql(&quot;&quot;&quot;
 <p>Most of this job is not clever. It is asking "what happens if this runs twice?", "what if the file is empty?", "who finds out if this fails at 3am?", and then writing the five lines that answer it. You already have every tool you need for that. The rest is repetition.</p>
 <p>Build the capstone on your own data next — a bank export, a fitness log, a folder of receipts. Same shape, your mess. That is when it clicks.</p>
 </section>
+<section class="tab" id="tab-fix">
+<h1 id="when-it-breaks">When it breaks</h1>
+<p><em>Start here</em>, step 7 covers setup: Python not on your PATH, the venv not active, the editor saving <code>hello.txt</code>. This page is everything after that — the errors you meet once real data is involved. Find your message, do the fix, run the command again.</p>
+<h2 id="how-to-read-an-error-in-ten-seconds">How to read an error, in ten seconds</h2>
+<p>A Python traceback looks scary and is mostly a map. Read it bottom-up:</p>
+<ol>
+<li><strong>The last line</strong> is the actual error and the only part you need first: <code>KeyError: 'amount'</code>.</li>
+<li><strong>The line above it</strong> is where it happened, with a file name and line number: <code>pipeline.py, line 90</code>.</li>
+<li><strong>Everything above that</strong> is the path the program took to get there. It only matters if you are debugging someone else's code.</li>
+</ol>
+<p>Then ask one question: <em>is this my code, my data, or my setup?</em> Almost everything below is one of those three.</p>
+<h2 id="files-and-folders">Files and folders</h2>
+<h4 id="filenotfounderror-errno-2-no-such-file-or-directory-dataraworderscsv"><code>FileNotFoundError: [Errno 2] No such file or directory: 'data/raw/orders.csv'</code></h4>
+<p>The pipeline is looking for the practice data and it is not there. Either you have not made it yet, or you are running from the wrong folder. Both are fixed the same way:</p>
+<pre><code class="language-bash">pwd                      # should end in etl-course
+python3 make_data.py     # writes data/raw/orders.csv (20 rows)
+ls data/raw              # customers.csv  orders.csv
+</code></pre>
+<h4 id="unicodedecodeerror-utf-8-codec-cant-decode-byte-0xa3-in-position-42"><code>UnicodeDecodeError: 'utf-8' codec can't decode byte 0xa3 in position 42</code></h4>
+<p>The file was saved by Excel on Windows, which often uses an older encoding. Try, in order: re-save the file as <strong>CSV UTF-8</strong> from Excel, then <code>pd.read_csv(path, encoding="utf-8-sig")</code>, then <code>encoding="latin-1"</code> as a last resort. If the fix that works is <code>latin-1</code>, write a comment saying why — that is a decision someone will ask you about.</p>
+<h4 id="the-first-column-is-called-ufefforder_id-and-nothing-matches">The first column is called <code>\ufefforder_id</code> and nothing matches</h4>
+<p>That is a byte-order mark: the same Excel problem, wearing a hat. Read with <code>encoding="utf-8-sig"</code> and the column name comes back clean.</p>
+<h2 id="pandas">pandas</h2>
+<h4 id="keyerror-amount"><code>KeyError: 'amount'</code></h4>
+<p>The column is not called what you think. Print what is actually there before guessing:</p>
+<pre><code class="language-python">print(df.columns.tolist())
+</code></pre>
+<p>Common culprits: a leading space (<code>" amount"</code>), capital letters, a renamed export, or the <code>\ufeff</code> mark above. Fix with <code>df.rename(columns={...})</code> once, at the top, instead of hunting for it later.</p>
+<h4 id="typeerror-unsupported-operand-types-for-float-and-str"><code>TypeError: unsupported operand type(s) for +: 'float' and 'str'</code></h4>
+<p>One of the values is still text — a <code>"1,200.00"</code>, a <code>" 42.50 "</code>, or an empty string. Numbers arriving as text is normal; CSV has no types. Convert explicitly and let bad values become <code>NaN</code> instead of crashing:</p>
+<pre><code class="language-python">df[&quot;amount&quot;] = pd.to_numeric(
+    df[&quot;amount&quot;].str.replace(&quot;,&quot;, &quot;&quot;, regex=False).str.strip(),
+    errors=&quot;coerce&quot;,
+)
+</code></pre>
+<h4 id="every-amount-became-nan-after-converting">Every amount became <code>NaN</code> after converting</h4>
+<p><code>to_numeric</code> did its job: none of those strings were numbers. Look at three raw values first — <code>df["amount"].head(3).tolist()</code> — and you will usually see a currency symbol, a thousands separator or a decimal comma (<code>1.200,50</code>).</p>
+<h4 id="mergeerror-merge-keys-are-not-unique-in-right-dataset"><code>MergeError: Merge keys are not unique in right dataset</code></h4>
+<p>You asked for <code>validate="many_to_one"</code> and the right-hand table has duplicate keys. Either the lookup is not unique (deduplicate it: <code>drop_duplicates(subset=["customer_id"], keep="last")</code>), or your assumption about the data was wrong. Do not delete the <code>validate=</code> argument to make the error go away; it is telling you a join would have duplicated rows.</p>
+<h4 id="parsererror-error-tokenizing-data-c-error-expected-5-fields-in-line-12-saw-7"><code>ParserError: Error tokenizing data. C error: Expected 5 fields in line 12, saw 7</code></h4>
+<p>A stray comma or an unclosed quote in the CSV — usually one unquoted value containing a comma. Open the file at that line. If you genuinely cannot fix the source, <code>pd.read_csv(path, on_bad_lines="skip")</code> will skip the row, but log how many you skipped or you will silently lose data.</p>
+<h4 id="settingwithcopywarning"><code>SettingWithCopyWarning</code></h4>
+<p>You are assigning into a slice of another DataFrame. Either take a copy first (<code>df = df[mask].copy()</code>) or assign through <code>.loc</code>. It is a warning, not an error, and it is telling you the write may not land where you think.</p>
+<h2 id="the-database">The database</h2>
+<h4 id="sqlite3operationalerror-no-such-table-fact_orders"><code>sqlite3.OperationalError: no such table: fact_orders</code></h4>
+<p>The table does not exist yet, so the load never ran against this file — often because <code>--db</code> points somewhere else. Check which file you are opening and whether it has any tables:</p>
+<pre><code class="language-bash">python3 -c &quot;import sqlite3;print(sqlite3.connect('data/warehouse.db').execute('select name from sqlite_master').fetchall())&quot;
+</code></pre>
+<h4 id="sqlite3operationalerror-database-is-locked"><code>sqlite3.OperationalError: database is locked</code></h4>
+<p>Another program is holding the file: DB Browser for SQLite, an open Excel sheet, or a second terminal running a long query. Close it and re-run. If nothing is obviously open, the database lives at <code>data/warehouse.db</code> — check nothing else has it.</p>
+<h4 id="permissionerror-errno-13-permission-denied-datawarehousedb"><code>PermissionError: [Errno 13] Permission denied: 'data/warehouse.db'</code></h4>
+<p>Windows, almost always: the file is open in another program, or it sits in a folder your user cannot write to. Move the project out of <code>Program Files</code> / <code>OneDrive</code> and into <code>~/etl-course</code>.</p>
+<h4 id="no-database-at-datawarehousedb"><code>no database at data/warehouse.db</code></h4>
+<p>That is <code>query.py</code> speaking, not a crash. It means exactly what it says: run the load first.</p>
+<pre><code class="language-bash">python3 pipeline.py --run-date 2026-01-06
+python3 query.py
+</code></pre>
+<h2 id="the-pipeline">The pipeline</h2>
+<h4 id="reject-rate-21-exceeds-the-25-limit-stopping"><code>reject rate 21% exceeds the 25% limit - stopping</code></h4>
+<p>The guard did its job. Look at what it rejected before changing the limit:</p>
+<pre><code class="language-bash">head -5 data/out/rejects_2026-01-06.csv
+</code></pre>
+<p>The <code>reject_reason</code> column names the rule that fired (<code>amount_not_numeric</code>, <code>date_not_parseable</code>, <code>unknown_customer</code>, …). Fix the data or fix the rule. Raising <code>--max-reject-rate</code> to get past this is how a pipeline silently loads rubbish — and it is the exact mistake this course is trying to teach you not to make.</p>
+<h4 id="load-verification-failed-sent-15-rows-found-0-of-them-in-datawarehousedb"><code>load verification failed: sent 15 rows, found 0 of them in data/warehouse.db</code></h4>
+<p>The rows went somewhere else — a different <code>--db</code> path, usually. The check compares what it sent against what the same connection can read back, so a <code>0</code> here almost always means two different database files are in play.</p>
+<h4 id="no-input-rows-at-all-is-the-export-broken"><code>no input rows at all - is the export broken?</code></h4>
+<p>The file exists but parsed to zero rows: an empty file, a header-only file, or a <code>--input</code> folder with the wrong name. <code>wc -l data/raw/orders.csv</code> should say 21 lines (header plus 20).</p>
+<h4 id="modulenotfounderror-no-module-named-pyarrow"><code>ModuleNotFoundError: No module named 'pyarrow'</code></h4>
+<p><code>to_parquet</code> needs pyarrow, which ships with pandas only sometimes:</p>
+<pre><code class="language-bash">python3 -m pip install pyarrow
+</code></pre>
+<p>Then check it is the venv's Python doing the work: your prompt should start with <code>(.venv)</code>.</p>
+<h4 id="the-script-exits-with-status-1-and-no-message-you-recognise">The script exits with status 1 and no message you recognise</h4>
+<p>Exit code 1 is deliberate: the pipeline returns 1 for "the data was too bad to load". The reason is in the log line above it. In a scheduler, that non-zero exit is the whole point — it is how the job says <em>do not trust this run</em>.</p>
+<h2 id="tests">Tests</h2>
+<h4 id="python-m-pytest-q-finds-nothing-or-every-test-errors"><code>python -m pytest -q</code> finds nothing, or every test errors</h4>
+<p>Run it from inside <code>etl-course/</code>, not from your home folder, and make sure pytest is installed in the active venv (<code>python -m pip install pytest</code>). Running <code>python test_pipeline.py</code> directly is not the same thing — that just executes the file, and pytest's fixtures will not exist.</p>
+<h4 id="fixture-tmp_path-not-found"><code>fixture 'tmp_path' not found</code></h4>
+<p>Same cause: pytest is not the thing running the file. Use <code>python -m pytest -q</code>.</p>
+<h2 id="nothing-above-matches">Nothing above matches</h2>
+<ul>
+<li>Copy the <strong>last line</strong> of the error, not the whole wall of text, and search for that.</li>
+<li>Comment out half the program and see whether the error survives. Halving repeatedly finds the line in about six tries, however long the file is.</li>
+<li>Reduce the input: does it fail on two rows as well as two thousand? Almost every data bug reproduces on a small file.</li>
+<li>Still stuck? Use the "Open an issue" link in the footer with the section, the command you typed, and the exact message. That is a bug report someone can act on — and it is the same shape of report you will be writing about your own pipelines soon.</li>
+</ul>
+</section>
 <section class="tab" id="tab-reference">
 <h1 id="reference">Reference</h1>
 <p>Bookmark this. It is the stuff you will look up rather than remember.</p>
@@ -3609,6 +3809,12 @@ WHERE c.customer_id IS NULL;
 <p>A pipeline is <strong>read → clean text → cast types → dedupe → validate with named reasons → join → derive → aggregate → upsert → log</strong>. It must be safe to run twice, must fail loudly and non-zero on bad data, must write rejects somewhere a human can read, and must leave a log with timestamps. Everything else is detail.</p>
 </section>
 
+<section class="tab" id="tab-map">
+<h1>Map of the course</h1>
+<p>Every heading on the page and where it leads. Print this one, or use it when you know the topic but not the part.</p>
+<ul class="map-list"><li><a href="#tab-start"><strong>Start here</strong></a><ul><li><a href="#what-etl-actually-means">What "ETL" actually means</a></li><li><a href="#what-you-will-be-able-to-do-at-the-end">What you will be able to do at the end</a></li><li><a href="#the-route">The route</a></li><li><a href="#setup-step-by-step">Setup, step by step</a></li><li><a href="#how-to-use-this-course">How to use this course</a></li><li><a href="#a-note-on-what-this-course-is-not">A note on what this course is not</a></li></ul></li><li><a href="#tab-plan"><strong>Your six weeks</strong></a><ul><li><a href="#what-a-session-looks-like">What a session looks like</a></li><li><a href="#the-three-checkpoints-that-matter">The three checkpoints that matter</a></li><li><a href="#when-a-week-goes-wrong">When a week goes wrong</a></li></ul></li><li><a href="#tab-basics"><strong>1 · Basics</strong></a><ul><li><a href="#11-a-program-is-a-list-of-instructions">1.1 A program is a list of instructions</a></li><li><a href="#12-values-and-types">1.2 Values and types</a></li><li><a href="#13-variables">1.3 Variables</a></li><li><a href="#14-f-strings-how-you-will-build-every-message">1.4 f-strings: how you will build every message</a></li><li><a href="#15-strings-your-text-cleaning-toolkit">1.5 Strings: your text-cleaning toolkit</a></li><li><a href="#16-lists-an-ordered-pile-of-things">1.6 Lists: an ordered pile of things</a></li><li><a href="#17-dictionaries-one-record-with-named-fields">1.7 Dictionaries: one record, with named fields</a></li><li><a href="#18-a-list-of-dictionaries-is-a-table">1.8 A list of dictionaries is a table</a></li><li><a href="#19-if-elif-else">1.9 if, elif, else</a></li><li><a href="#110-loops">1.10 Loops</a></li><li><a href="#111-functions-named-reusable-steps">1.11 Functions: named, reusable steps</a></li><li><a href="#112-comprehensions-building-a-list-in-one-line">1.12 Comprehensions: building a list in one line</a></li><li><a href="#113-tallying-sorting-deduplicating">1.13 Tallying, sorting, deduplicating</a></li><li><a href="#114-putting-it-together-your-first-pure-python-cleaning-step">1.14 Putting it together: your first pure-Python cleaning step</a></li><li><a href="#115-libraries-the-code-you-did-not-write">1.15 Libraries: the code you did not write</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#errors-you-will-hit-in-week-one">Errors you will hit in week one</a></li></ul></li><li><a href="#tab-files"><strong>2 · Files</strong></a><ul><li><a href="#21-where-your-program-thinks-it-is">2.1 Where your program thinks it is</a></li><li><a href="#22-pathlib-paths-as-objects">2.2 pathlib: paths as objects</a></li><li><a href="#23-reading-a-csv-with-the-standard-library">2.3 Reading a CSV with the standard library</a></li><li><a href="#24-writing-a-csv">2.4 Writing a CSV</a></li><li><a href="#25-json">2.5 JSON</a></li><li><a href="#26-try-except-handling-the-inevitable-bad-value">2.6 try / except: handling the inevitable bad value</a></li><li><a href="#27-raise-fail-loudly-at-the-boundary">2.7 raise: fail loudly at the boundary</a></li><li><a href="#28-logging-instead-of-print">2.8 logging instead of print</a></li><li><a href="#29-secrets-are-not-code">2.9 Secrets are not code</a></li><li><a href="#210-data-to-practise-on">2.10 Data to practise on</a></li><li><a href="#211-a-full-extract-and-write-script">2.11 A full extract-and-write script</a></li><li><a href="#212-exercises">2.12 Exercises</a></li><li><a href="#213-traps-that-will-actually-bite-you">2.13 Traps that will actually bite you</a></li></ul></li><li><a href="#tab-pandas"><strong>3 · pandas</strong></a><ul><li><a href="#31-installing-and-importing">3.1 Installing and importing</a></li><li><a href="#32-series-and-dataframe">3.2 Series and DataFrame</a></li><li><a href="#33-reading-files">3.3 Reading files</a></li><li><a href="#34-selecting-and-filtering">3.4 Selecting and filtering</a></li><li><a href="#35-adding-and-changing-columns">3.5 Adding and changing columns</a></li><li><a href="#36-types-the-part-that-saves-you">3.6 Types: the part that saves you</a></li><li><a href="#37-text-operations-with-str">3.7 Text operations with .str</a></li><li><a href="#38-missing-values">3.8 Missing values</a></li><li><a href="#39-duplicates">3.9 Duplicates</a></li><li><a href="#310-joining-tables-merge">3.10 Joining tables (merge)</a></li><li><a href="#311-grouping-and-aggregating">3.11 Grouping and aggregating</a></li><li><a href="#312-sorting">3.12 Sorting</a></li><li><a href="#313-writing-results">3.13 Writing results</a></li><li><a href="#314-the-full-cleaning-script">3.14 The full cleaning script</a></li><li><a href="#315-parsing-dates-is-where-truth-goes-to-die">3.15 Parsing dates is where truth goes to die</a></li><li><a href="#316-pandas-3-what-changed-and-why-it-matters">3.16 pandas 3: what changed and why it matters</a></li><li><a href="#317-habits-that-keep-pandas-fast">3.17 Habits that keep pandas fast</a></li><li><a href="#318-exercises">3.18 Exercises</a></li><li><a href="#319-errors-you-will-hit">3.19 Errors you will hit</a></li></ul></li><li><a href="#tab-databases"><strong>4 · Databases</strong></a><ul><li><a href="#41-why-not-just-write-another-csv">4.1 Why not just write another CSV?</a></li><li><a href="#42-sqlite-in-ten-lines">4.2 SQLite in ten lines</a></li><li><a href="#43-what-the-ddl-is-telling-you">4.3 What the DDL is telling you</a></li><li><a href="#44-inserting-many-rows">4.4 Inserting many rows</a></li><li><a href="#45-upsert-the-most-important-sql-you-will-write">4.5 Upsert: the most important SQL you will write</a></li><li><a href="#46-reading-data-back-with-pandas">4.6 Reading data back with pandas</a></li><li><a href="#47-parameterised-queries-always">4.7 Parameterised queries, always</a></li><li><a href="#48-incremental-loads-the-watermark">4.8 Incremental loads: the watermark</a></li><li><a href="#49-connections-transactions-and-closing">4.9 Connections, transactions, and closing</a></li><li><a href="#410-a-lesson-i-learned-the-hard-way-while-writing-this">4.10 A lesson I learned the hard way while writing this</a></li><li><a href="#411-indexes-briefly">4.11 Indexes, briefly</a></li><li><a href="#412-the-sql-you-actually-need">4.12 The SQL you actually need</a></li><li><a href="#413-moving-beyond-sqlite">4.13 Moving beyond SQLite</a></li><li><a href="#414-exercises">4.14 Exercises</a></li><li><a href="#415-errors-you-will-hit">4.15 Errors you will hit</a></li></ul></li><li><a href="#tab-capstone"><strong>5 · Capstone</strong></a><ul><li><a href="#51-the-code">5.1 The code</a></li><li><a href="#52-running-it">5.2 Running it</a></li><li><a href="#53-check-the-load-with-sql-not-with-hope">5.3 Check the load with SQL, not with hope</a></li><li><a href="#54-why-it-is-built-this-way">5.4 Why it is built this way</a></li><li><a href="#55-scheduling-it">5.5 Scheduling it</a></li><li><a href="#56-the-checklist-before-you-call-it-done">5.6 The checklist before you call it done</a></li><li><a href="#57-ways-to-extend-it">5.7 Ways to extend it</a></li></ul></li><li><a href="#tab-next"><strong>6 · Next steps</strong></a><ul><li><a href="#61-tests-the-cheapest-insurance-you-can-buy">6.1 Tests: the cheapest insurance you can buy</a></li><li><a href="#62-linting-and-formatting">6.2 Linting and formatting</a></li><li><a href="#63-version-control-in-six-commands">6.3 Version control, in six commands</a></li><li><a href="#64-orchestration-when-cron-stops-being-enough">6.4 Orchestration: when cron stops being enough</a></li><li><a href="#65-dbt-when-the-transforms-are-all-sql">6.5 dbt: when the transforms are all SQL</a></li><li><a href="#66-docker-same-environment-everywhere">6.6 Docker: same environment everywhere</a></li><li><a href="#67-pulling-from-an-api">6.7 Pulling from an API</a></li><li><a href="#68-files-in-the-cloud">6.8 Files in the cloud</a></li><li><a href="#69-scale-when-pandas-is-not-enough">6.9 Scale: when pandas is not enough</a></li><li><a href="#610-what-to-learn-next-in-order">6.10 What to learn next, in order</a></li><li><a href="#611-resources-worth-your-time">6.11 Resources worth your time</a></li><li><a href="#612-a-last-piece-of-advice">6.12 A last piece of advice</a></li></ul></li><li><a href="#tab-fix"><strong>When it breaks</strong></a><ul><li><a href="#how-to-read-an-error-in-ten-seconds">How to read an error, in ten seconds</a></li><li><a href="#files-and-folders">Files and folders</a></li><li><a href="#pandas">pandas</a></li><li><a href="#the-database">The database</a></li><li><a href="#the-pipeline">The pipeline</a></li><li><a href="#tests">Tests</a></li><li><a href="#nothing-above-matches">Nothing above matches</a></li></ul></li><li><a href="#tab-reference"><strong>Reference</strong></a><ul><li><a href="#libraries-and-imports">Libraries and imports</a></li><li><a href="#python-essentials">Python essentials</a></li><li><a href="#files-and-paths">Files and paths</a></li><li><a href="#pandas">pandas</a></li><li><a href="#sql-and-sqlite3">SQL and sqlite3</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#error-decoder">Error decoder</a></li><li><a href="#answer-sketches">Answer sketches</a></li><li><a href="#the-one-paragraph-summary">The one-paragraph summary</a></li></ul></li></ul>
+</section>
+
   <footer>
     <p><strong>Python for ETL</strong> — everything on this page was run before it was written down
     (Python 3.12, pandas 3.1).</p>
@@ -3616,7 +3822,9 @@ WHERE c.customer_id IS NULL;
     <code>make_data.py</code>, <code>clean_orders.py</code>, <code>pipeline.py</code>,
     <code>query.py</code>, <code>test_pipeline.py</code>, <code>requirements.txt</code> —
     and they sit beside <code>course.html</code> inside the zip.</p>
-    <p class="build-stamp">Version 1.0.3 · built 2026-12-07</p>
+    <p>Stuck, or found a mistake? <a href="https://github.com/adambeltz2/Learn-Python-ETL/issues/new?body=Version%201.0.4%20-%20section%3A%20">Open an issue</a>
+    with the section, the command you typed, and the exact message.</p>
+    <p class="build-stamp">Version 1.0.4 · built 2026-12-07</p>
   </footer>
 </main>
 

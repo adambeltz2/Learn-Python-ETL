@@ -1,5 +1,6 @@
 """Build one self-contained, offline course.html from the Markdown sources."""
 
+import os
 import re
 from datetime import date
 from pathlib import Path
@@ -15,17 +16,22 @@ ROOT = HERE.parent / "index.html"
 # The footer stamp on every copy of the page. Bump VERSION by hand when the
 # course changes in a way worth telling a reader about; the date is the day
 # the page was built, so a rebuilt page shows when it was rebuilt.
-VERSION = "1.0.3"
-BUILD_DATE = date.today().isoformat()
+VERSION = "1.0.4"
+# The stamp is the day the page is built, but it can be pinned with
+# COURSE_BUILD_DATE so a rebuild is byte-identical (CI pins it to the date
+# already baked into the page before diffing).
+BUILD_DATE = os.environ.get("COURSE_BUILD_DATE") or date.today().isoformat()
 
 TABS = [
     ("start", "Start here", "01_start.md"),
+    ("plan", "Your six weeks", "plan.md"),
     ("basics", "1 · Basics", "02_basics.md"),
     ("files", "2 · Files", "03_files.md"),
     ("pandas", "3 · pandas", "04_pandas.md"),
     ("databases", "4 · Databases", "05_databases.md"),
     ("capstone", "5 · Capstone", "06_capstone.md"),
     ("next", "6 · Next steps", "07_next.md"),
+    ("fix", "When it breaks", "fix.md"),
     ("reference", "Reference", "08_reference.md"),
 ]
 
@@ -142,6 +148,14 @@ figure.fig .arrowhead{fill:var(--muted)}
 figure.fig figcaption{margin:.7rem 0 .2rem;font-size:.8rem;line-height:1.45;color:var(--muted);text-align:center}
 @media (prefers-color-scheme:dark){figure.fig{background:#1a1e22}}
 
+/* map of the course */
+.map-list{list-style:none;padding:0;margin:1.2rem 0;columns:2;column-gap:2.2rem}
+.map-list>li{break-inside:avoid;margin:0 0 1rem}
+.map-list>li>a{font-weight:660;text-decoration:none}
+.map-list ul{list-style:none;padding-left:.75rem;margin:.25rem 0 0;border-left:2px solid var(--line)}
+.map-list ul a{font-size:.85rem;color:var(--muted);text-decoration:none}
+@media (max-width:640px){.map-list{columns:1}}
+
 footer{margin-top:3.4rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
 footer p{margin:.4rem 0}
 footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
@@ -205,6 +219,7 @@ def fix_html(body):
 def build():
     sections = []
     nav = []
+    map_groups = []
 
     for index, (key, label, filename) in enumerate(TABS):
         text = load_markdown(filename, drop_header=(index == 0))
@@ -221,6 +236,29 @@ def build():
             f'<li><a href="#tab-{key}">{label}</a>'
             f'{f"<ul>{items}</ul>" if items else ""}</li>'
         )
+        map_groups.append(
+            (key, label, [(token["name"], token["id"]) for token in flatten(tokens, 2)])
+        )
+
+    # One printable sheet of every heading, built from the same TOC the contents
+    # panel uses, so it can never fall out of step with the sections.
+    map_parts = []
+    for key, label, heads in map_groups:
+        sub = "".join(f'<li><a href="#{anchor}">{name}</a></li>' for name, anchor in heads)
+        map_parts.append(
+            f'<li><a href="#tab-{key}"><strong>{label}</strong></a>'
+            + (f"<ul>{sub}</ul>" if sub else "")
+            + "</li>"
+        )
+    map_html = (
+        '<section class="tab" id="tab-map">\n'
+        "<h1>Map of the course</h1>\n"
+        "<p>Every heading on the page and where it leads. Print this one, or use it "
+        "when you know the topic but not the part.</p>\n"
+        f'<ul class="map-list">{"".join(map_parts)}</ul>\n'
+        "</section>"
+    )
+    nav.append('<li><a href="#tab-map">Map</a></li>')
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -229,6 +267,12 @@ def build():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="A hands-on Python for ETL course for complete beginners. Self-contained, works offline.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Python for ETL — a hands-on course">
+<meta property="og:description" content="A hands-on Python for ETL course for complete beginners. Self-contained, works offline.">
+<meta property="og:url" content="https://adambeltz2.github.io/Learn-Python-ETL/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e5f'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-size='32' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EPy%3C/text%3E%3C/svg%3E">
 <title>Python for ETL — a hands-on course</title>
 <style>{CSS}</style>
 </head>
@@ -256,6 +300,8 @@ def build():
 
 {chr(10).join(sections)}
 
+{map_html}
+
   <footer>
     <p><strong>Python for ETL</strong> — everything on this page was run before it was written down
     (Python 3.12, pandas 3.1).</p>
@@ -263,6 +309,8 @@ def build():
     <code>make_data.py</code>, <code>clean_orders.py</code>, <code>pipeline.py</code>,
     <code>query.py</code>, <code>test_pipeline.py</code>, <code>requirements.txt</code> —
     and they sit beside <code>course.html</code> inside the zip.</p>
+    <p>Stuck, or found a mistake? <a href="https://github.com/adambeltz2/Learn-Python-ETL/issues/new?body=Version%20{VERSION}%20-%20section%3A%20">Open an issue</a>
+    with the section, the command you typed, and the exact message.</p>
     <p class="build-stamp">Version {VERSION} · built {BUILD_DATE}</p>
   </footer>
 </main>

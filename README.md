@@ -21,6 +21,11 @@ Want it on a phone? Download [`etl-course.zip`](etl-course.zip), unzip it, and o
 | `_build/md/` | The course text, one Markdown file per section. **This is the source of truth.** |
 | `_build/build.py` | Turns the Markdown into `index.html` and the site copies. |
 | `_build/build_all.sh` | Rebuild everything: page, zip, served copies. |
+| `_build/test_page.py` | Integrity tests: copies identical, code blocks match the shipped scripts, zip matches the page. |
+| `_build/requirements.txt` | The pinned build dependency (`markdown`). |
+| `.github/workflows/` | CI that rebuilds and fails on drift; `pages.yml` can publish from the build. |
+| `BACKLOG.md` | Ranked follow-ups, what is already shipped, and what was deliberately rejected. |
+| `LICENSE` | MIT. |
 | `site/` | Freebuff Sites deployment config (`worker.js`, `deploy.json`). Not published — GitHub Pages is the live site. |
 | `etl-course.zip` | The `etl-course/` folder as one download. |
 
@@ -50,7 +55,12 @@ overwritten on the next build.
     ./_build/build_all.sh
 
 That script rebuilds the page, refreshes `etl-course.zip`, and copies both into
-`site/public/`. Code examples in the Markdown must stay byte-identical to the shipped
+`site/public/`. Then check that nothing drifted:
+
+    python -m pytest -q _build/test_page.py
+
+CI runs that test plus the pipeline tests on every push, and fails if a committed
+copy no longer matches a fresh build from the Markdown. Code examples in the Markdown must stay byte-identical to the shipped
 scripts in `etl-course/` — the course says "type what you see", so a drift there is a bug.
 
 ## Live site
@@ -64,4 +74,4 @@ outdated 1.0.0. It has been taken offline so there is only one copy to keep curr
 
 ## Licence
 
-Course text and code are free to use for your own learning.
+MIT — see [`LICENSE`](LICENSE). Use it, fork it, teach from it.

@@ -1,0 +1,37 @@
+name: Verify the course page
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r _build/requirements.txt
+          python -m pip install -r etl-course/requirements.txt
+
+      # The build date is pinned to the one already in the committed page, so a
+      # rebuild on a different day still has to come out byte-identical.
+      - name: Rebuild from the Markdown and fail on any drift
+        run: |
+          export COURSE_BUILD_DATE="$(grep -oE 'built [0-9]{4}-[0-9]{2}-[0-9]{2}' index.html | head -1 | cut -d' ' -f2)"
+          test -n "$COURSE_BUILD_DATE"   # fail loudly rather than silently using today's date
+          echo "pinning the build to $COURSE_BUILD_DATE"
+          ./_build/build_all.sh
+          git diff --exit-code -- index.html etl-course/course.html
+
+      - name: Page integrity tests
+        run: python -m pytest -q _build/test_page.py
+
+      - name: Pipeline tests
+        run: python -m pytest -q etl-course
