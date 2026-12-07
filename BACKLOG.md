@@ -6,11 +6,11 @@ to flip a setting; `Open` means not started.
 
 | # | Item | Why it matters | Status |
 | --- | --- | --- | --- |
-| 1 | Drift guard: tests that the page's code blocks match the shipped scripts, and that all four copies are identical | The course promises "the file you type is the file that runs". Nothing enforced it before; a single edit to a `.py` or a fence silently breaks a beginner's run | **Shipped** — `_build/test_page.py`, run by CI on every push |
+| 1 | Drift guard: tests that the page's code blocks match the shipped scripts, and that every copy is identical | The course promises "the file you type is the file that runs". Nothing enforced it before; a single edit to a `.py` or a fence silently breaks a beginner's run | **Shipped** — `_build/test_page.py`, run by CI on every push |
 | 2 | Troubleshooting appendix for everything *after* setup | Setup errors were covered; the pandas, SQLite and pipeline failures were not, and those are where people stop | **Shipped** — "When it breaks" |
 | 3 | A week-by-week schedule with checkpoints | The intro promised six weeks but gave no sittings and no way to tell whether you were on track | **Shipped** — "Your six weeks" |
 | 4 | `LICENSE` file | No licence meant default copyright, which contradicted the README's "free to use" | **Shipped** — MIT |
-| 5 | Build and publish Pages from CI instead of committing four copies | Removes the whole class of drift between generated copies | **Partly** — `.github/workflows/pages.yml` builds once and deploys an artifact, but it is manual: repo Settings → Pages → Source must be "GitHub Actions" first, and the committed copies must then be deleted |
+| 5 | Build and publish Pages from CI instead of committing four copies | Removes the whole class of drift between generated copies | **Partly** — `.github/workflows/pages.yml` builds once and deploys an artifact, but it is manual: repo Settings → Pages → Source must be "GitHub Actions" first, and the committed copies must then be deleted. Both need the repo owner; deleting the copies before that flip would take the live page down |
 | 6 | Favicon and link-preview metadata | The URL was shared with a blank tab and a bare unfurl | **Shipped** — inline SVG favicon (still zero network requests) plus Open Graph tags |
 | 7 | A feedback path in the footer | Without one there is no signal about where readers stall | **Shipped** — footer link opens a prefilled issue |
 | 8 | Decide the Doc artifact's fate | It had become a fork of the course: same title, different content | **Decided** — it is now labelled a snapshot and the page is authoritative; see the Doc's first paragraph |
@@ -21,10 +21,24 @@ to flip a setting; `Open` means not started.
 | Item | Why | Status |
 | --- | --- | --- |
 | Pin `markdown` for the build | An unpinned formatter could reflow all 164 code blocks | **Shipped** — `_build/requirements.txt` pins `markdown==3.11.4` |
-| Remove `site/` | The Freebuff deployment is offline; dead config invites a stale redeploy | Open |
-| `CHANGELOG.md` | A reader who saved 1.0.1 cannot tell what 1.0.4 fixed | Open |
-| Accessibility sweep | 3 inline SVG figures to name, muted text to check against AA at small sizes | Open |
+| Remove `site/` | The Freebuff deployment is offline; dead config invites a stale redeploy | **Shipped** — 1.0.6; the build writes two copies, and a test fails if the folder returns |
+| `CHANGELOG.md` | A reader who saved 1.0.1 cannot tell what 1.0.4 fixed | **Shipped** — 1.0.6; the footer version links to it |
+| Accessibility sweep | Figures to name, muted text to check against AA, keyboard reachability of the page's scroll boxes | **Shipped** — 1.0.6; skip link, focus ring, reduced motion, focusable code blocks and table wrappers, scoped `th`. Figures already had `role="img"` and labels; muted text is 5.6:1 light / 6.6:1 dark. A manual screen-reader pass is still worth doing by ear |
 | Old repo `Learning-Python-ETL` | Still exists and still 404s; archive it or point it here | Open — needs repo settings |
+
+## Raised by the 1.0.6 review
+
+Ranked, none started.
+
+| Item | Why |
+| --- | --- |
+| Test the transcripts, not just the scripts | 37 `text` blocks quote what the scripts print, including the three checkpoints. A changed log line leaves the page quoting an output no reader will see, and the current guard cannot catch it |
+| Finish item 5 above | Four committed copies and a stale-deployment class exist only because Pages serves `main` |
+| Answer the other 18 exercises | 30 exercises, 12 sketches, and the labels collide with section numbers. Exercises are the only part that proves a reader can do this without the page open |
+| Run CI on the version and OS the course recommends | `verify.yml` is Python 3.12 on Ubuntu; `01_start.md` tells novices to install 3.14, most of them on Windows |
+| Print a table of contents | `@media print` hides the header, which is the only contents list, and there are no page numbers |
+| Add `LICENSE` to the zip | MIT requires the notice to travel with copies, and the zip is the copy people keep |
+| A live-versus-committed smoke check | The stale 1.0.0 mirror and the cached 1.0.4 were both invisible locally |
 
 ## Deliberately rejected
 

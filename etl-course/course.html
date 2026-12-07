@@ -27,9 +27,17 @@
   --code-bg:#0d1015;--code-fg:#dde5ef;--inline-bg:rgba(95,208,184,.14);
 }}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+/* a smooth scroll cannot be opted out of if the stylesheet never asks */
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
 body{margin:0;background:var(--bg);color:var(--fg);
   font:1.0625rem/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 1.15rem 5rem}
+/* the only way past a contents button and 177 code blocks without a mouse */
+.skip{position:absolute;left:0;top:0;z-index:30;transform:translateY(-130%);
+  background:var(--card);color:var(--fg);padding:.55rem .9rem;border:1px solid var(--line);
+  border-radius:0 0 .5rem 0;font-weight:650;text-decoration:none}
+.skip:focus{transform:none}
 
 /* header + contents */
 .site-header{position:sticky;top:0;z-index:20;background:var(--bg-90);
@@ -137,11 +145,12 @@ footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-
   :root{--bg:#fff;--bg-90:#fff;--fg:#111;--muted:#3d3d3d;--line:#c2c2c2;--card:#fff;
     --accent:#0b5f52;--accent-soft:#eef2f1;--note:#1d3fb0;--note-soft:#eef1fa;
     --warn:#8a4409;--warn-soft:#faf1e8;--code-bg:#f4f4f3;--code-fg:#111;--inline-bg:#eeeeed}
-  .site-header{display:none}
+  .site-header,.skip{display:none}
   body{font-size:11pt}
   .wrap{padding:0}
   a{color:var(--fg)}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;color:var(--muted);word-break:break-all}
+  footer a[href^="http"]::after{content:""}
   pre{background:var(--code-bg);color:var(--code-fg);white-space:pre-wrap;overflow:visible;
     border:1px solid #c2c2c2;break-inside:avoid}
   /* the screen has a scrolling code box; paper has no scrollbar, so long
@@ -158,6 +167,7 @@ footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to the course</a>
 <header class="site-header">
   <div class="bar">
     <a class="brand" href="#top">Python for ETL<small>a hands-on course</small></a>
@@ -184,12 +194,12 @@ footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-
 <p>Every code block in this document was run before it was written here (Python 3.12, pandas 3.1). Type them in yourself anyway.</p>
 <h2 id="what-etl-actually-means">What "ETL" actually means</h2>
 <p>ETL is three words for one job:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Letter</th>
-<th>Word</th>
-<th>What it means in practice</th>
+<th scope="col">Letter</th>
+<th scope="col">Word</th>
+<th scope="col">What it means in practice</th>
 </tr>
 </thead>
 <tbody>
@@ -256,13 +266,13 @@ footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-
 <li>Read someone else's pipeline and know what to ask about it</li>
 </ul>
 <h2 id="the-route">The route</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Part</th>
-<th>You learn</th>
-<th>You can then</th>
-<th>Pace</th>
+<th scope="col">Part</th>
+<th scope="col">You learn</th>
+<th scope="col">You can then</th>
+<th scope="col">Pace</th>
 </tr>
 </thead>
 <tbody>
@@ -323,20 +333,20 @@ footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-
 <li><strong>Linux</strong>: Ctrl + Alt + T, or find Terminal in your applications menu.</li>
 </ul>
 <p>A window opens with a line of text and a blinking cursor. That line is the <strong>prompt</strong>. It tells you who you are and which folder you are in, and it waits for you to type. Yours will look something like this, not exactly this:</p>
-<pre><code class="language-text">you@laptop ~ % _
+<pre tabindex="0"><code class="language-text">you@laptop ~ % _
 </code></pre>
 <p>Nothing happens until you press <strong>Enter</strong>. If you type something wrong, press <code>Ctrl + C</code> (that works on macOS too) and you get your prompt back. You cannot break your computer by typing a command you understand; you can only get an error message.</p>
 <p>Two commands you will use constantly. Type them one at a time:</p>
-<pre><code class="language-bash">pwd      # print working directory: which folder am I in?
+<pre tabindex="0"><code class="language-bash">pwd      # print working directory: which folder am I in?
 ls       # list what is in this folder   (Windows: dir)
 </code></pre>
 <p>Now make the folder this whole course lives in, and go into it:</p>
-<pre><code class="language-bash">cd ~            # go to your home folder, the one with Desktop and Documents in it
+<pre tabindex="0"><code class="language-bash">cd ~            # go to your home folder, the one with Desktop and Documents in it
 mkdir etl-course
 cd etl-course
 pwd
 </code></pre>
-<pre><code class="language-text">/Users/you/etl-course        (macOS)
+<pre tabindex="0"><code class="language-text">/Users/you/etl-course        (macOS)
 /home/you/etl-course         (Linux)
 C:\Users\you\etl-course      (Windows)
 </code></pre>
@@ -350,9 +360,9 @@ C:\Users\you\etl-course      (Windows)
 <li><strong>Any OS, easiest</strong>: install <a href="https://docs.astral.sh/uv/">uv</a> and run <code>uv python install 3.14</code>. uv can install Python, manage projects and run scripts, and it never touches the Python your operating system owns.</li>
 </ul>
 <p>Check it worked. Open a terminal (Windows: "Terminal" or "PowerShell"; macOS: "Terminal"; Linux: your terminal) and type:</p>
-<pre><code class="language-bash">python3 --version
+<pre tabindex="0"><code class="language-bash">python3 --version
 </code></pre>
-<pre><code class="language-text">Python 3.14.3
+<pre tabindex="0"><code class="language-text">Python 3.14.3
 </code></pre>
 <p>On Windows the command is usually <code>python --version</code>. If you get "command not found", the installer did not add Python to your PATH — reinstall and tick that box, or use <code>py --version</code>.</p>
 <h3 id="2-install-an-editor">2. Install an editor</h3>
@@ -367,11 +377,11 @@ C:\Users\you\etl-course      (Windows)
 <blockquote class="callout callout-tip"><p><strong class="callout-label">Tip</strong> No Explorer panel on the left? Press <code>Ctrl + B</code> / <code>Cmd + B</code> to show it. If VS Code offers to install a Python extension, accept — it underlines mistakes before you run anything, which is worth a lot when you are starting.</p>
 </blockquote>
 <h3 id="3-the-five-terminal-commands-you-need">3. The five terminal commands you need</h3>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Command</th>
-<th>What it does</th>
+<th scope="col">Command</th>
+<th scope="col">What it does</th>
 </tr>
 </thead>
 <tbody>
@@ -400,15 +410,15 @@ C:\Users\you\etl-course      (Windows)
 <p>That is genuinely the whole vocabulary for this course. Everything else you can look up when you need it.</p>
 <h3 id="4-create-the-projects-virtual-environment">4. Create the project's virtual environment</h3>
 <p>You already made the <code>etl-course</code> folder in step 0, and you should still be inside it (<code>pwd</code> ends in <code>etl-course</code>). Every project you ever build gets its own folder, and its own virtual environment.</p>
-<pre><code class="language-bash">python3 -m venv .venv
+<pre tabindex="0"><code class="language-bash">python3 -m venv .venv
 </code></pre>
 <p>Nothing is printed if it worked. Check that a folder appeared:</p>
-<pre><code class="language-bash">ls -a          # Windows: dir
+<pre tabindex="0"><code class="language-bash">ls -a          # Windows: dir
 </code></pre>
-<pre><code class="language-text">.  ..  .venv
+<pre tabindex="0"><code class="language-text">.  ..  .venv
 </code></pre>
 <p>A <strong>virtual environment</strong> is a private copy of Python's package folder for this project only. Without it, every project shares one global pile of libraries and version conflicts become your life. Activate it:</p>
-<pre><code class="language-bash">source .venv/bin/activate      # macOS / Linux
+<pre tabindex="0"><code class="language-bash">source .venv/bin/activate      # macOS / Linux
 .venv\Scripts\activate         # Windows
 </code></pre>
 <p>Your prompt now starts with <code>(.venv)</code>. That is how you know it is on. You need to activate it again in every new terminal window — annoying, but it prevents a whole category of pain.</p>
@@ -416,24 +426,24 @@ C:\Users\you\etl-course      (Windows)
 </blockquote>
 <h3 id="5-install-the-two-libraries-you-will-use">5. Install the two libraries you will use</h3>
 <p>We need pandas (the data-table library) and pyarrow (fast file format, and the engine behind pandas' string type):</p>
-<pre><code class="language-bash">pip install pandas pyarrow
+<pre tabindex="0"><code class="language-bash">pip install pandas pyarrow
 </code></pre>
 <p>While you are at it, freeze what you installed so a future you — or a colleague — can rebuild it:</p>
-<pre><code class="language-bash">pip freeze &gt; requirements.txt
+<pre tabindex="0"><code class="language-bash">pip freeze &gt; requirements.txt
 </code></pre>
 <p>If you later move to another machine: <code>pip install -r requirements.txt</code>.</p>
 <h3 id="6-your-first-program">6. Your first program</h3>
 <p>Create a file called <code>hello.py</code> in <code>etl-course/</code> (step 2b showed you how):</p>
-<pre><code class="language-python">order_id = 1001
+<pre tabindex="0"><code class="language-python">order_id = 1001
 amount = 25.0
 currency = &quot;GBP&quot;
 
 print(f&quot;Order {order_id}: {amount:.2f} {currency}&quot;)
 </code></pre>
 <p>Run it:</p>
-<pre><code class="language-bash">python3 hello.py
+<pre tabindex="0"><code class="language-bash">python3 hello.py
 </code></pre>
-<pre><code class="language-text">Order 1001: 25.00 GBP
+<pre tabindex="0"><code class="language-text">Order 1001: 25.00 GBP
 </code></pre>
 <p>You just did a tiny ETL: three values, formatted, printed. The rest is scale, care, and edge cases.</p>
 <h3 id="7-when-a-step-does-not-work">7. When a step does not work</h3>
@@ -451,11 +461,11 @@ print(f&quot;Order {order_id}: {amount:.2f} {currency}&quot;)
 <p>The venv was never created, or you are one folder too high. <code>ls -a</code> should list <code>.venv</code>. If it does not, run <code>python3 -m venv .venv</code>. If it does, <code>cd etl-course</code> and try again.</p>
 <h4 id="cannot-be-loaded-because-running-scripts-is-disabled-on-this-system"><code>... cannot be loaded because running scripts is disabled on this system</code></h4>
 <p>Windows PowerShell blocks activate scripts by default. Run this once in the same window, then activate again:</p>
-<pre><code class="language-bash">Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+<pre tabindex="0"><code class="language-bash">Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 </code></pre>
 <h4 id="pip-command-not-found"><code>pip: command not found</code></h4>
 <p>pip is not on your PATH, which is common on macOS. Always use the module form instead — it cannot fail if Python runs:</p>
-<pre><code class="language-bash">python3 -m pip install pandas pyarrow
+<pre tabindex="0"><code class="language-bash">python3 -m pip install pandas pyarrow
 </code></pre>
 <h4 id="indentationerror-unexpected-indent"><code>IndentationError: unexpected indent</code></h4>
 <p>Your leading spaces are inconsistent. Every line inside the same block must start at the same column. Use 4 spaces per level, and never mix tabs with spaces — turn on "render whitespace" in VS Code so you can see them.</p>
@@ -484,13 +494,13 @@ print(f&quot;Order {order_id}: {amount:.2f} {currency}&quot;)
 <h1 id="your-six-weeks-start-to-finish">Your six weeks, start to finish</h1>
 <p>The route table back in <em>Start here</em> says how long each part takes. This page turns that into sittings: what to open each week, how to know you actually finished it, and what to do when a week goes sideways.</p>
 <p>Five sessions of about 90 minutes is the shape that works for most people. Forty-five minutes most days works just as well — the point is that it is regular, not heroic. Call it 50 hours of work in total, spread over six weeks.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Week</th>
-<th>You work through</th>
-<th>You are done when</th>
-<th>Hours</th>
+<th scope="col">Week</th>
+<th scope="col">You work through</th>
+<th scope="col">You are done when</th>
+<th scope="col">Hours</th>
 </tr>
 </thead>
 <tbody>
@@ -551,21 +561,21 @@ print(f&quot;Order {order_id}: {amount:.2f} {currency}&quot;)
 <h2 id="the-three-checkpoints-that-matter">The three checkpoints that matter</h2>
 <p>These are the moments where the course either worked or it did not. Run each one from inside <code>etl-course/</code>, and compare the <em>numbers</em>, not the exact timestamp.</p>
 <p><strong>End of week 2</strong> — you can make the practice data:</p>
-<pre><code class="language-bash">python3 make_data.py
+<pre tabindex="0"><code class="language-bash">python3 make_data.py
 </code></pre>
-<pre><code class="language-text">wrote data/raw/orders.csv (20 rows)
+<pre tabindex="0"><code class="language-text">wrote data/raw/orders.csv (20 rows)
 </code></pre>
 <p><strong>End of week 5</strong> — the pipeline loads, and the log line is honest about what it rejected:</p>
-<pre><code class="language-bash">python3 pipeline.py --run-date 2026-01-06
+<pre tabindex="0"><code class="language-bash">python3 pipeline.py --run-date 2026-01-06
 </code></pre>
-<pre><code class="language-text">... INFO    transformed: 15 clean, 4 rejected (21% rejected)
+<pre tabindex="0"><code class="language-text">... INFO    transformed: 15 clean, 4 rejected (21% rejected)
 ... INFO    loaded 15 rows; summary:
 </code></pre>
 <p>Run it a second time. It must still say <code>loaded 15 rows</code>. If it says 30, the upsert is not working and that is the single most important bug in this whole course.</p>
 <p><strong>End of week 5, part two</strong> — the warehouse reads back:</p>
-<pre><code class="language-bash">python3 query.py
+<pre tabindex="0"><code class="language-bash">python3 query.py
 </code></pre>
-<pre><code class="language-text">data/warehouse.db: 15 rows, last loaded 2026-11-29T20:59:36+00:00
+<pre tabindex="0"><code class="language-text">data/warehouse.db: 15 rows, last loaded 2026-11-29T20:59:36+00:00
 </code></pre>
 <p>Your <code>last loaded</code> will be today. If your row counts are 15 / 4 / 20 at these three checkpoints, you are on track — regardless of which week it is.</p>
 <h2 id="when-a-week-goes-wrong">When a week goes wrong</h2>
@@ -585,20 +595,20 @@ print(f&quot;Order {order_id}: {amount:.2f} {currency}&quot;)
 <p>Work in a file called <code>part1.py</code> in your project folder. Add to it as you go, and re-run it with <code>python3 part1.py</code> after each section.</p>
 <h2 id="11-a-program-is-a-list-of-instructions">1.1 A program is a list of instructions</h2>
 <p>Python runs your file top to bottom, one line at a time, and ignores blank lines. <code>print()</code> shows something on screen. That is the entire mental model you need to start.</p>
-<pre><code class="language-python">print(&quot;starting&quot;)
+<pre tabindex="0"><code class="language-python">print(&quot;starting&quot;)
 print(&quot;done&quot;)
 </code></pre>
-<pre><code class="language-text">starting
+<pre tabindex="0"><code class="language-text">starting
 done
 </code></pre>
 <h2 id="12-values-and-types">1.2 Values and types</h2>
 <p>Everything in Python is a <strong>value</strong> with a <strong>type</strong>. There are six you will meet daily:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Type</th>
-<th>Example</th>
-<th>Use in ETL</th>
+<th scope="col">Type</th>
+<th scope="col">Example</th>
+<th scope="col">Use in ETL</th>
 </tr>
 </thead>
 <tbody>
@@ -634,13 +644,13 @@ done
 </tr>
 </tbody>
 </table></div>
-<pre><code class="language-python">print(type(1001))       # &lt;class 'int'&gt;
+<pre tabindex="0"><code class="language-python">print(type(1001))       # &lt;class 'int'&gt;
 print(type(25.0))       # &lt;class 'float'&gt;
 print(type(&quot;1001&quot;))     # &lt;class 'str'&gt;
 print(type(None))       # &lt;class 'NoneType'&gt;
 </code></pre>
 <p>Two traps worth internalising now:</p>
-<pre><code class="language-python">print(1001 + 1)         # 1001 + 1 = 1002
+<pre tabindex="0"><code class="language-python">print(1001 + 1)         # 1001 + 1 = 1002
 print(&quot;1001&quot; + &quot;1&quot;)     # '10011'  &lt;- strings stick together, they do not add
 print(float(&quot;1001&quot;) + 1)  # 1002.0  &lt;- convert first
 </code></pre>
@@ -650,20 +660,20 @@ print(float(&quot;1001&quot;) + 1)  # 1002.0  &lt;- convert first
 </blockquote>
 <h2 id="13-variables">1.3 Variables</h2>
 <p>A variable is a name pointing at a value. <code>=</code> means "put this value in this name", not "is equal to".</p>
-<pre><code class="language-python">order_id = 1001
+<pre tabindex="0"><code class="language-python">order_id = 1001
 amount = 25.0
 currency = &quot;GBP&quot;
 is_paid = True
 </code></pre>
 <p>Names are lowercase with underscores (<code>order_total</code>, not <code>orderTotal</code>), and they should say what the thing is. You will read your own code far more often than you write it.</p>
-<pre><code class="language-python">order_total = 25.0
+<pre tabindex="0"><code class="language-python">order_total = 25.0
 order_total = order_total + 5.0     # the same thing, shorter:
 order_total += 5.0
 print(order_total)                  # 30.0
 </code></pre>
 <h2 id="14-f-strings-how-you-will-build-every-message">1.4 f-strings: how you will build every message</h2>
 <p>Put an <code>f</code> before the quotes, then put variables inside <code>{}</code>. This is how you will write logs, filenames and error messages for the rest of your life.</p>
-<pre><code class="language-python">order_id = 1001
+<pre tabindex="0"><code class="language-python">order_id = 1001
 amount = 25.0
 currency = &quot;GBP&quot;
 
@@ -675,7 +685,7 @@ print(f&quot;{amount &gt; 10}&quot;)     # True
 </code></pre>
 <h2 id="15-strings-your-text-cleaning-toolkit">1.5 Strings: your text-cleaning toolkit</h2>
 <p>Almost every cleaning job starts with strings. These are the methods you will actually use:</p>
-<pre><code class="language-python">raw = &quot;  ACME Ltd.  &quot;
+<pre tabindex="0"><code class="language-python">raw = &quot;  ACME Ltd.  &quot;
 
 print(repr(raw.strip()))            # 'ACME Ltd.'      remove surrounding spaces
 print(raw.strip().lower())          # 'acme ltd.'
@@ -687,7 +697,7 @@ print(&quot;Paid&quot; in &quot;Paid in full&quot;)     # True
 print(len(&quot;GBP&quot;))                   # 3
 </code></pre>
 <p>Cleaning text is usually chaining these:</p>
-<pre><code class="language-python">country = &quot;  united kingdom &quot;
+<pre tabindex="0"><code class="language-python">country = &quot;  united kingdom &quot;
 country = country.strip().upper().replace(&quot;UNITED KINGDOM&quot;, &quot;UK&quot;)
 print(country)                      # 'UK'
 </code></pre>
@@ -695,7 +705,7 @@ print(country)                      # 'UK'
 </blockquote>
 <h2 id="16-lists-an-ordered-pile-of-things">1.6 Lists: an ordered pile of things</h2>
 <p>A list holds many values in order. Square brackets, comma separated.</p>
-<pre><code class="language-python">currencies = [&quot;GBP&quot;, &quot;USD&quot;, &quot;EUR&quot;]
+<pre tabindex="0"><code class="language-python">currencies = [&quot;GBP&quot;, &quot;USD&quot;, &quot;EUR&quot;]
 
 print(currencies[0])        # GBP   - counting starts at ZERO
 print(currencies[-1])       # EUR   - -1 is the last one
@@ -711,7 +721,7 @@ print(max([1, 2, 3]), min([1, 2, 3]))  # 3 1
 <p>Two facts that trip up every beginner: indexes start at <strong>0</strong>, and <code>len()</code> counts items so the last valid index is <code>len(...) - 1</code>.</p>
 <h2 id="17-dictionaries-one-record-with-named-fields">1.7 Dictionaries: one record, with named fields</h2>
 <p>A dict maps <strong>keys</strong> to <strong>values</strong>. This is the shape a single row of data takes.</p>
-<pre><code class="language-python">order = {
+<pre tabindex="0"><code class="language-python">order = {
     &quot;order_id&quot;: 1001,
     &quot;customer&quot;: &quot;Ada&quot;,
     &quot;amount&quot;: 25.0,
@@ -728,18 +738,18 @@ print(list(order.keys()))       # ['order_id', 'customer', 'amount', 'country']
 <p><code>order["country"]</code> on a missing key raises <code>KeyError</code> and stops your program. <code>order.get("country")</code> returns <code>None</code> instead. In ETL, <code>.get()</code> with a default is often what you want for optional columns.</p>
 <h2 id="18-a-list-of-dictionaries-is-a-table">1.8 A list of dictionaries is a table</h2>
 <p>This is the single most important idea in the course. A table is a <strong>list of dicts</strong>, one dict per row, and the keys are the column names.</p>
-<pre><code class="language-python">orders = [
+<pre tabindex="0"><code class="language-python">orders = [
     {&quot;order_id&quot;: 1001, &quot;customer&quot;: &quot;Ada&quot;, &quot;amount&quot;: 25.0},
     {&quot;order_id&quot;: 1002, &quot;customer&quot;: &quot;Grace&quot;, &quot;amount&quot;: 130.5},
     {&quot;order_id&quot;: 1003, &quot;customer&quot;: &quot;Ada&quot;, &quot;amount&quot;: 1200.0},
 ]
 </code></pre>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>order_id</th>
-<th>customer</th>
-<th>amount</th>
+<th scope="col">order_id</th>
+<th scope="col">customer</th>
+<th scope="col">amount</th>
 </tr>
 </thead>
 <tbody>
@@ -763,7 +773,7 @@ print(list(order.keys()))       # ['order_id', 'customer', 'amount', 'country']
 <p>Every CSV reader, every API response, and pandas itself can be understood as this shape. If you can reason about a list of dicts, you can reason about data.</p>
 <h2 id="19-if-elif-else">1.9 if, elif, else</h2>
 <p>Comparisons produce <code>True</code> or <code>False</code>. Combine them with <code>and</code>, <code>or</code>, <code>not</code>.</p>
-<pre><code class="language-python">amount = 130.5
+<pre tabindex="0"><code class="language-python">amount = 130.5
 
 if amount &gt; 100:
     print(&quot;large&quot;)
@@ -774,7 +784,7 @@ else:
 </code></pre>
 <p>The <strong>indentation</strong> (4 spaces) is not decoration — it is how Python knows which lines belong inside the <code>if</code>. Every line at the same depth belongs together. This is why Python has no curly braces, and why mixing tabs and spaces breaks things.</p>
 <p>Useful conditions:</p>
-<pre><code class="language-python">print(amount &gt; 0 and amount &lt; 1000)    # True
+<pre tabindex="0"><code class="language-python">print(amount &gt; 0 and amount &lt; 1000)    # True
 print(amount == 0 or amount is None)   # False
 print(not amount)                      # False
 </code></pre>
@@ -782,7 +792,7 @@ print(not amount)                      # False
 </blockquote>
 <h2 id="110-loops">1.10 Loops</h2>
 <p><code>for</code> runs a block once per item.</p>
-<pre><code class="language-python">total = 0.0
+<pre tabindex="0"><code class="language-python">total = 0.0
 for order in orders:
     print(f&quot;processing {order['order_id']}&quot;)
     total = total + order[&quot;amount&quot;]
@@ -791,11 +801,11 @@ print(f&quot;Total: {total:.2f}&quot;)     # Total: 1355.50
 </code></pre>
 <p>Note <code>order['order_id']</code> uses single quotes inside the f-string's double quotes — the outer quotes decide where the string ends, so you have to alternate.</p>
 <p>When you need the position as well:</p>
-<pre><code class="language-python">for i, order in enumerate(orders, start=1):
+<pre tabindex="0"><code class="language-python">for i, order in enumerate(orders, start=1):
     print(i, order[&quot;order_id&quot;])
 </code></pre>
 <p>Nested loops, for example joining two lists by hand — works, but you will replace this with pandas later for a reason:</p>
-<pre><code class="language-python">customers = [{&quot;customer_id&quot;: 1, &quot;name&quot;: &quot;Ada&quot;}, {&quot;customer_id&quot;: 2, &quot;name&quot;: &quot;Grace&quot;}]
+<pre tabindex="0"><code class="language-python">customers = [{&quot;customer_id&quot;: 1, &quot;name&quot;: &quot;Ada&quot;}, {&quot;customer_id&quot;: 2, &quot;name&quot;: &quot;Grace&quot;}]
 
 for order in orders[:1]:
     for customer in customers:
@@ -804,7 +814,7 @@ for order in orders[:1]:
 </code></pre>
 <h2 id="111-functions-named-reusable-steps">1.11 Functions: named, reusable steps</h2>
 <p>A function takes inputs (<strong>parameters</strong>), does something, and optionally returns a value. Every transform step in a real pipeline is a function, because functions can be tested, reused and reasoned about.</p>
-<pre><code class="language-python">def to_pence(amount_gbp):
+<pre tabindex="0"><code class="language-python">def to_pence(amount_gbp):
     &quot;&quot;&quot;Convert a pound amount to whole pence, rounded.&quot;&quot;&quot;
     return round(amount_gbp * 100)
 
@@ -819,7 +829,7 @@ print(to_pence(19.99))      # 1999
 <li>Parameters can have defaults: <code>def to_pence(amount_gbp, rate=1.0):</code></li>
 </ul>
 <p>A function can return a dict — that is how one transform step hands its result to the next:</p>
-<pre><code class="language-python">def summarise(rows):
+<pre tabindex="0"><code class="language-python">def summarise(rows):
     return {
         &quot;order_count&quot;: len(rows),
         &quot;revenue&quot;: round(sum(r[&quot;amount&quot;] for r in rows), 2),
@@ -832,7 +842,7 @@ print(summarise(orders))    # {'order_count': 3, 'revenue': 1355.5}
 </blockquote>
 <h2 id="112-comprehensions-building-a-list-in-one-line">1.12 Comprehensions: building a list in one line</h2>
 <p>A comprehension is a loop plus an <code>append</code>, compressed. You will read these constantly in other people's code, so you must be able to parse them even if you prefer writing loops.</p>
-<pre><code class="language-python"># the long way
+<pre tabindex="0"><code class="language-python"># the long way
 big_orders = []
 for order in orders:
     if order[&quot;amount&quot;] &gt; 50:
@@ -843,17 +853,17 @@ big_orders = [o for o in orders if o[&quot;amount&quot;] &gt; 50]
 </code></pre>
 <p>Read it as: <em>"give me <code>o</code>, for each <code>o</code> in <code>orders</code>, where <code>o["amount"] &gt; 50</code>"</em>. Order matters: the loop comes first, the filter comes last.</p>
 <p>Transform instead of filter by putting an expression at the front:</p>
-<pre><code class="language-python">amounts = [o[&quot;amount&quot;] for o in orders]              # [25.0, 130.5, 1200.0]
+<pre tabindex="0"><code class="language-python">amounts = [o[&quot;amount&quot;] for o in orders]              # [25.0, 130.5, 1200.0]
 names_upper = [o[&quot;customer&quot;].upper() for o in orders]  # ['ADA', 'GRACE', 'ADA']
 </code></pre>
 <p>There is also a dict comprehension, which is perfect for building a lookup table:</p>
-<pre><code class="language-python">by_id = {o[&quot;order_id&quot;]: o for o in orders}
+<pre tabindex="0"><code class="language-python">by_id = {o[&quot;order_id&quot;]: o for o in orders}
 print(by_id[1002][&quot;customer&quot;])     # Grace
 </code></pre>
 <h2 id="113-tallying-sorting-deduplicating">1.13 Tallying, sorting, deduplicating</h2>
 <p>Three jobs you will do weekly, with no library at all.</p>
 <p><strong>Tally by a key</strong> — the <code>.get(key, 0) + value</code> idiom:</p>
-<pre><code class="language-python">revenue_by_customer = {}
+<pre tabindex="0"><code class="language-python">revenue_by_customer = {}
 for order in orders:
     name = order[&quot;customer&quot;]
     revenue_by_customer[name] = revenue_by_customer.get(name, 0) + order[&quot;amount&quot;]
@@ -861,18 +871,18 @@ for order in orders:
 print(revenue_by_customer)    # {'Ada': 1225.0, 'Grace': 130.5}
 </code></pre>
 <p><strong>Sort</strong> — <code>sorted()</code> returns a new list, <code>key=</code> says what to sort by:</p>
-<pre><code class="language-python">by_amount = sorted(orders, key=lambda o: o[&quot;amount&quot;], reverse=True)
+<pre tabindex="0"><code class="language-python">by_amount = sorted(orders, key=lambda o: o[&quot;amount&quot;], reverse=True)
 print([o[&quot;order_id&quot;] for o in by_amount])     # [1003, 1002, 1001]
 </code></pre>
 <p><code>lambda</code> is just a nameless one-line function: <code>lambda o: o["amount"]</code> means "given <code>o</code>, use <code>o["amount"]</code>".</p>
 <p><strong>Deduplicate</strong> — a <code>set</code> holds unique values, which makes it the cheapest deduplicator:</p>
-<pre><code class="language-python">ids = [&quot;1001&quot;, &quot;1002&quot;, &quot;1001&quot;]
+<pre tabindex="0"><code class="language-python">ids = [&quot;1001&quot;, &quot;1002&quot;, &quot;1001&quot;]
 print(set(ids))                 # {'1001', '1002'}
 print(list(dict.fromkeys(ids))) # ['1001', '1002'] - unique AND keeps order
 </code></pre>
 <h2 id="114-putting-it-together-your-first-pure-python-cleaning-step">1.14 Putting it together: your first pure-Python cleaning step</h2>
 <p>No libraries. Read the shape of it: a helper that returns <code>None</code> on bad input, a loop that sorts rows into <code>clean</code> and <code>rejects</code>.</p>
-<pre><code class="language-python">rows = [
+<pre tabindex="0"><code class="language-python">rows = [
     {&quot;order_id&quot;: &quot;1001&quot;, &quot;amount&quot;: &quot;25.00&quot;},
     {&quot;order_id&quot;: &quot;1002&quot;, &quot;amount&quot;: &quot;1,200.50&quot;},
     {&quot;order_id&quot;: &quot;1003&quot;, &quot;amount&quot;: &quot;&quot;},
@@ -900,18 +910,18 @@ for row in rows:
 print(clean)
 print(rejects)
 </code></pre>
-<pre><code class="language-text">[{'order_id': '1001', 'amount': 25.0}, {'order_id': '1002', 'amount': 1200.5}]
+<pre tabindex="0"><code class="language-text">[{'order_id': '1001', 'amount': 25.0}, {'order_id': '1002', 'amount': 1200.5}]
 [{'order_id': '1003', 'amount': ''}]
 </code></pre>
 <p><code>{**row, "amount": amount}</code> copies the row and replaces one field — a preview of how every transform you write will work. <code>try</code>/<code>except</code> is covered properly in Part 2.</p>
 <h2 id="115-libraries-the-code-you-did-not-write">1.15 Libraries: the code you did not write</h2>
 <p>Everything so far used names Python hands you for free: <code>print</code>, <code>len</code>, <code>sorted</code>, <code>dict</code>. A <strong>library</strong> is a folder of Python files someone else wrote, which you borrow from instead of writing that code yourself. There are two kinds, and the difference is the first thing to check when something breaks.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Kind</th>
-<th>Where it comes from</th>
-<th>Do you install it?</th>
+<th scope="col">Kind</th>
+<th scope="col">Where it comes from</th>
+<th scope="col">Do you install it?</th>
 </tr>
 </thead>
 <tbody>
@@ -929,13 +939,13 @@ print(rejects)
 </table></div>
 <p>Part 0, step 5 ran <code>pip install pandas pyarrow</code>. That downloaded two third-party libraries into your project's <code>.venv</code> and did nothing else. <code>sqlite3</code> — the database the entire course loads into — ships with Python, so you never install it. That single distinction explains most of the confusion around "which library do I need?".</p>
 <p>Here is the whole cast, so no import line later in the course is a surprise. The last three you meet in Part 6; ignore them until then.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Library</th>
-<th>What it is for</th>
-<th>Comes with Python?</th>
-<th>You meet it in</th>
+<th scope="col">Library</th>
+<th scope="col">What it is for</th>
+<th scope="col">Comes with Python?</th>
+<th scope="col">You meet it in</th>
 </tr>
 </thead>
 <tbody>
@@ -1022,41 +1032,41 @@ print(rejects)
 <h3 id="the-four-ways-you-will-see-import">The four ways you will see <code>import</code></h3>
 <p>An <code>import</code> line makes a library's names usable inside the file you are writing. There are four shapes, and the shape tells you what to type afterwards.</p>
 <p><strong>1. <code>import csv</code></strong> — brings the library in under its own name, and you put <code>csv.</code> in front of everything from it:</p>
-<pre><code class="language-python">import csv
+<pre tabindex="0"><code class="language-python">import csv
 
 print(csv.__name__)
 print(csv.DictReader)
 </code></pre>
-<pre><code class="language-text">csv
+<pre tabindex="0"><code class="language-text">csv
 &lt;class 'csv.DictReader'&gt;
 </code></pre>
 <p><strong>2. <code>from pathlib import Path</code></strong> — takes one name <em>out</em> of the library, so you can use it bare:</p>
-<pre><code class="language-python">from pathlib import Path
+<pre tabindex="0"><code class="language-python">from pathlib import Path
 from datetime import UTC, datetime
 
 print(Path(&quot;data/raw/orders.csv&quot;).name)
 print(datetime(2026, 1, 5, tzinfo=UTC).isoformat())
 </code></pre>
-<pre><code class="language-text">orders.csv
+<pre tabindex="0"><code class="language-text">orders.csv
 2026-01-05T00:00:00+00:00
 </code></pre>
 <p>Read it as a shopping list: <em>"out of <code>pathlib</code>, give me <code>Path</code> only."</em> If you had written <code>import datetime</code> instead, you would have to type <code>datetime.datetime(...)</code> — that doubled word is exactly why the <code>from</code> form is so common.</p>
 <p><strong>3. <code>import pandas as pd</code></strong> — the <code>as</code> gives the library a <strong>nickname</strong>. That is all it does:</p>
-<pre><code class="language-python">import pandas as pd
+<pre tabindex="0"><code class="language-python">import pandas as pd
 
 print(pd.__name__)
 </code></pre>
-<pre><code class="language-text">pandas
+<pre tabindex="0"><code class="language-text">pandas
 </code></pre>
 <p><code>pd</code> is a habit, not a rule. <code>import pandas as banana</code> would work identically, and every pandas tutorial on earth would then be useless to you — which is the real reason to keep the standard nickname. Two are universal enough to memorise safely: <code>pd</code> for pandas, <code>np</code> for numpy.</p>
 <p><strong>4. <code>from pipeline import load</code></strong> — your own files are libraries too.</p>
 <p>When Part 6 writes <code>from pipeline import load, transform</code>, it is doing exactly what <code>from pathlib import Path</code> does, except <code>pipeline.py</code> is a file <em>you</em> wrote, sitting in the same folder. No install, no internet — Python looks in the current folder first. This is how one 30-line script grows into a project.</p>
 <p>So, at a glance:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>You wrote</th>
-<th>You then type</th>
+<th scope="col">You wrote</th>
+<th scope="col">You then type</th>
 </tr>
 </thead>
 <tbody>
@@ -1088,9 +1098,9 @@ print(pd.__name__)
 </table></div>
 <h3 id="where-a-library-actually-lives">Where a library actually lives</h3>
 <p>Run this and read the last word:</p>
-<pre><code class="language-bash">python -c &quot;import pandas; from pathlib import Path; print(Path(pandas.__file__).parent.parent.name)&quot;
+<pre tabindex="0"><code class="language-bash">python -c &quot;import pandas; from pathlib import Path; print(Path(pandas.__file__).parent.parent.name)&quot;
 </code></pre>
-<pre><code class="language-text">site-packages
+<pre tabindex="0"><code class="language-text">site-packages
 </code></pre>
 <p>That folder is inside <code>.venv</code>. It is the reason Part 0 made you create a virtual environment: each project gets its own private <code>site-packages</code>, so the pandas this project installed cannot break the pandas another project needs. <code>pip list</code> shows everything installed in whichever environment is active right now.</p>
 <p>It is also why you will meet one error far more often than any other:</p>
@@ -1098,7 +1108,7 @@ print(pd.__name__)
 </blockquote>
 <h3 id="you-are-not-supposed-to-memorise-a-library">You are not supposed to memorise a library</h3>
 <p>Nobody knows pandas from memory, including people who use it daily. You need three things about any library: its <strong>name</strong>, the two or three functions you actually call, and <strong>how to look up the rest</strong>.</p>
-<pre><code class="language-python">import pandas as pd
+<pre tabindex="0"><code class="language-python">import pandas as pd
 
 help(pd.read_csv)     # the full manual, in your terminal, for that one function
 print(len(dir(pd)))   # how many names the library offers (hundreds; you need ten)
@@ -1118,11 +1128,11 @@ print(len(dir(pd)))   # how many names the library offers (hundreds; you need te
 <li><strong>Stretch.</strong> Rewrite exercise 3 as a dict comprehension using <code>sum(1 for ...)</code>.</li>
 </ol>
 <h2 id="errors-you-will-hit-in-week-one">Errors you will hit in week one</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Error</th>
-<th>What it actually means</th>
+<th scope="col">Error</th>
+<th scope="col">What it actually means</th>
 </tr>
 </thead>
 <tbody>
@@ -1163,7 +1173,7 @@ print(len(dir(pd)))   # how many names the library offers (hundreds; you need te
 <p>Real data does not arrive as variables you typed. It arrives as files: CSV exports, JSON from an API, spreadsheets someone emailed. This part is about getting those files into Python, getting results back out, and making sure a broken file produces a clear complaint instead of a silently wrong number.</p>
 <h2 id="21-where-your-program-thinks-it-is">2.1 Where your program thinks it is</h2>
 <p>When you run <code>python3 part2.py</code>, relative paths like <code>"data/raw/orders.csv"</code> are resolved from the folder you ran the command in — not from where the file lives. That is the number one reason "it works in my terminal but not in the scheduler".</p>
-<pre><code class="language-python">from pathlib import Path
+<pre tabindex="0"><code class="language-python">from pathlib import Path
 
 print(Path.cwd())        # the folder Python is running in
 </code></pre>
@@ -1172,7 +1182,7 @@ print(Path.cwd())        # the folder Python is running in
 <li>Run scripts from the project root, always.</li>
 <li>Build paths from the script's own location, so it does not matter where it is run from:</li>
 </ol>
-<pre><code class="language-python">from pathlib import Path
+<pre tabindex="0"><code class="language-python">from pathlib import Path
 
 BASE = Path(__file__).parent      # the folder containing this script
 RAW = BASE / &quot;data&quot; / &quot;raw&quot;
@@ -1180,7 +1190,7 @@ OUT = BASE / &quot;data&quot; / &quot;out&quot;
 </code></pre>
 <h2 id="22-pathlib-paths-as-objects">2.2 pathlib: paths as objects</h2>
 <p><code>pathlib.Path</code> replaces string-joining paths with something that works on Windows, macOS and Linux. Learn these nine things and you are done:</p>
-<pre><code class="language-python">from pathlib import Path
+<pre tabindex="0"><code class="language-python">from pathlib import Path
 
 p = Path(&quot;data/raw/orders.csv&quot;)
 
@@ -1203,7 +1213,7 @@ for path in Path(&quot;data/raw&quot;).glob(&quot;*.csv&quot;):
 </blockquote>
 <h2 id="23-reading-a-csv-with-the-standard-library">2.3 Reading a CSV with the standard library</h2>
 <p>A CSV is text: one line per row, commas between fields. <code>csv.DictReader</code> turns each line into a dictionary, using the first line as the key names. That should feel familiar from Part 1 — a list of dicts is a table.</p>
-<pre><code class="language-python">import csv
+<pre tabindex="0"><code class="language-python">import csv
 
 with open(&quot;data/raw/orders.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
     reader = csv.DictReader(f)
@@ -1218,14 +1228,14 @@ with open(&quot;data/raw/orders.csv&quot;, newline=&quot;&quot;, encoding=&quot;
 <li><code>with open(...)</code> closes the file even if something crashes inside the block. Always use <code>with</code>.</li>
 </ul>
 <p>You can materialise the whole thing when the file is small enough:</p>
-<pre><code class="language-python">with open(&quot;data/raw/orders.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+<pre tabindex="0"><code class="language-python">with open(&quot;data/raw/orders.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
     rows = list(csv.DictReader(f))
 
 print(len(rows))     # 20
 </code></pre>
 <p>For a file with no header, use <code>csv.reader</code> and you get lists instead of dicts.</p>
 <h2 id="24-writing-a-csv">2.4 Writing a CSV</h2>
-<pre><code class="language-python">import csv
+<pre tabindex="0"><code class="language-python">import csv
 
 rows = [
     {&quot;order_id&quot;: &quot;1001&quot;, &quot;amount&quot;: &quot;25.00&quot;},
@@ -1244,7 +1254,7 @@ with open(&quot;data/out/orders_copy.csv&quot;, &quot;w&quot;, newline=&quot;&qu
 </ul>
 <h2 id="25-json">2.5 JSON</h2>
 <p>APIs speak JSON. It maps onto Python dicts and lists almost one to one.</p>
-<pre><code class="language-python">import json
+<pre tabindex="0"><code class="language-python">import json
 
 payload = {&quot;run_date&quot;: &quot;2026-01-05&quot;, &quot;rows_in&quot;: 20, &quot;status&quot;: &quot;ok&quot;}
 
@@ -1257,7 +1267,7 @@ print(loaded[&quot;rows_in&quot;])     # 20
 </blockquote>
 <h2 id="26-try-except-handling-the-inevitable-bad-value">2.6 try / except: handling the inevitable bad value</h2>
 <p>Some rows are broken. One broken row should not kill a 100,000-row job, and it should not be silently skipped either.</p>
-<pre><code class="language-python">def parse_amount(text):
+<pre tabindex="0"><code class="language-python">def parse_amount(text):
     &quot;&quot;&quot;Turn '1,200.50' into 1200.5, or None if it is not a number.&quot;&quot;&quot;
     try:
         return float(str(text).replace(&quot;,&quot;, &quot;&quot;).strip())
@@ -1275,7 +1285,7 @@ print(parse_amount(&quot;n/a&quot;))        # None
 <li><strong>Return a sentinel</strong> (<code>None</code>) or <strong>raise</strong> — never return <code>0</code> for a bad amount. Zero is a real number and will quietly ruin your totals.</li>
 <li><code>finally</code> runs whatever happens — use it to close a database connection.</li>
 </ol>
-<pre><code class="language-python">try:
+<pre tabindex="0"><code class="language-python">try:
     rows = load_rows()
 except FileNotFoundError:
     rows = []          # no file today is not always a disaster
@@ -1284,20 +1294,20 @@ finally:
 </code></pre>
 <h2 id="27-raise-fail-loudly-at-the-boundary">2.7 raise: fail loudly at the boundary</h2>
 <p>When the <em>shape</em> of the input is wrong, stop immediately with a message someone can act on.</p>
-<pre><code class="language-python">required = {&quot;order_id&quot;, &quot;amount&quot;, &quot;order_date&quot;}
+<pre tabindex="0"><code class="language-python">required = {&quot;order_id&quot;, &quot;amount&quot;, &quot;order_date&quot;}
 actual = set(rows[0].keys())
 
 if not required.issubset(actual):
     raise ValueError(f&quot;orders.csv is missing columns: {sorted(required - actual)}&quot;)
 </code></pre>
-<pre><code class="language-text">ValueError: orders.csv is missing columns: ['order_date']
+<pre tabindex="0"><code class="language-text">ValueError: orders.csv is missing columns: ['order_date']
 </code></pre>
 <p>Check columns and non-emptiness at the start of the job. A pipeline that fails in four seconds with a clear message is a good pipeline; one that writes zeros all night is a bad one.</p>
 <blockquote class="callout callout-important"><p><strong class="callout-label">Important</strong> A quiet <code>except: pass</code> is how data goes missing for six months. If you must ignore an error, log it, and put the row somewhere a human can look at it.</p>
 </blockquote>
 <h2 id="28-logging-instead-of-print">2.8 logging instead of print</h2>
 <p><code>print</code> is for you, at your desk. <code>logging</code> is for anything that runs on a schedule: it timestamps every line, writes to stderr, and can be turned up or down without editing code.</p>
-<pre><code class="language-python">import logging
+<pre tabindex="0"><code class="language-python">import logging
 
 logging.basicConfig(level=logging.INFO, format=&quot;%(asctime)s %(levelname)-7s %(message)s&quot;)
 log = logging.getLogger(__name__)
@@ -1306,7 +1316,7 @@ log.info(&quot;read %d order rows&quot;, len(rows))
 log.warning(&quot;could not parse amount %r&quot;, &quot;n/a&quot;)
 log.error(&quot;reject rate too high: %.0f%%&quot;, 21.4)
 </code></pre>
-<pre><code class="language-text">2026-11-29 19:05:03,073 INFO    read 20 order rows
+<pre tabindex="0"><code class="language-text">2026-11-29 19:05:03,073 INFO    read 20 order rows
 2026-11-29 19:05:03,074 WARNING could not parse amount 'n/a'
 2026-11-29 19:05:03,075 ERROR   reject rate too high: 21%
 </code></pre>
@@ -1314,7 +1324,7 @@ log.error(&quot;reject rate too high: %.0f%%&quot;, 21.4)
 <p>Log at these moments: start and end of the run, row counts in and out, every rejected row group, and anything you had to guess.</p>
 <h2 id="29-secrets-are-not-code">2.9 Secrets are not code</h2>
 <p>Never paste a password into a <code>.py</code> file. Read it from the environment:</p>
-<pre><code class="language-python">import os
+<pre tabindex="0"><code class="language-python">import os
 
 password = os.environ[&quot;DB_PASSWORD&quot;]        # KeyError if unset: good, fail fast
 host = os.environ.get(&quot;DB_HOST&quot;, &quot;localhost&quot;)
@@ -1322,7 +1332,7 @@ host = os.environ.get(&quot;DB_HOST&quot;, &quot;localhost&quot;)
 <p>Locally, put them in a <code>.env</code> file and load it with <code>python-dotenv</code>, and put <code>.env</code> in <code>.gitignore</code> before your first commit. Later, the scheduler or the platform injects them.</p>
 <h2 id="210-data-to-practise-on">2.10 Data to practise on</h2>
 <p>Every remaining exercise in this course uses the same small, deliberately messy dataset. Save this as <code>make_data.py</code>, run it once, and you get <code>data/raw/orders.csv</code> and <code>data/raw/customers.csv</code>:</p>
-<pre><code class="language-python">&quot;&quot;&quot;Create a small, deliberately messy set of CSV files to practise on.&quot;&quot;&quot;
+<pre tabindex="0"><code class="language-python">&quot;&quot;&quot;Create a small, deliberately messy set of CSV files to practise on.&quot;&quot;&quot;
 import csv
 from datetime import date, timedelta
 from pathlib import Path
@@ -1376,15 +1386,15 @@ with open(RAW / &quot;orders.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, enc
 
 print(f&quot;wrote {RAW / 'orders.csv'} ({len(orders)} rows)&quot;)
 </code></pre>
-<pre><code class="language-text">wrote data/raw/orders.csv (20 rows)
+<pre tabindex="0"><code class="language-text">wrote data/raw/orders.csv (20 rows)
 </code></pre>
 <p>The mess is intentional and every kind of mess is a lesson:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Row</th>
-<th>What is wrong</th>
-<th>The lesson</th>
+<th scope="col">Row</th>
+<th scope="col">What is wrong</th>
+<th scope="col">The lesson</th>
 </tr>
 </thead>
 <tbody>
@@ -1427,7 +1437,7 @@ print(f&quot;wrote {RAW / 'orders.csv'} ({len(orders)} rows)&quot;)
 </table></div>
 <h2 id="211-a-full-extract-and-write-script">2.11 A full extract-and-write script</h2>
 <p>Putting it together — this reads, cleans the amounts, writes a clean file, and logs what happened. It is the shape every script you write from now on will have: <strong>input, work, output, log</strong>.</p>
-<pre><code class="language-python">import csv
+<pre tabindex="0"><code class="language-python">import csv
 import logging
 from pathlib import Path
 
@@ -1467,7 +1477,7 @@ with open(OUT / &quot;orders_clean.csv&quot;, &quot;w&quot;, newline=&quot;&quot
 
 log.info(&quot;read %d rows: %d clean, %d rejected&quot;, len(rows), len(clean), len(rejects))
 </code></pre>
-<pre><code class="language-text">INFO read 20 rows: 19 clean, 1 rejected
+<pre tabindex="0"><code class="language-text">INFO read 20 rows: 19 clean, 1 rejected
 </code></pre>
 <p>That is a working ETL job — small, but every part is real. In Part 3, pandas does this in four lines and does the joining and aggregating too.</p>
 <h2 id="212-exercises">2.12 Exercises</h2>
@@ -1481,12 +1491,12 @@ log.info(&quot;read %d rows: %d clean, %d rejected&quot;, len(rows), len(clean),
 <li><strong>Stretch.</strong> Point it at a JSON file instead (<code>json.load</code>), keeping the same clean/reject logic.</li>
 </ol>
 <h2 id="213-traps-that-will-actually-bite-you">2.13 Traps that will actually bite you</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Situation</th>
-<th>What happens</th>
-<th>The fix</th>
+<th scope="col">Situation</th>
+<th scope="col">What happens</th>
+<th scope="col">The fix</th>
 </tr>
 </thead>
 <tbody>
@@ -1540,16 +1550,16 @@ log.info(&quot;read %d rows: %d clean, %d rejected&quot;, len(rows), len(clean),
 <p>Pure Python is fine for a few thousand rows. For real work — join, clean, group, aggregate, reshape — you want pandas: a library that stores a table efficiently and gives you one-line operations over whole columns.</p>
 <p>The shift in thinking is this: <strong>stop looping over rows, start describing operations on columns.</strong></p>
 <h2 id="31-installing-and-importing">3.1 Installing and importing</h2>
-<pre><code class="language-bash">pip install pandas pyarrow
+<pre tabindex="0"><code class="language-bash">pip install pandas pyarrow
 </code></pre>
-<pre><code class="language-python">import pandas as pd
+<pre tabindex="0"><code class="language-python">import pandas as pd
 </code></pre>
 <p><code>pd</code> is a universal convention. Use it; every answer on the internet does.</p>
 <blockquote class="callout callout-note"><p><strong class="callout-label">Note</strong> This course targets <strong>pandas 3.x</strong> (released January 2026; examples run on 3.1). If you have pandas 2.x, almost everything here is identical. Section 3.16 covers the differences that matter.</p>
 </blockquote>
 <h2 id="32-series-and-dataframe">3.2 Series and DataFrame</h2>
 <p>A <strong>Series</strong> is one column. A <strong>DataFrame</strong> is a table: named columns, each holding a Series, plus an index (row labels).</p>
-<pre><code class="language-python">import pandas as pd
+<pre tabindex="0"><code class="language-python">import pandas as pd
 
 df = pd.DataFrame(
     {
@@ -1565,7 +1575,7 @@ print(df.columns)       # Index(['order_id', 'amount', 'country'], dtype='str')
 print(df.dtypes)
 print(df.head(2))       # first 2 rows
 </code></pre>
-<pre><code class="language-text">  order_id  amount country
+<pre tabindex="0"><code class="language-text">  order_id  amount country
 0     1001    25.0      UK
 1     1002   130.5      US
 2     1003  1200.0      US
@@ -1573,14 +1583,14 @@ print(df.head(2))       # first 2 rows
 </code></pre>
 <p><code>df.info()</code> gives you dtypes and non-null counts in one shot — the first thing to run on any new dataset.</p>
 <h2 id="33-reading-files">3.3 Reading files</h2>
-<pre><code class="language-python">orders = pd.read_csv(&quot;data/raw/orders.csv&quot;, dtype=&quot;string&quot;)
+<pre tabindex="0"><code class="language-python">orders = pd.read_csv(&quot;data/raw/orders.csv&quot;, dtype=&quot;string&quot;)
 </code></pre>
 <p>That one line replaces the whole open/reader/convert dance. The arguments worth knowing:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Argument</th>
-<th>Why</th>
+<th scope="col">Argument</th>
+<th scope="col">Why</th>
 </tr>
 </thead>
 <tbody>
@@ -1614,64 +1624,64 @@ print(df.head(2))       # first 2 rows
 </tr>
 </tbody>
 </table></div>
-<pre><code class="language-python">peek = pd.read_csv(&quot;data/raw/orders.csv&quot;, dtype=&quot;string&quot;, usecols=[&quot;order_id&quot;, &quot;amount&quot;], nrows=3)
+<pre tabindex="0"><code class="language-python">peek = pd.read_csv(&quot;data/raw/orders.csv&quot;, dtype=&quot;string&quot;, usecols=[&quot;order_id&quot;, &quot;amount&quot;], nrows=3)
 print(peek)
 </code></pre>
-<pre><code class="language-text">  order_id    amount
+<pre tabindex="0"><code class="language-text">  order_id    amount
 0     1001     25.00
 1     1002    130.50
 2     1003  1,200.00
 </code></pre>
 <p>Other readers follow the same pattern: <code>read_excel</code>, <code>read_json</code>, <code>read_parquet</code>, <code>read_sql</code> (Part 4).</p>
 <h2 id="34-selecting-and-filtering">3.4 Selecting and filtering</h2>
-<pre><code class="language-python">print(df[&quot;amount&quot;])              # one column, as a Series
+<pre tabindex="0"><code class="language-python">print(df[&quot;amount&quot;])              # one column, as a Series
 print(df[[&quot;order_id&quot;, &quot;amount&quot;]])  # several columns, as a DataFrame
 </code></pre>
 <p>Filtering uses a <strong>boolean mask</strong>: a column of True/False, one per row.</p>
-<pre><code class="language-python">print(df[&quot;amount&quot;] &gt; 100)                  # 0 False, 1 True, 2 True
+<pre tabindex="0"><code class="language-python">print(df[&quot;amount&quot;] &gt; 100)                  # 0 False, 1 True, 2 True
 print(df[df[&quot;amount&quot;] &gt; 100])              # only matching rows
 print(df.loc[df[&quot;amount&quot;] &gt; 100, [&quot;order_id&quot;, &quot;amount&quot;]])   # rows AND columns
 </code></pre>
 <p>Combine conditions with <code>&amp;</code> (and), <code>|</code> (or), <code>~</code> (not) — and <strong>wrap each condition in brackets</strong>, because <code>&amp;</code> binds tighter than <code>&gt;</code>:</p>
-<pre><code class="language-python">mask = (df[&quot;amount&quot;] &gt; 100) &amp; (df[&quot;country&quot;] == &quot;US&quot;)
+<pre tabindex="0"><code class="language-python">mask = (df[&quot;amount&quot;] &gt; 100) &amp; (df[&quot;country&quot;] == &quot;US&quot;)
 print(df[mask])
 </code></pre>
 <p><code>df.query("...")</code> is a readable alternative when the expression is simple:</p>
-<pre><code class="language-python">print(df.query(&quot;amount &gt; 100 and country == 'US'&quot;))
+<pre tabindex="0"><code class="language-python">print(df.query(&quot;amount &gt; 100 and country == 'US'&quot;))
 </code></pre>
 <blockquote class="callout callout-warning"><p><strong class="callout-label">Warning</strong> <code>and</code>/<code>or</code>/<code>not</code> do not work on masks. Use <code>&amp;</code>, <code>|</code>, <code>~</code>, each condition in its own brackets. This is the single most common pandas error message you will see: <em>"The truth value of a Series is ambiguous."</em></p>
 </blockquote>
 <h2 id="35-adding-and-changing-columns">3.5 Adding and changing columns</h2>
 <p>Assignment works on whole columns, instantly:</p>
-<pre><code class="language-python">df[&quot;amount_pence&quot;] = (df[&quot;amount&quot;] * 100).round().astype(&quot;int64&quot;)
+<pre tabindex="0"><code class="language-python">df[&quot;amount_pence&quot;] = (df[&quot;amount&quot;] * 100).round().astype(&quot;int64&quot;)
 df[&quot;is_large&quot;] = df[&quot;amount&quot;] &gt; 100
 df[&quot;country&quot;] = df[&quot;country&quot;].str.upper()
 </code></pre>
 <p><code>np.where</code> (or a comprehension for small frames) does if/else per row:</p>
-<pre><code class="language-python">import numpy as np
+<pre tabindex="0"><code class="language-python">import numpy as np
 
 df[&quot;tier&quot;] = np.where(df[&quot;amount&quot;] &gt; 1000, &quot;gold&quot;, &quot;standard&quot;)
 </code></pre>
 <h2 id="36-types-the-part-that-saves-you">3.6 Types: the part that saves you</h2>
 <p>Everything you read is text. Cast it deliberately, and decide up front what happens to values that will not convert.</p>
-<pre><code class="language-python">orders[&quot;amount&quot;] = pd.to_numeric(
+<pre tabindex="0"><code class="language-python">orders[&quot;amount&quot;] = pd.to_numeric(
     orders[&quot;amount&quot;].str.replace(&quot;,&quot;, &quot;&quot;, regex=False).str.strip(),
     errors=&quot;coerce&quot;,           # unparseable -&gt; NaN instead of raising
 )
 orders[&quot;order_date&quot;] = pd.to_datetime(orders[&quot;order_date&quot;], errors=&quot;coerce&quot;)
 </code></pre>
 <p><code>errors="coerce"</code> gives you <code>NaN</code> / <code>NaT</code> for values that fail. That is usually what you want in ETL — not because you ignore them, but because you want to <strong>count and report</strong> them rather than crash on row 3.</p>
-<pre><code class="language-python">print(orders[&quot;amount&quot;].isna().sum())      # how many failed
+<pre tabindex="0"><code class="language-python">print(orders[&quot;amount&quot;].isna().sum())      # how many failed
 </code></pre>
 <p>Converting a whole frame's dtypes at the end, for storage:</p>
-<pre><code class="language-python">df[&quot;amount_pence&quot;] = df[&quot;amount_pence&quot;].astype(&quot;int64&quot;)
+<pre tabindex="0"><code class="language-python">df[&quot;amount_pence&quot;] = df[&quot;amount_pence&quot;].astype(&quot;int64&quot;)
 df[&quot;note&quot;] = df[&quot;note&quot;].astype(&quot;string&quot;)
 </code></pre>
 <blockquote class="callout callout-important"><p><strong class="callout-label">Important</strong> Integer columns with missing values need pandas' nullable <code>Int64</code> (capital I). Plain <code>int64</code> cannot hold <code>NaN</code>, so pandas silently converts the column to float — and <code>1001</code> becomes <code>1001.0</code>.</p>
 </blockquote>
 <h2 id="37-text-operations-with-str">3.7 Text operations with <code>.str</code></h2>
 <p><code>.str</code> gives you the string methods from Part 1, applied to a whole column at once:</p>
-<pre><code class="language-python">orders[&quot;currency&quot;] = orders[&quot;currency&quot;].str.strip().str.upper()
+<pre tabindex="0"><code class="language-python">orders[&quot;currency&quot;] = orders[&quot;currency&quot;].str.strip().str.upper()
 orders[&quot;customer_id&quot;] = orders[&quot;customer_id&quot;].str.strip()
 
 print(orders[&quot;country&quot;].str.contains(&quot;U&quot;))        # True/False per row
@@ -1681,7 +1691,7 @@ print(orders[&quot;customer_id&quot;].str[:2])               # first two charact
 </code></pre>
 <p>Chaining works because each <code>.str</code> call returns a new Series. There is no <code>inplace</code>; you assign the result.</p>
 <h2 id="38-missing-values">3.8 Missing values</h2>
-<pre><code class="language-python">print(df[&quot;amount&quot;].isna())          # True where missing
+<pre tabindex="0"><code class="language-python">print(df[&quot;amount&quot;].isna())          # True where missing
 print(df[&quot;amount&quot;].notna())
 print(df.dropna(subset=[&quot;amount&quot;]))     # drop rows missing a required field
 print(df[&quot;country&quot;].fillna(&quot;UNKNOWN&quot;))
@@ -1693,7 +1703,7 @@ print(df[&quot;country&quot;].fillna(&quot;UNKNOWN&quot;))
 <li><strong>Unknown but useful</strong> (<code>country</code>): fill with <code>"UNKNOWN"</code> so totals still add up.</li>
 </ul>
 <h2 id="39-duplicates">3.9 Duplicates</h2>
-<pre><code class="language-python">print(df.duplicated(subset=[&quot;order_id&quot;]).sum())     # how many repeats
+<pre tabindex="0"><code class="language-python">print(df.duplicated(subset=[&quot;order_id&quot;]).sum())     # how many repeats
 
 df = df.drop_duplicates(subset=[&quot;order_id&quot;], keep=&quot;last&quot;)
 </code></pre>
@@ -1731,18 +1741,18 @@ df = df.drop_duplicates(subset=[&quot;order_id&quot;], keep=&quot;last&quot;)
 <figcaption>A left join keeps every order and attaches the customer where it exists. Blank cells on the right are not a formatting bug — they are the data telling you something.</figcaption>
 </figure>
 
-<pre><code class="language-python">orders = orders.merge(
+<pre tabindex="0"><code class="language-python">orders = orders.merge(
     customers[[&quot;customer_id&quot;, &quot;name&quot;, &quot;country&quot;]],
     on=&quot;customer_id&quot;,
     how=&quot;left&quot;,
     validate=&quot;many_to_one&quot;,
 )
 </code></pre>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Part</th>
-<th>Meaning</th>
+<th scope="col">Part</th>
+<th scope="col">Meaning</th>
 </tr>
 </thead>
 <tbody>
@@ -1769,19 +1779,19 @@ df = df.drop_duplicates(subset=[&quot;order_id&quot;], keep=&quot;last&quot;)
 </tbody>
 </table></div>
 <p>That last argument is worth the habit on its own: it turns a silent row explosion into a loud error.</p>
-<pre><code class="language-python">print(orders[&quot;name&quot;].isna().sum())      # orders whose customer was not found
+<pre tabindex="0"><code class="language-python">print(orders[&quot;name&quot;].isna().sum())      # orders whose customer was not found
 </code></pre>
 <p>Unmatched left-join rows get <code>NaN</code> in the right-hand columns. That is how you find referential integrity problems — order <code>1007</code> points at <code>C999</code>, which does not exist.</p>
 <h2 id="311-grouping-and-aggregating">3.11 Grouping and aggregating</h2>
 <p>Group by one or more columns, then compute per group:</p>
-<pre><code class="language-python">summary = (
+<pre tabindex="0"><code class="language-python">summary = (
     clean.groupby([&quot;order_month&quot;, &quot;country&quot;], as_index=False)
     .agg(orders=(&quot;order_id&quot;, &quot;count&quot;), revenue=(&quot;amount&quot;, &quot;sum&quot;))
     .sort_values([&quot;order_month&quot;, &quot;revenue&quot;], ascending=[True, False])
 )
 summary[&quot;revenue&quot;] = summary[&quot;revenue&quot;].round(2)
 </code></pre>
-<pre><code class="language-text">  order_month country  orders  revenue
+<pre tabindex="0"><code class="language-text">  order_month country  orders  revenue
 1     2026-01      US       7  1630.45
 0     2026-01      UK       7   332.45
 2     2026-02      US       1    87.49
@@ -1789,15 +1799,15 @@ summary[&quot;revenue&quot;] = summary[&quot;revenue&quot;].round(2)
 <p><code>agg(new_name=("column", "function"))</code> is the syntax to memorise. The functions you need: <code>count</code>, <code>sum</code>, <code>mean</code>, <code>min</code>, <code>max</code>, <code>nunique</code> (distinct count), <code>median</code>.</p>
 <p><code>as_index=False</code> keeps the group keys as ordinary columns instead of putting them in the index. Use it when the result is going to a file or a database.</p>
 <p>For a cross-tab view, <code>pivot_table</code> is a one-liner:</p>
-<pre><code class="language-python">print(people.pivot_table(index=&quot;country&quot;, values=&quot;amount&quot;, aggfunc=&quot;sum&quot;))
+<pre tabindex="0"><code class="language-python">print(people.pivot_table(index=&quot;country&quot;, values=&quot;amount&quot;, aggfunc=&quot;sum&quot;))
 </code></pre>
 <h2 id="312-sorting">3.12 Sorting</h2>
-<pre><code class="language-python">df = df.sort_values(&quot;amount&quot;, ascending=False)
+<pre tabindex="0"><code class="language-python">df = df.sort_values(&quot;amount&quot;, ascending=False)
 df = df.sort_values([&quot;country&quot;, &quot;amount&quot;], ascending=[True, False])
 print(df.nlargest(3, &quot;amount&quot;))      # top 3 by a column
 </code></pre>
 <h2 id="313-writing-results">3.13 Writing results</h2>
-<pre><code class="language-python">clean.to_csv(&quot;data/out/orders_clean.csv&quot;, index=False)
+<pre tabindex="0"><code class="language-python">clean.to_csv(&quot;data/out/orders_clean.csv&quot;, index=False)
 clean.to_parquet(&quot;data/out/orders_clean.parquet&quot;, index=False)
 clean.to_excel(&quot;data/out/orders_clean.xlsx&quot;, index=False)   # needs openpyxl
 </code></pre>
@@ -1809,7 +1819,7 @@ clean.to_excel(&quot;data/out/orders_clean.xlsx&quot;, index=False)   # needs op
 </ul>
 <h2 id="314-the-full-cleaning-script">3.14 The full cleaning script</h2>
 <p>This is the whole transform, start to finish, on the messy dataset from Part 2. Read it once, then read it again — this pattern is the core of the job.</p>
-<pre><code class="language-python">from pathlib import Path
+<pre tabindex="0"><code class="language-python">from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -1894,7 +1904,7 @@ summary.to_csv(OUT / &quot;revenue_by_month_country.csv&quot;, index=False)
 rejects.to_csv(OUT / &quot;orders_rejects.csv&quot;, index=False)
 </code></pre>
 <p>Real output, unedited:</p>
-<pre><code class="language-text">dropped 1 duplicate rows
+<pre tabindex="0"><code class="language-text">dropped 1 duplicate rows
 clean=15 rejects=4
   order_id        reject_reason
 0     1004   amount_not_numeric
@@ -1911,20 +1921,20 @@ clean=15 rejects=4
 </blockquote>
 <h2 id="315-parsing-dates-is-where-truth-goes-to-die">3.15 Parsing dates is where truth goes to die</h2>
 <p><code>pd.to_datetime</code> guesses American month-first order when a date is ambiguous. Watch what that does:</p>
-<pre><code class="language-python">import pandas as pd
+<pre tabindex="0"><code class="language-python">import pandas as pd
 
 s = pd.Series([&quot;05/01/2026&quot;, &quot;12/01/2026&quot;], dtype=&quot;string&quot;)
 print(&quot;explicit :&quot;, pd.to_datetime(s, format=&quot;%d/%m/%Y&quot;).dt.date.tolist())
 print(&quot;guessing :&quot;, pd.to_datetime(s, errors=&quot;coerce&quot;).dt.date.tolist())
 </code></pre>
-<pre><code class="language-text">explicit : [datetime.date(2026, 1, 5), datetime.date(2026, 1, 12)]
+<pre tabindex="0"><code class="language-text">explicit : [datetime.date(2026, 1, 5), datetime.date(2026, 1, 12)]
 guessing : [datetime.date(2026, 5, 1), datetime.date(2026, 12, 1)]
 </code></pre>
 <p>Same input. <code>05/01/2026</code> became <strong>1 May</strong> instead of <strong>5 January</strong>, silently, with no error. If your source is <code>DD/MM/YYYY</code>, always pass the format:</p>
-<pre><code class="language-python">pd.to_datetime(col, format=&quot;%d/%m/%Y&quot;, errors=&quot;coerce&quot;)
+<pre tabindex="0"><code class="language-python">pd.to_datetime(col, format=&quot;%d/%m/%Y&quot;, errors=&quot;coerce&quot;)
 </code></pre>
 <p>ISO dates (<code>2026-01-05</code>) are unambiguous and why everyone standardises on them. Other useful pieces:</p>
-<pre><code class="language-python">clean[&quot;order_date&quot;].dt.year
+<pre tabindex="0"><code class="language-python">clean[&quot;order_date&quot;].dt.year
 clean[&quot;order_date&quot;].dt.to_period(&quot;M&quot;)     # 2026-01
 clean[&quot;order_date&quot;].dt.date               # drop the time
 (clean[&quot;shipped_date&quot;] - clean[&quot;order_date&quot;]).dt.days   # differences
@@ -1934,16 +1944,16 @@ pd.Timestamp(&quot;2026-01-01&quot;)                # a single date
 <p>pandas 3.0 (January 2026) made two changes that affect everyday code:</p>
 <p><strong>1. Text columns have their own <code>str</code> dtype.</strong> <code>df["name"].dtype</code> is now <code>str</code>, not <code>object</code>. A <code>str</code> column can only hold text or missing values, so putting a number in it raises an error instead of quietly creating a mixed column. Check text columns with <code>pd.api.types.is_string_dtype(df[col])</code> rather than comparing to <code>object</code>.</p>
 <p><strong>2. Copy-on-Write is the only behaviour.</strong> Every filter or selection gives you something that behaves like a copy. Chained assignment — the classic <code>df["a"][mask] = 1</code> — now silently does nothing. Assign in one step instead:</p>
-<pre><code class="language-python">df.loc[mask, &quot;a&quot;] = 1          # right
+<pre tabindex="0"><code class="language-python">df.loc[mask, &quot;a&quot;] = 1          # right
 df[&quot;a&quot;][mask] = 1              # does nothing in pandas 3
 </code></pre>
 <p>The good news: <code>SettingWithCopyWarning</code> is gone, and you can stop sprinkling <code>.copy()</code> everywhere.</p>
 <h2 id="317-habits-that-keep-pandas-fast">3.17 Habits that keep pandas fast</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Do</th>
-<th>Do not</th>
+<th scope="col">Do</th>
+<th scope="col">Do not</th>
 </tr>
 </thead>
 <tbody>
@@ -1983,11 +1993,11 @@ df[&quot;a&quot;][mask] = 1              # does nothing in pandas 3
 <li><strong>Stretch.</strong> Add a <code>days_since_signup</code> column by joining <code>signup_date</code> and subtracting from the order date.</li>
 </ol>
 <h2 id="319-errors-you-will-hit">3.19 Errors you will hit</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Message</th>
-<th>Meaning</th>
+<th scope="col">Message</th>
+<th scope="col">Meaning</th>
 </tr>
 </thead>
 <tbody>
@@ -2023,12 +2033,12 @@ df[&quot;a&quot;][mask] = 1              # does nothing in pandas 3
 <p>A CSV is a file. A database is a service that indexes, enforces rules, and lets many things read it at once. The final <code>L</code> in ETL is usually a database, and the difference between a beginner's load and a professional one is one word: <strong>idempotency</strong> — running the job twice must give the same result as running it once.</p>
 <p>This part uses <strong>SQLite</strong>: a complete SQL database in a single file, built into Python, no server to install. Everything you learn transfers to Postgres, MySQL, Snowflake and BigQuery.</p>
 <h2 id="41-why-not-just-write-another-csv">4.1 Why not just write another CSV?</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th></th>
-<th>CSV</th>
-<th>Database</th>
+<th scope="col"></th>
+<th scope="col">CSV</th>
+<th scope="col">Database</th>
 </tr>
 </thead>
 <tbody>
@@ -2061,7 +2071,7 @@ df[&quot;a&quot;][mask] = 1              # does nothing in pandas 3
 </table></div>
 <p>That last point matters most. If a load crashes halfway, a transaction leaves the table exactly as it was. A half-written CSV is a mystery for the next person.</p>
 <h2 id="42-sqlite-in-ten-lines">4.2 SQLite in ten lines</h2>
-<pre><code class="language-python">import sqlite3
+<pre tabindex="0"><code class="language-python">import sqlite3
 
 conn = sqlite3.connect(&quot;data/warehouse.db&quot;)     # creates the file if needed
 conn.execute(
@@ -2087,11 +2097,11 @@ conn.close()
 <p>SQLite types are simple: <code>TEXT</code>, <code>INTEGER</code>, <code>REAL</code>, <code>BLOB</code>. Dates go in as ISO-format <code>TEXT</code> (<code>2026-01-02</code>), which sorts correctly as a string — which is why ISO dates are the universal standard.</p>
 <h2 id="43-what-the-ddl-is-telling-you">4.3 What the DDL is telling you</h2>
 <p><code>CREATE TABLE</code> is where you encode your assumptions, and the database then enforces them for you:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Piece</th>
-<th>Means</th>
+<th scope="col">Piece</th>
+<th scope="col">Means</th>
 </tr>
 </thead>
 <tbody>
@@ -2116,7 +2126,7 @@ conn.close()
 <p>Prefer <code>order_id TEXT PRIMARY KEY</code> over trusting your code to deduplicate. Constraints are code that cannot be forgotten.</p>
 <h2 id="44-inserting-many-rows">4.4 Inserting many rows</h2>
 <p>One <code>execute</code> per row is slow. <code>executemany</code> with a list of tuples is the norm:</p>
-<pre><code class="language-python">rows = [
+<pre tabindex="0"><code class="language-python">rows = [
     (r.order_id, r.customer_id, r.country, r.order_date.date().isoformat(), float(r.amount), run_ts)
     for r in clean.itertuples(index=False)
 ]
@@ -2127,7 +2137,7 @@ conn.commit()
 <p><code>itertuples()</code> is the acceptable way to walk a DataFrame row by row — it is much faster than <code>iterrows()</code>, and it is fine for the moment you hand rows to a database driver.</p>
 <h2 id="45-upsert-the-most-important-sql-you-will-write">4.5 Upsert: the most important SQL you will write</h2>
 <p>A plain <code>INSERT</code> fails on a duplicate primary key. An <strong>upsert</strong> means "insert, or update if it already exists":</p>
-<pre><code class="language-sql">INSERT INTO fact_orders (order_id, customer_id, country, order_date, amount, loaded_at)
+<pre tabindex="0"><code class="language-sql">INSERT INTO fact_orders (order_id, customer_id, country, order_date, amount, loaded_at)
 VALUES (?, ?, ?, ?, ?, ?)
 ON CONFLICT(order_id) DO UPDATE SET
     customer_id = excluded.customer_id,
@@ -2138,13 +2148,13 @@ ON CONFLICT(order_id) DO UPDATE SET
 </code></pre>
 <p><code>excluded</code> is the row you tried to insert. This single statement makes the load idempotent: run it once or five times, the table ends up the same, with <code>loaded_at</code> showing the latest run.</p>
 <p>Verified behaviour (this is real output from the script in 4.10):</p>
-<pre><code class="language-text">loaded 15 rows, table now holds 15
+<pre tabindex="0"><code class="language-text">loaded 15 rows, table now holds 15
 after second load: 15 rows (same as before: True)
 </code></pre>
 <blockquote class="callout callout-important"><p><strong class="callout-label">Important</strong> "Delete the table and reload" is not idempotency, it is a maintenance window. Use an upsert, or load into a staging table and <code>MERGE</code>/swap. Your future on-call self will thank you.</p>
 </blockquote>
 <h2 id="46-reading-data-back-with-pandas">4.6 Reading data back with pandas</h2>
-<pre><code class="language-python">import pandas as pd
+<pre tabindex="0"><code class="language-python">import pandas as pd
 
 print(pd.read_sql_query(
     &quot;&quot;&quot;
@@ -2156,23 +2166,23 @@ print(pd.read_sql_query(
     conn,
 ))
 </code></pre>
-<pre><code class="language-text">  country  orders  revenue
+<pre tabindex="0"><code class="language-text">  country  orders  revenue
 0      US       8  1717.94
 1      UK       7   332.45
 </code></pre>
 <p><code>read_sql_query</code> returns a DataFrame, so everything from Part 3 applies immediately. This is how you check a load went in correctly — not by trusting the log line that said "success".</p>
 <p>Part 5.3 wraps exactly this into <code>query.py</code>, a small script you can point at any warehouse file you build. Open <code>data/warehouse.db</code> in a tool like DB Browser for SQLite and you can see the same rows with your eyes.</p>
 <h2 id="47-parameterised-queries-always">4.7 Parameterised queries, always</h2>
-<pre><code class="language-python">conn.execute(&quot;SELECT amount FROM t WHERE id = ?&quot;, (&quot;2&quot;,))
+<pre tabindex="0"><code class="language-python">conn.execute(&quot;SELECT amount FROM t WHERE id = ?&quot;, (&quot;2&quot;,))
 </code></pre>
 <p>Never build SQL with f-strings:</p>
-<pre><code class="language-python"># NEVER do this
+<pre tabindex="0"><code class="language-python"># NEVER do this
 conn.execute(f&quot;SELECT * FROM orders WHERE customer = '{name}'&quot;)
 </code></pre>
 <p>If <code>name</code> is <code>O'Brien</code> the query breaks; if it is <code>'; DROP TABLE orders; --</code> you have a very bad day. The <code>?</code> placeholder lets the driver escape values safely. Every database driver has this (<code>%s</code> for Postgres, named params elsewhere).</p>
 <h2 id="48-incremental-loads-the-watermark">4.8 Incremental loads: the watermark</h2>
 <p>Reloading 10 million rows every night is wasteful. Instead, remember how far you got:</p>
-<pre><code class="language-python">watermark = conn.execute(&quot;SELECT MAX(order_date) FROM fact_orders&quot;).fetchone()[0]
+<pre tabindex="0"><code class="language-python">watermark = conn.execute(&quot;SELECT MAX(order_date) FROM fact_orders&quot;).fetchone()[0]
 print(watermark)      # '2026-02-02'
 
 new_rows = clean[clean[&quot;order_date&quot;] &gt; pd.Timestamp(watermark)]
@@ -2186,7 +2196,7 @@ new_rows = clean[clean[&quot;order_date&quot;] &gt; pd.Timestamp(watermark)]
 <blockquote class="callout callout-warning"><p><strong class="callout-label">Warning</strong> Watermarks and late-arriving data fight each other. If a row for last Tuesday shows up today and your filter is <code>&gt; watermark</code>, you will never load it. Either use <code>&gt;=</code> with an upsert, or re-process a rolling window (e.g. the last 7 days) every run.</p>
 </blockquote>
 <h2 id="49-connections-transactions-and-closing">4.9 Connections, transactions, and closing</h2>
-<pre><code class="language-python">conn = sqlite3.connect(DB)
+<pre tabindex="0"><code class="language-python">conn = sqlite3.connect(DB)
 try:
     conn.execute(DDL)
     conn.executemany(UPSERT, rows)
@@ -2202,10 +2212,10 @@ finally:
 </ul>
 <h2 id="410-a-lesson-i-learned-the-hard-way-while-writing-this">4.10 A lesson I learned the hard way while writing this</h2>
 <p>The first version of this course's scripts created the table like this:</p>
-<pre><code class="language-sql">CREATE TABLE IF NOT EXISTS fact_orders ( ... );
+<pre tabindex="0"><code class="language-sql">CREATE TABLE IF NOT EXISTS fact_orders ( ... );
 </code></pre>
 <p>Then I changed the table to add a <code>country</code> column and re-ran. The script crashed:</p>
-<pre><code class="language-text">sqlite3.OperationalError: table fact_orders has no column named country
+<pre tabindex="0"><code class="language-text">sqlite3.OperationalError: table fact_orders has no column named country
 </code></pre>
 <p><code>IF NOT EXISTS</code> means <em>"if a table with this name exists, do nothing at all"</em>. It does <strong>not</strong> mean "make the table look like this". The old table was still there, without the new column.</p>
 <p>This is <strong>schema drift</strong>, and it is one of the most common production failures in data engineering. The fixes, in increasing order of seriousness:</p>
@@ -2217,12 +2227,12 @@ finally:
 <p>Whichever you pick: the schema is part of the code, so it belongs in version control, not in someone's memory.</p>
 <h2 id="411-indexes-briefly">4.11 Indexes, briefly</h2>
 <p>A primary key is indexed automatically. Add an index on the columns people filter by:</p>
-<pre><code class="language-sql">CREATE INDEX IF NOT EXISTS idx_fact_orders_date ON fact_orders (order_date);
+<pre tabindex="0"><code class="language-sql">CREATE INDEX IF NOT EXISTS idx_fact_orders_date ON fact_orders (order_date);
 </code></pre>
 <p>That turns a full-table scan into a lookup. Add indexes for the queries that run often; every index also slows down inserts slightly, so do not index everything.</p>
 <h2 id="412-the-sql-you-actually-need">4.12 The SQL you actually need</h2>
 <p>You do not need to be a SQL expert to do ETL, but you need these six shapes:</p>
-<pre><code class="language-sql">-- filter
+<pre tabindex="0"><code class="language-sql">-- filter
 SELECT * FROM fact_orders WHERE country = 'UK';
 
 -- aggregate
@@ -2248,12 +2258,12 @@ SELECT * FROM fact_orders ORDER BY order_date DESC LIMIT 10;
 <p>If you can read those, you can read most pipelines.</p>
 <h2 id="413-moving-beyond-sqlite">4.13 Moving beyond SQLite</h2>
 <p>SQLite is perfect for learning, local analysis, and small tools. When several processes or people need to write at once, you move to a server database:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Target</th>
-<th>Python package</th>
-<th>Notes</th>
+<th scope="col">Target</th>
+<th scope="col">Python package</th>
+<th scope="col">Notes</th>
 </tr>
 </thead>
 <tbody>
@@ -2284,7 +2294,7 @@ SELECT * FROM fact_orders ORDER BY order_date DESC LIMIT 10;
 </tr>
 </tbody>
 </table></div>
-<pre><code class="language-python"># Postgres, with psycopg 3
+<pre tabindex="0"><code class="language-python"># Postgres, with psycopg 3
 import psycopg
 
 with psycopg.connect(&quot;host=localhost dbname=analytics user=etl password=...&quot;) as conn:
@@ -2292,7 +2302,7 @@ with psycopg.connect(&quot;host=localhost dbname=analytics user=etl password=...
         cur.executemany(UPSERT.replace(&quot;?&quot;, &quot;%s&quot;), rows)   # note the placeholder
 </code></pre>
 <p>And for analysing files locally without a server at all, <strong>DuckDB</strong> is often the best tool: it runs SQL directly on Parquet and CSV, from Python, with no loading step.</p>
-<pre><code class="language-python">import duckdb
+<pre tabindex="0"><code class="language-python">import duckdb
 
 print(duckdb.sql(&quot;SELECT country, SUM(amount) FROM 'data/out/orders_clean.parquet' GROUP BY 1&quot;))
 </code></pre>
@@ -2308,11 +2318,11 @@ print(duckdb.sql(&quot;SELECT country, SUM(amount) FROM 'data/out/orders_clean.p
 <li><strong>Stretch.</strong> Add <code>CREATE INDEX</code> on <code>order_date</code> and compare a date-filtered query before and after.</li>
 </ol>
 <h2 id="415-errors-you-will-hit">4.15 Errors you will hit</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Message</th>
-<th>Meaning</th>
+<th scope="col">Message</th>
+<th scope="col">Meaning</th>
 </tr>
 </thead>
 <tbody>
@@ -2387,7 +2397,7 @@ print(duckdb.sql(&quot;SELECT country, SUM(amount) FROM 'data/out/orders_clean.p
 </figure>
 
 <h2 id="51-the-code">5.1 The code</h2>
-<pre><code class="language-python">&quot;&quot;&quot;pipeline.py - a tiny end-to-end ETL job.
+<pre tabindex="0"><code class="language-python">&quot;&quot;&quot;pipeline.py - a tiny end-to-end ETL job.
 
 extract   : data/raw/orders.csv + data/raw/customers.csv
 transform : clean, validate, enrich
@@ -2602,9 +2612,9 @@ if __name__ == &quot;__main__&quot;:
     sys.exit(main())
 </code></pre>
 <h2 id="52-running-it">5.2 Running it</h2>
-<pre><code class="language-bash">python pipeline.py --run-date 2026-01-06
+<pre tabindex="0"><code class="language-bash">python pipeline.py --run-date 2026-01-06
 </code></pre>
-<pre><code class="language-text">2026-11-29 19:05:03,069 INFO    run_date=2026-01-06 input=data/raw
+<pre tabindex="0"><code class="language-text">2026-11-29 19:05:03,069 INFO    run_date=2026-01-06 input=data/raw
 2026-11-29 19:05:03,073 INFO    extracted: 20 order rows, 4 customers
 2026-11-29 19:05:03,087 INFO    transformed: 15 clean, 4 rejected (21% rejected)
 2026-11-29 19:05:03,136 INFO    loaded 15 rows; summary:
@@ -2613,30 +2623,30 @@ country  orders  revenue
      US       8  1717.94
 </code></pre>
 <p>Run it a second time, unchanged, and check the warehouse:</p>
-<pre><code class="language-bash">python pipeline.py --run-date 2026-01-06
+<pre tabindex="0"><code class="language-bash">python pipeline.py --run-date 2026-01-06
 python -c &quot;import sqlite3; print(sqlite3.connect('data/warehouse.db').execute('select count(*) from fact_orders').fetchone()[0])&quot;
 </code></pre>
-<pre><code class="language-text">15
+<pre tabindex="0"><code class="language-text">15
 </code></pre>
 <p>Fifteen, not thirty. That is idempotency, and it is the difference between a script and a pipeline.</p>
 <p><code>load()</code> also checks itself now. After the upsert it puts this batch's <code>order_id</code>s into a temporary table, joins them back to <code>fact_orders</code>, and refuses to report success if any of them is missing. When I forced one row to be dropped, the run failed like this instead of printing <code>loaded 15 rows</code>:</p>
-<pre><code class="language-text">load verification failed: sent 15 rows, found 14 of them in data/guardtest.db
+<pre tabindex="0"><code class="language-text">load verification failed: sent 15 rows, found 14 of them in data/guardtest.db
 </code></pre>
 <p>The count is of <strong>the rows this run wrote</strong>, not the whole table — which is why <code>--since 2026-02-01</code> can load one row into a fifteen-row table and still pass. Compare the batch against the table by key; never assume <code>COUNT(*) == len(rows)</code>.</p>
 <p>Break it on purpose — tighten the quality gate:</p>
-<pre><code class="language-bash">python pipeline.py --run-date 2026-01-06 --max-reject-rate 0.05
+<pre tabindex="0"><code class="language-bash">python pipeline.py --run-date 2026-01-06 --max-reject-rate 0.05
 echo $?     # 1  &lt;- non-zero, so the scheduler knows it failed
 </code></pre>
-<pre><code class="language-text">2026-11-29 19:05:04,748 ERROR   reject rate 21% exceeds the 5% limit - stopping
+<pre tabindex="0"><code class="language-text">2026-11-29 19:05:04,748 ERROR   reject rate 21% exceeds the 5% limit - stopping
 </code></pre>
 <p>It stopped <em>before</em> loading anything. No partial data, no silent corruption, just an error a human can act on. That message is what you want at 3am.</p>
 <p>The files it leaves behind:</p>
-<pre><code class="language-text">data/out/orders_clean.parquet
+<pre tabindex="0"><code class="language-text">data/out/orders_clean.parquet
 data/out/rejects_2026-01-06.csv
 data/out/summary_2026-01-06.csv
 </code></pre>
 <p>The rejects file is the useful one:</p>
-<pre><code class="language-text">order_id,customer_id,order_date,amount,currency,reject_reason,country
+<pre tabindex="0"><code class="language-text">order_id,customer_id,order_date,amount,currency,reject_reason,country
 1004,C004,2026-01-03,,GBP,amount_not_numeric,
 1006,,2026-01-04,10.0,GBP,missing_customer_id,
 1008,C001,,15.0,GBP,date_not_parseable,
@@ -2645,9 +2655,9 @@ data/out/summary_2026-01-06.csv
 <p>Someone can now fix the source system, instead of asking you why revenue is short.</p>
 <h2 id="53-check-the-load-with-sql-not-with-hope">5.3 Check the load with SQL, not with hope</h2>
 <p>That self-check runs inside the same process, through the same connection, using the same code path that did the insert. It catches a silently dropped row, but it is still the pipeline grading its own homework. The check that counts asks the warehouse, in SQL, from a separate program:</p>
-<pre><code class="language-bash">python query.py
+<pre tabindex="0"><code class="language-bash">python query.py
 </code></pre>
-<pre><code class="language-text">data/warehouse.db: 15 rows, last loaded 2026-11-29T20:59:36+00:00
+<pre tabindex="0"><code class="language-text">data/warehouse.db: 15 rows, last loaded 2026-11-29T20:59:36+00:00
 country  orders  revenue
      US       8  1717.94
      UK       7   332.45
@@ -2657,7 +2667,7 @@ country  orders  revenue
 2026-02       1    87.49
 </code></pre>
 <p><code>query.py</code> is a third script in your folder, and it only ever reads:</p>
-<pre><code class="language-python">&quot;&quot;&quot;query.py - read the warehouse back with SQL.
+<pre tabindex="0"><code class="language-python">&quot;&quot;&quot;query.py - read the warehouse back with SQL.
 
 Run it after pipeline.py:
     python query.py
@@ -2738,9 +2748,9 @@ if __name__ == &quot;__main__&quot;:
 <li><strong>The two reports group differently</strong> — by country, and by month — which is why 14 orders appear in January and 1 in February. When two dashboards disagree, check what they group by first.</li>
 </ul>
 <p>It filters, too — and the filter is a parameter, not string concatenation:</p>
-<pre><code class="language-bash">python query.py --country UK
+<pre tabindex="0"><code class="language-bash">python query.py --country UK
 </code></pre>
-<pre><code class="language-text">data/warehouse.db: 15 rows, last loaded 2026-11-29T20:59:36+00:00
+<pre tabindex="0"><code class="language-text">data/warehouse.db: 15 rows, last loaded 2026-11-29T20:59:36+00:00
 country  orders  revenue
      UK       7   332.45
 
@@ -2749,18 +2759,18 @@ country  orders  revenue
 2026-02       1    87.49
 </code></pre>
 <p>And when the database is missing, it says so and exits 1 instead of pretending:</p>
-<pre><code class="language-bash">python query.py --db data/nope.db
+<pre tabindex="0"><code class="language-bash">python query.py --db data/nope.db
 </code></pre>
-<pre><code class="language-text">no database at data/nope.db
+<pre tabindex="0"><code class="language-text">no database at data/nope.db
 run the load first: python pipeline.py --run-date 2026-01-06
 </code></pre>
 <p>You can also look at the file with your eyes: <strong>DB Browser for SQLite</strong> (free) opens <code>data/warehouse.db</code> as tables you can filter by clicking. It is a normal file, and a whole database.</p>
 <h2 id="54-why-it-is-built-this-way">5.4 Why it is built this way</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Piece</th>
-<th>The reason</th>
+<th scope="col">Piece</th>
+<th scope="col">The reason</th>
 </tr>
 </thead>
 <tbody>
@@ -2812,7 +2822,7 @@ run the load first: python pipeline.py --run-date 2026-01-06
 </table></div>
 <h2 id="55-scheduling-it">5.5 Scheduling it</h2>
 <p>On Linux or macOS, <code>cron</code> is enough:</p>
-<pre><code class="language-bash"># every day at 06:00
+<pre tabindex="0"><code class="language-bash"># every day at 06:00
 0 6 * * * cd /srv/etl &amp;&amp; /srv/etl/.venv/bin/python pipeline.py --run-date $(date +\%F) &gt;&gt; /var/log/etl.log 2&gt;&amp;1
 </code></pre>
 <p>Note the full path to the venv's <code>python</code> — cron does not know about your activated shell, your PATH, or your aliases. That single fact causes a large share of "but it works on my laptop".</p>
@@ -2850,10 +2860,10 @@ run the load first: python pipeline.py --run-date 2026-01-06
 <h2 id="61-tests-the-cheapest-insurance-you-can-buy">6.1 Tests: the cheapest insurance you can buy</h2>
 <p>A test is a tiny piece of code that calls your function with a known input and asserts the output. It runs in milliseconds and tells you the moment you break something.</p>
 <p>The reason <code>transform()</code> in Part 5 takes DataFrames and returns DataFrames — no file paths, no database, no clock — is that this makes it testable.</p>
-<pre><code class="language-bash">pip install pytest
+<pre tabindex="0"><code class="language-bash">pip install pytest
 </code></pre>
 <p><code>test_pipeline.py</code> next to <code>pipeline.py</code>:</p>
-<pre><code class="language-python">import sqlite3
+<pre tabindex="0"><code class="language-python">import sqlite3
 
 import pandas as pd
 import pytest
@@ -2956,9 +2966,9 @@ def test_load_verification_fails_when_rows_go_missing(tmp_path, monkeypatch):
     # really are in the table, which is exactly what a verified load promises
     assert stored_ids(db) == {&quot;1&quot;, &quot;2&quot;}
 </code></pre>
-<pre><code class="language-bash">python -m pytest -q
+<pre tabindex="0"><code class="language-bash">python -m pytest -q
 </code></pre>
-<pre><code class="language-text">.......                                                                   [100%]
+<pre tabindex="0"><code class="language-text">.......                                                                   [100%]
 7 passed in 0.43s
 </code></pre>
 <p>Why these seven tests and not fifty: five cover the rules that are easy to break when someone edits the cleaning code — a valid row survives unchanged, each reject rule fires, and deduplication keeps the last row. That is the whole contract of <code>transform</code>. The last two are the odd ones out: they touch the database, because the load guard in 5.3 can only run there. One proves the guard passes when the counts agree (and that re-running the same batch is still two rows, not four); the other fakes a missing row, asserts the guard raises, and then reads the table back to show both rows really landed — the guard is a lie detector, not a rollback.</p>
@@ -2971,26 +2981,26 @@ def test_load_verification_fails_when_rows_go_missing(tmp_path, monkeypatch):
 </ul>
 <h2 id="62-linting-and-formatting">6.2 Linting and formatting</h2>
 <p>Stop arguing about style. <code>ruff</code> formats and lints in milliseconds, and it replaces a pile of older tools:</p>
-<pre><code class="language-bash">pip install ruff
+<pre tabindex="0"><code class="language-bash">pip install ruff
 ruff format .        # rewrite files in a consistent style
 ruff check .         # report unused imports, undefined names, shadowed variables, common bugs
 ruff check --fix .   # fix the safe ones automatically
 </code></pre>
 <p>The most valuable thing it catches is not style but <strong>mistakes</strong>: an unused variable, a name you meant to define, a comparison against <code>None</code> with <code>==</code>.</p>
 <p>Type hints are optional and worth adding to function signatures you will keep:</p>
-<pre><code class="language-python">def transform(orders: pd.DataFrame, customers: pd.DataFrame) -&gt; tuple[pd.DataFrame, pd.DataFrame]:
+<pre tabindex="0"><code class="language-python">def transform(orders: pd.DataFrame, customers: pd.DataFrame) -&gt; tuple[pd.DataFrame, pd.DataFrame]:
     ...
 </code></pre>
 <p><code>mypy</code> will check them. Start with hints on public functions only; do not let it become a project.</p>
 <h2 id="63-version-control-in-six-commands">6.3 Version control, in six commands</h2>
-<pre><code class="language-bash">git init
+<pre tabindex="0"><code class="language-bash">git init
 git status
 git add .
 git commit -m &quot;Add orders pipeline&quot;
 git log --oneline
 </code></pre>
 <p>Before your first commit, create <code>.gitignore</code>:</p>
-<pre><code class="language-text">.venv/
+<pre tabindex="0"><code class="language-text">.venv/
 __pycache__/
 *.pyc
 .env
@@ -3000,12 +3010,12 @@ data/
 </code></pre>
 <p>Data and credentials do not belong in git. Code, config and schema do.</p>
 <h2 id="64-orchestration-when-cron-stops-being-enough">6.4 Orchestration: when cron stops being enough</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Tool</th>
-<th>Use it when</th>
-<th>Cost</th>
+<th scope="col">Tool</th>
+<th scope="col">Use it when</th>
+<th scope="col">Cost</th>
 </tr>
 </thead>
 <tbody>
@@ -3040,7 +3050,7 @@ data/
 <p>The mental model they all share is a <strong>DAG</strong>: jobs with dependencies, run in order, with retries and logging on each step. Your <code>pipeline.py</code> becomes one task in it, unchanged.</p>
 <h2 id="65-dbt-when-the-transforms-are-all-sql">6.5 dbt: when the transforms are all SQL</h2>
 <p>If your data is already in a warehouse and the transform is "join these tables and aggregate", writing Python is often the wrong tool. <strong>dbt</strong> lets you write each transform as a <code>SELECT</code> in a <code>.sql</code> file, and it handles dependency order, testing, documentation and incremental models.</p>
-<pre><code class="language-sql">-- models/revenue_by_month.sql
+<pre tabindex="0"><code class="language-sql">-- models/revenue_by_month.sql
 select
     date_trunc('month', order_date) as month,
     country,
@@ -3053,7 +3063,7 @@ group by 1, 2
 <p>A very common modern split: <strong>Python for extract and load</strong> (APIs, files, messy sources), <strong>dbt for transform inside the warehouse</strong>. Learn pandas first regardless — you will still need it for the messy edges.</p>
 <h2 id="66-docker-same-environment-everywhere">6.6 Docker: same environment everywhere</h2>
 <p>"Works on my laptop" dies here. A <code>Dockerfile</code> that pins Python and the dependencies:</p>
-<pre><code class="language-dockerfile">FROM python:3.14-slim
+<pre tabindex="0"><code class="language-dockerfile">FROM python:3.14-slim
 
 WORKDIR /app
 COPY requirements.txt .
@@ -3062,13 +3072,13 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 CMD [&quot;python&quot;, &quot;pipeline.py&quot;]
 </code></pre>
-<pre><code class="language-bash">docker build -t orders-pipeline .
+<pre tabindex="0"><code class="language-bash">docker build -t orders-pipeline .
 docker run --rm -v &quot;$PWD/data:/app/data&quot; orders-pipeline
 </code></pre>
 <p>This is the file to reach for when the pipeline must run somewhere that is not your machine. Keep <code>requirements.txt</code> (or a lockfile) accurate; that file <em>is</em> your environment.</p>
 <h2 id="67-pulling-from-an-api">6.7 Pulling from an API</h2>
 <p>The pattern is always the same three problems: pagination, rate limits, and partial failure.</p>
-<pre><code class="language-python">import time
+<pre tabindex="0"><code class="language-python">import time
 import requests
 
 
@@ -3097,7 +3107,7 @@ while True:
 <p>Never commit the API key. <code>os.environ["API_TOKEN"]</code>, as in Part 2.</p>
 <h2 id="68-files-in-the-cloud">6.8 Files in the cloud</h2>
 <p>The same <code>pathlib</code> thinking, different scheme. With S3:</p>
-<pre><code class="language-python">import boto3
+<pre tabindex="0"><code class="language-python">import boto3
 
 s3 = boto3.client(&quot;s3&quot;)
 s3.download_file(&quot;my-bucket&quot;, &quot;exports/orders.csv&quot;, &quot;data/raw/orders.csv&quot;)
@@ -3105,12 +3115,12 @@ s3.upload_file(&quot;data/out/summary.csv&quot;, &quot;my-bucket&quot;, &quot;ou
 </code></pre>
 <p><code>fsspec</code> (and <code>s3fs</code>) lets pandas read cloud paths directly: <code>pd.read_parquet("s3://bucket/path/")</code>. Either way, credentials come from the environment or an IAM role, never from code.</p>
 <h2 id="69-scale-when-pandas-is-not-enough">6.9 Scale: when pandas is not enough</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Data size</th>
-<th>Tool</th>
-<th>Why</th>
+<th scope="col">Data size</th>
+<th scope="col">Tool</th>
+<th scope="col">Why</th>
 </tr>
 </thead>
 <tbody>
@@ -3137,7 +3147,7 @@ s3.upload_file(&quot;data/out/summary.csv&quot;, &quot;my-bucket&quot;, &quot;ou
 </tbody>
 </table></div>
 <p>The honest advice: do not reach for Spark because a file is 2 GB. Try DuckDB or Polars first; they run on one machine and solve most of it.</p>
-<pre><code class="language-python">import duckdb
+<pre tabindex="0"><code class="language-python">import duckdb
 
 print(duckdb.sql(&quot;&quot;&quot;
     SELECT country, round(SUM(amount), 2) AS revenue
@@ -3185,7 +3195,7 @@ print(duckdb.sql(&quot;&quot;&quot;
 <h2 id="files-and-folders">Files and folders</h2>
 <h4 id="filenotfounderror-errno-2-no-such-file-or-directory-dataraworderscsv"><code>FileNotFoundError: [Errno 2] No such file or directory: 'data/raw/orders.csv'</code></h4>
 <p>The pipeline is looking for the practice data and it is not there. Either you have not made it yet, or you are running from the wrong folder. Both are fixed the same way:</p>
-<pre><code class="language-bash">pwd                      # should end in etl-course
+<pre tabindex="0"><code class="language-bash">pwd                      # should end in etl-course
 python3 make_data.py     # writes data/raw/orders.csv (20 rows)
 ls data/raw              # customers.csv  orders.csv
 </code></pre>
@@ -3196,12 +3206,12 @@ ls data/raw              # customers.csv  orders.csv
 <h2 id="pandas">pandas</h2>
 <h4 id="keyerror-amount"><code>KeyError: 'amount'</code></h4>
 <p>The column is not called what you think. Print what is actually there before guessing:</p>
-<pre><code class="language-python">print(df.columns.tolist())
+<pre tabindex="0"><code class="language-python">print(df.columns.tolist())
 </code></pre>
 <p>Common culprits: a leading space (<code>" amount"</code>), capital letters, a renamed export, or the <code>\ufeff</code> mark above. Fix with <code>df.rename(columns={...})</code> once, at the top, instead of hunting for it later.</p>
 <h4 id="typeerror-unsupported-operand-types-for-float-and-str"><code>TypeError: unsupported operand type(s) for +: 'float' and 'str'</code></h4>
 <p>One of the values is still text — a <code>"1,200.00"</code>, a <code>" 42.50 "</code>, or an empty string. Numbers arriving as text is normal; CSV has no types. Convert explicitly and let bad values become <code>NaN</code> instead of crashing:</p>
-<pre><code class="language-python">df[&quot;amount&quot;] = pd.to_numeric(
+<pre tabindex="0"><code class="language-python">df[&quot;amount&quot;] = pd.to_numeric(
     df[&quot;amount&quot;].str.replace(&quot;,&quot;, &quot;&quot;, regex=False).str.strip(),
     errors=&quot;coerce&quot;,
 )
@@ -3217,7 +3227,7 @@ ls data/raw              # customers.csv  orders.csv
 <h2 id="the-database">The database</h2>
 <h4 id="sqlite3operationalerror-no-such-table-fact_orders"><code>sqlite3.OperationalError: no such table: fact_orders</code></h4>
 <p>The table does not exist yet, so the load never ran against this file — often because <code>--db</code> points somewhere else. Check which file you are opening and whether it has any tables:</p>
-<pre><code class="language-bash">python3 -c &quot;import sqlite3;print(sqlite3.connect('data/warehouse.db').execute('select name from sqlite_master').fetchall())&quot;
+<pre tabindex="0"><code class="language-bash">python3 -c &quot;import sqlite3;print(sqlite3.connect('data/warehouse.db').execute('select name from sqlite_master').fetchall())&quot;
 </code></pre>
 <h4 id="sqlite3operationalerror-database-is-locked"><code>sqlite3.OperationalError: database is locked</code></h4>
 <p>Another program is holding the file: DB Browser for SQLite, an open Excel sheet, or a second terminal running a long query. Close it and re-run. If nothing is obviously open, the database lives at <code>data/warehouse.db</code> — check nothing else has it.</p>
@@ -3225,13 +3235,13 @@ ls data/raw              # customers.csv  orders.csv
 <p>Windows, almost always: the file is open in another program, or it sits in a folder your user cannot write to. Move the project out of <code>Program Files</code> / <code>OneDrive</code> and into <code>~/etl-course</code>.</p>
 <h4 id="no-database-at-datawarehousedb"><code>no database at data/warehouse.db</code></h4>
 <p>That is <code>query.py</code> speaking, not a crash. It means exactly what it says: run the load first.</p>
-<pre><code class="language-bash">python3 pipeline.py --run-date 2026-01-06
+<pre tabindex="0"><code class="language-bash">python3 pipeline.py --run-date 2026-01-06
 python3 query.py
 </code></pre>
 <h2 id="the-pipeline">The pipeline</h2>
 <h4 id="reject-rate-21-exceeds-the-25-limit-stopping"><code>reject rate 21% exceeds the 25% limit - stopping</code></h4>
 <p>The guard did its job. Look at what it rejected before changing the limit:</p>
-<pre><code class="language-bash">head -5 data/out/rejects_2026-01-06.csv
+<pre tabindex="0"><code class="language-bash">head -5 data/out/rejects_2026-01-06.csv
 </code></pre>
 <p>The <code>reject_reason</code> column names the rule that fired (<code>amount_not_numeric</code>, <code>date_not_parseable</code>, <code>unknown_customer</code>, …). Fix the data or fix the rule. Raising <code>--max-reject-rate</code> to get past this is how a pipeline silently loads rubbish — and it is the exact mistake this course is trying to teach you not to make.</p>
 <h4 id="load-verification-failed-sent-15-rows-found-0-of-them-in-datawarehousedb"><code>load verification failed: sent 15 rows, found 0 of them in data/warehouse.db</code></h4>
@@ -3240,7 +3250,7 @@ python3 query.py
 <p>The file exists but parsed to zero rows: an empty file, a header-only file, or a <code>--input</code> folder with the wrong name. <code>wc -l data/raw/orders.csv</code> should say 21 lines (header plus 20).</p>
 <h4 id="modulenotfounderror-no-module-named-pyarrow"><code>ModuleNotFoundError: No module named 'pyarrow'</code></h4>
 <p><code>to_parquet</code> needs pyarrow, which ships with pandas only sometimes:</p>
-<pre><code class="language-bash">python3 -m pip install pyarrow
+<pre tabindex="0"><code class="language-bash">python3 -m pip install pyarrow
 </code></pre>
 <p>Then check it is the venv's Python doing the work: your prompt should start with <code>(.venv)</code>.</p>
 <h4 id="the-script-exits-with-status-1-and-no-message-you-recognise">The script exits with status 1 and no message you recognise</h4>
@@ -3263,11 +3273,11 @@ python3 query.py
 <p>Bookmark this. It is the stuff you will look up rather than remember.</p>
 <h2 id="libraries-and-imports">Libraries and imports</h2>
 <p>The four shapes of <code>import</code>, in one place. Why any of this works: Part 1, section 1.15.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Import line</th>
-<th>You then type</th>
+<th scope="col">Import line</th>
+<th scope="col">You then type</th>
 </tr>
 </thead>
 <tbody>
@@ -3319,11 +3329,11 @@ python3 query.py
 </table></div>
 <p>Everything above ships with Python except <code>pandas</code>, <code>numpy</code> and <code>pytest</code>: those need <code>pip install pandas pyarrow pytest</code> (numpy arrives with pandas). <code>as</code> is only a nickname. And <code>ModuleNotFoundError</code> means the venv is off — the prompt must start with <code>(.venv)</code> — or the library was never installed in this environment.</p>
 <h2 id="python-essentials">Python essentials</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Task</th>
-<th>Code</th>
+<th scope="col">Task</th>
+<th scope="col">Code</th>
 </tr>
 </thead>
 <tbody>
@@ -3386,11 +3396,11 @@ python3 query.py
 </tbody>
 </table></div>
 <h2 id="files-and-paths">Files and paths</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Task</th>
-<th>Code</th>
+<th scope="col">Task</th>
+<th scope="col">Code</th>
 </tr>
 </thead>
 <tbody>
@@ -3445,11 +3455,11 @@ python3 query.py
 </tbody>
 </table></div>
 <h2 id="pandas">pandas</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Task</th>
-<th>Code</th>
+<th scope="col">Task</th>
+<th scope="col">Code</th>
 </tr>
 </thead>
 <tbody>
@@ -3572,11 +3582,11 @@ python3 query.py
 </tbody>
 </table></div>
 <h2 id="sql-and-sqlite3">SQL and sqlite3</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Task</th>
-<th>Code</th>
+<th scope="col">Task</th>
+<th scope="col">Code</th>
 </tr>
 </thead>
 <tbody>
@@ -3627,11 +3637,11 @@ python3 query.py
 </tbody>
 </table></div>
 <h2 id="glossary">Glossary</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Term</th>
-<th>Meaning</th>
+<th scope="col">Term</th>
+<th scope="col">Meaning</th>
 </tr>
 </thead>
 <tbody>
@@ -3694,12 +3704,12 @@ python3 query.py
 </tbody>
 </table></div>
 <h2 id="error-decoder">Error decoder</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>You see</th>
-<th>It usually means</th>
-<th>Do this</th>
+<th scope="col">You see</th>
+<th scope="col">It usually means</th>
+<th scope="col">Do this</th>
 </tr>
 </thead>
 <tbody>
@@ -3768,29 +3778,29 @@ python3 query.py
 <h2 id="answer-sketches">Answer sketches</h2>
 <p>Short sketches for the exercises that have one obvious shape. There is always another way.</p>
 <p><strong>Part 1.1</strong> — print ids over 100:</p>
-<pre><code class="language-python">for o in orders:
+<pre tabindex="0"><code class="language-python">for o in orders:
     if o[&quot;amount&quot;] &gt; 100:
         print(o[&quot;order_id&quot;])
 </code></pre>
 <p><strong>Part 1.3</strong> — count per customer:</p>
-<pre><code class="language-python">counts = {}
+<pre tabindex="0"><code class="language-python">counts = {}
 for o in orders:
     counts[o[&quot;customer&quot;]] = counts.get(o[&quot;customer&quot;], 0) + 1
 </code></pre>
 <p><strong>Part 1.4</strong> — pence to pounds:</p>
-<pre><code class="language-python">def pence_to_pounds(pence):
+<pre tabindex="0"><code class="language-python">def pence_to_pounds(pence):
     return round(pence / 100, 2)
 </code></pre>
 <p><strong>Part 1.6</strong> — dedupe and sort, two ways:</p>
-<pre><code class="language-python">sorted(set([&quot;b&quot;, &quot;a&quot;, &quot;b&quot;, &quot;c&quot;]))                  # ['a', 'b', 'c']
+<pre tabindex="0"><code class="language-python">sorted(set([&quot;b&quot;, &quot;a&quot;, &quot;b&quot;, &quot;c&quot;]))                  # ['a', 'b', 'c']
 sorted(dict.fromkeys([&quot;b&quot;, &quot;a&quot;, &quot;b&quot;, &quot;c&quot;]))         # same, order-stable
 </code></pre>
 <p><strong>Part 2.1</strong> — count rows without loading them:</p>
-<pre><code class="language-python">with open(RAW / &quot;orders.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+<pre tabindex="0"><code class="language-python">with open(RAW / &quot;orders.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
     row_count = sum(1 for _ in csv.DictReader(f))
 </code></pre>
 <p><strong>Part 2.2</strong> — total, ignoring unparseable:</p>
-<pre><code class="language-python">with open(RAW / &quot;orders.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+<pre tabindex="0"><code class="language-python">with open(RAW / &quot;orders.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
     rows = list(csv.DictReader(f))
 
 total = sum(
@@ -3799,32 +3809,32 @@ total = sum(
 print(f&quot;{total:.2f}&quot;)
 </code></pre>
 <p><strong>Part 2.5</strong> — guard on row count:</p>
-<pre><code class="language-python">if len(rows) &lt; 10:
+<pre tabindex="0"><code class="language-python">if len(rows) &lt; 10:
     raise ValueError(f&quot;orders.csv has only {len(rows)} rows - expected at least 10&quot;)
 </code></pre>
 <p><strong>Part 3.3</strong> — revenue per customer:</p>
-<pre><code class="language-python">(
+<pre tabindex="0"><code class="language-python">(
     clean.groupby([&quot;customer_id&quot;, &quot;name&quot;], as_index=False)
     .agg(orders=(&quot;order_id&quot;, &quot;count&quot;), revenue=(&quot;amount&quot;, &quot;sum&quot;))
     .sort_values(&quot;revenue&quot;, ascending=False)
 )
 </code></pre>
 <p><strong>Part 3.6</strong> — rejects by reason:</p>
-<pre><code class="language-python">rejects.groupby(&quot;reject_reason&quot;).size().reset_index(name=&quot;rows&quot;)
+<pre tabindex="0"><code class="language-python">rejects.groupby(&quot;reject_reason&quot;).size().reset_index(name=&quot;rows&quot;)
 </code></pre>
 <p><strong>Part 3.7</strong> — quality gate:</p>
-<pre><code class="language-python">rate = len(rejects) / (len(clean) + len(rejects))
+<pre tabindex="0"><code class="language-python">rate = len(rejects) / (len(clean) + len(rejects))
 if rate &gt; 0.10:
     raise ValueError(f&quot;reject rate {rate:.0%} exceeds 10%&quot;)
 </code></pre>
 <p><strong>Part 4.5</strong> — integrity check:</p>
-<pre><code class="language-sql">SELECT o.order_id
+<pre tabindex="0"><code class="language-sql">SELECT o.order_id
 FROM fact_orders o
 LEFT JOIN dim_customers c ON c.customer_id = o.customer_id
 WHERE c.customer_id IS NULL;
 </code></pre>
 <p><strong>Part 4.7</strong> — refuse negative amounts:</p>
-<pre><code class="language-python">if (clean[&quot;amount&quot;] &lt; 0).any():
+<pre tabindex="0"><code class="language-python">if (clean[&quot;amount&quot;] &lt; 0).any():
     log.error(&quot;negative amounts present&quot;)
     return 1
 </code></pre>
@@ -3845,9 +3855,10 @@ WHERE c.customer_id IS NULL;
     <code>make_data.py</code>, <code>clean_orders.py</code>, <code>pipeline.py</code>,
     <code>query.py</code>, <code>test_pipeline.py</code>, <code>requirements.txt</code> —
     and they sit beside <code>course.html</code> inside the zip.</p>
-    <p>Stuck, or found a mistake? <a href="https://github.com/adambeltz2/Learn-Python-ETL/issues/new?body=Version%201.0.5%20-%20section%3A%20">Open an issue</a>
+    <p>Stuck, or found a mistake? <a href="https://github.com/adambeltz2/Learn-Python-ETL/issues/new?body=Version%201.0.6%20-%20section%3A%20">Open an issue</a>
     with the section, the command you typed, and the exact message.</p>
-    <p class="build-stamp">Version 1.0.5 · built 2026-12-07</p>
+    <p class="build-stamp">Version 1.0.6 · built 2026-12-07 ·
+    <a href="https://github.com/adambeltz2/Learn-Python-ETL/blob/main/CHANGELOG.md">what changed</a></p>
   </footer>
 </main>
 

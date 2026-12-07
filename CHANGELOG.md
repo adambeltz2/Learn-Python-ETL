@@ -1,0 +1,70 @@
+# Changelog
+
+What changed in each version of the course. The page footer carries the version and
+the build date, so a copy saved months ago can be identified and compared here.
+
+The course is one page built from `_build/md/`; the number is bumped in
+`_build/build.py` whenever a reader would notice the difference.
+
+## 1.0.6 — 2026-12-07
+
+- **One published copy.** `site/` (the closed Freebuff deployment) is gone, along with
+  the two page copies the build used to write into it. The build now emits
+  `index.html` and `etl-course/course.html` from one string, and a test fails if
+  `site/` reappears. `README.md` and `.gitignore` follow.
+- **This file.** The footer's version stamp now links to the changelog, so "what did
+  1.0.4 fix?" is one click instead of a git log.
+- **Accessibility sweep.** A skip link past the contents button, a visible
+  `:focus-visible` ring, `prefers-reduced-motion` respected by the smooth scrolling,
+  `tabindex="0"` on code blocks and wide tables so a keyboard can reach the part that
+  is scrolled out of view, and `scope="col"` on every table header cell. The three
+  inline SVG figures were already named; the muted text measures 5.6:1 on the light
+  palette and 6.6:1 on the dark one, both above AA.
+
+## 1.0.5 — 2026-12-07
+
+- **Paper printing.** The print stylesheet forces its own light palette instead of
+  trusting the reader's dark mode (browsers drop backgrounds on paper, which left
+  pale text on white), wraps long code lines inside the right margin instead of
+  cutting them off, and keeps code blocks, figures, callouts and table rows from
+  breaking across pages.
+- **Licence.** The copyright line names the GitHub handle `adambeltz2` rather than an
+  assumed full name.
+
+## 1.0.4 — 2026-12-07
+
+- **"Your six weeks"** — the schedule the introduction had been promising: what to
+  open each week, what "done" looks like, and what to cut when a week goes wrong.
+- **"When it breaks"** — a troubleshooting index for the pandas, SQLite and pipeline
+  failures that happen after setup, indexed by the message on screen.
+- **"Map of the course"** — every heading on the page, generated from the same table
+  of contents the contents panel uses, so a 200 KB page without JavaScript is
+  navigable and printable.
+- **Drift guards.** `_build/test_page.py` checks that each shipped script appears
+  verbatim in the page, that every copy is identical, and that the zip matches the
+  page; CI rebuilds from the Markdown with the committed build date pinned and fails
+  on any diff.
+- Favicon and Open Graph metadata, an issue link in the footer, and the MIT licence.
+
+## 1.0.3 — 2026-12-07
+
+- GitHub Pages is named as the live site, now that the Freebuff preview is offline.
+- The hero's "As of" date comes from the build rather than being typed by hand, so it
+  cannot drift from the footer stamp.
+
+## 1.0.2 — 2026-12-07
+
+- The hero links the one-zip download, so a reader landing on the page can take the
+  whole course with them.
+- README's live URL corrected, and the footer no longer claims the scripts sit beside
+  the page when online they live in `etl-course/`.
+
+## 1.0.1 — 2026-12-06
+
+- The header labels the page a single-file edition rather than an offline one, and the
+  Freebuff tag is gone from the byline.
+
+## 1.0.0 — 2026-12-06
+
+- First stamped release: the footer records the version and build date on every
+  generated copy, so a reader can say which copy they have.

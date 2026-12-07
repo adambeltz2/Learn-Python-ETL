@@ -19,14 +19,14 @@ Want it on a phone? Download [`etl-course.zip`](etl-course.zip), unzip it, and o
 | `index.html` | The course, as one self-contained page. **Generated — do not edit by hand.** |
 | `etl-course/` | The companion scripts the course walks through, plus the same `course.html` and a `README.md` with setup steps. |
 | `_build/md/` | The course text, one Markdown file per section. **This is the source of truth.** |
-| `_build/build.py` | Turns the Markdown into `index.html` and the site copies. |
+| `_build/build.py` | Turns the Markdown into `index.html` and `etl-course/course.html`. |
 | `_build/build_all.sh` | Rebuild everything: page, zip, served copies. |
 | `_build/test_page.py` | Integrity tests: copies identical, code blocks match the shipped scripts, zip matches the page. |
 | `_build/requirements.txt` | The pinned build dependency (`markdown`). |
 | `.github/workflows/` | CI that rebuilds and fails on drift; `pages.yml` can publish from the build. |
 | `BACKLOG.md` | Ranked follow-ups, what is already shipped, and what was deliberately rejected. |
 | `LICENSE` | MIT. |
-| `site/` | Freebuff Sites deployment config (`worker.js`, `deploy.json`). Not published — GitHub Pages is the live site. |
+| `CHANGELOG.md` | What changed in each version, so a copy saved months ago can be identified. |
 | `etl-course.zip` | The `etl-course/` folder as one download. |
 
 ## Run the code
@@ -54,8 +54,8 @@ overwritten on the next build.
     pip install markdown          # the only build dependency
     ./_build/build_all.sh
 
-That script rebuilds the page, refreshes `etl-course.zip`, and copies both into
-`site/public/`. Then check that nothing drifted:
+That script rebuilds the page and refreshes `etl-course.zip`. Then check that
+nothing drifted:
 
     python -m pytest -q _build/test_page.py
 
@@ -69,8 +69,9 @@ scripts in `etl-course/` — the course says "type what you see", so a drift the
 from `main`. The same URL holds `etl-course.zip`, `etl-course/course.html` and the
 companion scripts.
 
-The Freebuff Sites deployment under `site/` used to mirror this page and was serving an
-outdated 1.0.0. It has been taken offline so there is only one copy to keep current.
+`CHANGELOG.md` records what changed in each version, so the stamp in the footer can be
+turned into a list of fixes. There is one live copy, built from the Markdown in
+`_build/md/`; nothing is published anywhere else.
 
 ## Licence
 

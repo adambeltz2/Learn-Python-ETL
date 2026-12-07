@@ -10,13 +10,12 @@ import markdown
 HERE = Path(__file__).resolve().parent
 MD_DIR = HERE / "md"
 OUT = HERE.parent / "etl-course" / "course.html"
-SITE = HERE.parent / "site" / "public"
 ROOT = HERE.parent / "index.html"
 
 # The footer stamp on every copy of the page. Bump VERSION by hand when the
 # course changes in a way worth telling a reader about; the date is the day
 # the page was built, so a rebuilt page shows when it was rebuilt.
-VERSION = "1.0.5"
+VERSION = "1.0.6"
 # The stamp is the day the page is built, but it can be pinned with
 # COURSE_BUILD_DATE so a rebuild is byte-identical (CI pins it to the date
 # already baked into the page before diffing).
@@ -58,9 +57,17 @@ CSS = """
   --code-bg:#0d1015;--code-fg:#dde5ef;--inline-bg:rgba(95,208,184,.14);
 }}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+/* a smooth scroll cannot be opted out of if the stylesheet never asks */
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
 body{margin:0;background:var(--bg);color:var(--fg);
   font:1.0625rem/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 1.15rem 5rem}
+/* the only way past a contents button and 177 code blocks without a mouse */
+.skip{position:absolute;left:0;top:0;z-index:30;transform:translateY(-130%);
+  background:var(--card);color:var(--fg);padding:.55rem .9rem;border:1px solid var(--line);
+  border-radius:0 0 .5rem 0;font-weight:650;text-decoration:none}
+.skip:focus{transform:none}
 
 /* header + contents */
 .site-header{position:sticky;top:0;z-index:20;background:var(--bg-90);
@@ -168,11 +175,12 @@ footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-
   :root{--bg:#fff;--bg-90:#fff;--fg:#111;--muted:#3d3d3d;--line:#c2c2c2;--card:#fff;
     --accent:#0b5f52;--accent-soft:#eef2f1;--note:#1d3fb0;--note-soft:#eef1fa;
     --warn:#8a4409;--warn-soft:#faf1e8;--code-bg:#f4f4f3;--code-fg:#111;--inline-bg:#eeeeed}
-  .site-header{display:none}
+  .site-header,.skip{display:none}
   body{font-size:11pt}
   .wrap{padding:0}
   a{color:var(--fg)}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;color:var(--muted);word-break:break-all}
+  footer a[href^="http"]::after{content:""}
   pre{background:var(--code-bg);color:var(--code-fg);white-space:pre-wrap;overflow:visible;
     border:1px solid #c2c2c2;break-inside:avoid}
   /* the screen has a scrolling code box; paper has no scrollbar, so long
@@ -229,10 +237,22 @@ def fix_html(body):
         alert,
         body,
     )
+    # a header cell is only a header to a screen reader when it is scoped;
+    # markdown never emits the attribute
+    body = re.sub(
+        r"(<thead>.*?</thead>)",
+        lambda match: match.group(1).replace("<th>", '<th scope="col">'),
+        body,
+        flags=re.S,
+    )
+    # A code block and a wide table both scroll sideways on a narrow screen. A
+    # scrollbar is not a keyboard affordance, so make each box focusable and the
+    # arrow keys can reach the part that is cut off (WCAG 2.1.1).
+    body = re.sub(r"<pre>", '<pre tabindex="0">', body)
     # let wide tables scroll instead of breaking the layout
     body = re.sub(
         r"<table>(.*?)</table>",
-        r'<div class="table-wrap"><table>\1</table></div>',
+        r'<div class="table-wrap" tabindex="0"><table>\1</table></div>',
         body,
         flags=re.S,
     )
@@ -300,6 +320,7 @@ def build():
 <style>{CSS}</style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to the course</a>
 <header class="site-header">
   <div class="bar">
     <a class="brand" href="#top">Python for ETL<small>a hands-on course</small></a>
@@ -334,7 +355,8 @@ def build():
     and they sit beside <code>course.html</code> inside the zip.</p>
     <p>Stuck, or found a mistake? <a href="https://github.com/adambeltz2/Learn-Python-ETL/issues/new?body=Version%20{VERSION}%20-%20section%3A%20">Open an issue</a>
     with the section, the command you typed, and the exact message.</p>
-    <p class="build-stamp">Version {VERSION} · built {BUILD_DATE}</p>
+    <p class="build-stamp">Version {VERSION} · built {BUILD_DATE} ·
+    <a href="https://github.com/adambeltz2/Learn-Python-ETL/blob/main/CHANGELOG.md">what changed</a></p>
   </footer>
 </main>
 
@@ -344,12 +366,9 @@ def build():
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(html, encoding="utf-8")
-    # The repo root and the served site root both open the course directly, so
-    # every copy is written from the same string and cannot drift.
+    # The repo root opens the course directly and the zip ships the same bytes,
+    # so both copies are written from one string and cannot drift.
     ROOT.write_text(html, encoding="utf-8")
-    SITE.mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "course.html"):
-        (SITE / name).write_text(html, encoding="utf-8")
 
     # sanity checks
     assert "[//]:" not in html, "editor marker leaked into html"
@@ -361,7 +380,7 @@ if __name__ == "__main__":
     html = build()
     print(f"wrote {OUT} ({len(html):,} chars, {OUT.stat().st_size:,} bytes)")
     print("sections:", html.count('<section class="tab"'))
-    print("code blocks:", html.count("<pre>"))
+    print("code blocks:", html.count("<pre tabindex"))
     print("tables:", html.count("<table>"))
     print("callouts:", html.count('class="callout callout-'))
     print("figures:", html.count("<figure"))

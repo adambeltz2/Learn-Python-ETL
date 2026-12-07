@@ -19,8 +19,6 @@ BUILD = ROOT / "_build"
 COPIES = (
     ROOT / "index.html",
     ROOT / "etl-course" / "course.html",
-    ROOT / "site" / "public" / "index.html",
-    ROOT / "site" / "public" / "course.html",
 )
 
 
@@ -29,7 +27,7 @@ def page():
     return (ROOT / "index.html").read_text(encoding="utf-8")
 
 
-def test_all_four_copies_are_identical():
+def test_both_copies_are_identical():
     for path in COPIES:
         assert path.exists(), f"{path} is missing — run ./_build/build_all.sh"
     first = COPIES[0].read_bytes()
@@ -126,3 +124,36 @@ def test_new_sections_are_published():
         assert anchor in text, f"{anchor} is missing from the page"
     assert "Download the whole course as one zip" in text
     assert "issues/new" in text, "the footer feedback link is gone"
+
+
+def test_there_is_only_one_published_copy():
+    """site/ was a second deployment and shipped an outdated 1.0.0."""
+    assert not (ROOT / "site").exists(), (
+        "site/ is back; GitHub Pages is meant to be the only live copy"
+    )
+
+
+def test_changelog_covers_the_shipped_version():
+    changelog = ROOT / "CHANGELOG.md"
+    assert changelog.exists(), "CHANGELOG.md is missing"
+    version = re.search(
+        r'^VERSION = "([0-9.]+)"', (BUILD / "build.py").read_text(), flags=re.M
+    ).group(1)
+    text = changelog.read_text(encoding="utf-8")
+    assert f"## {version} " in text, (
+        f"the page says {version} but CHANGELOG.md has no entry for it"
+    )
+    assert f"Version {version} · built " in page(), "the footer stamp is stale"
+
+
+def test_accessibility_basics():
+    text = page()
+    assert '<a class="skip" href="#top">' in text, "no way past the contents button"
+    assert "prefers-reduced-motion" in text, "smooth scrolling cannot be turned off"
+    assert ":focus-visible" in text, "keyboard focus is invisible"
+    assert '<pre tabindex="0">' in text, "a scrolling code block is mouse-only"
+    # a scroll box a keyboard cannot reach is a WCAG 2.1.1 failure, and neither
+    # a scrolled code block nor a scrolled table has a focusable child of its own
+    assert text.count('<div class="table-wrap" tabindex="0">') == text.count("<table>")
+    # markdown emits bare <th>; a header cell is only a header when it is scoped
+    assert "<th>" not in text, "a table header cell has no scope"
