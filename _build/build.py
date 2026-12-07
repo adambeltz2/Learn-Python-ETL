@@ -16,7 +16,7 @@ ROOT = HERE.parent / "index.html"
 # The footer stamp on every copy of the page. Bump VERSION by hand when the
 # course changes in a way worth telling a reader about; the date is the day
 # the page was built, so a rebuilt page shows when it was rebuilt.
-VERSION = "1.0.4"
+VERSION = "1.0.5"
 # The stamp is the day the page is built, but it can be pinned with
 # COURSE_BUILD_DATE so a rebuild is byte-identical (CI pins it to the date
 # already baked into the page before diffing).
@@ -161,8 +161,31 @@ footer p{margin:.4rem 0}
 footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 
 @media (max-width:520px){body{font-size:1rem}.wrap{padding:0 1rem 4rem}}
-@media print{.site-header{display:none}pre{white-space:pre-wrap;border:1px solid #ccc}
-  .tab>h1{break-before:page}.table-wrap{overflow:visible}}
+
+/* paper: browsers print on white and drop backgrounds by default, so the page
+   forces its own light palette rather than trusting the reader's dark mode */
+@media print{
+  :root{--bg:#fff;--bg-90:#fff;--fg:#111;--muted:#3d3d3d;--line:#c2c2c2;--card:#fff;
+    --accent:#0b5f52;--accent-soft:#eef2f1;--note:#1d3fb0;--note-soft:#eef1fa;
+    --warn:#8a4409;--warn-soft:#faf1e8;--code-bg:#f4f4f3;--code-fg:#111;--inline-bg:#eeeeed}
+  .site-header{display:none}
+  body{font-size:11pt}
+  .wrap{padding:0}
+  a{color:var(--fg)}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;color:var(--muted);word-break:break-all}
+  pre{background:var(--code-bg);color:var(--code-fg);white-space:pre-wrap;overflow:visible;
+    border:1px solid #c2c2c2;break-inside:avoid}
+  /* the screen has a scrolling code box; paper has no scrollbar, so long
+     lines have to wrap or they are simply cut off at the right margin */
+  pre code{font-size:8.6pt;white-space:pre-wrap;overflow-wrap:break-word}
+  .table-wrap{overflow:visible}
+  table{font-size:9pt}
+  figure.fig,blockquote,tr{break-inside:avoid}
+  h2,h3,h4{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  .tab>h1{break-before:page}
+  @page{margin:16mm}
+}
 """
 
 

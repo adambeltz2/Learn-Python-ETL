@@ -130,8 +130,31 @@ footer p{margin:.4rem 0}
 footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 
 @media (max-width:520px){body{font-size:1rem}.wrap{padding:0 1rem 4rem}}
-@media print{.site-header{display:none}pre{white-space:pre-wrap;border:1px solid #ccc}
-  .tab>h1{break-before:page}.table-wrap{overflow:visible}}
+
+/* paper: browsers print on white and drop backgrounds by default, so the page
+   forces its own light palette rather than trusting the reader's dark mode */
+@media print{
+  :root{--bg:#fff;--bg-90:#fff;--fg:#111;--muted:#3d3d3d;--line:#c2c2c2;--card:#fff;
+    --accent:#0b5f52;--accent-soft:#eef2f1;--note:#1d3fb0;--note-soft:#eef1fa;
+    --warn:#8a4409;--warn-soft:#faf1e8;--code-bg:#f4f4f3;--code-fg:#111;--inline-bg:#eeeeed}
+  .site-header{display:none}
+  body{font-size:11pt}
+  .wrap{padding:0}
+  a{color:var(--fg)}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;color:var(--muted);word-break:break-all}
+  pre{background:var(--code-bg);color:var(--code-fg);white-space:pre-wrap;overflow:visible;
+    border:1px solid #c2c2c2;break-inside:avoid}
+  /* the screen has a scrolling code box; paper has no scrollbar, so long
+     lines have to wrap or they are simply cut off at the right margin */
+  pre code{font-size:8.6pt;white-space:pre-wrap;overflow-wrap:break-word}
+  .table-wrap{overflow:visible}
+  table{font-size:9pt}
+  figure.fig,blockquote,tr{break-inside:avoid}
+  h2,h3,h4{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  .tab>h1{break-before:page}
+  @page{margin:16mm}
+}
 </style>
 </head>
 <body>
@@ -3822,9 +3845,9 @@ WHERE c.customer_id IS NULL;
     <code>make_data.py</code>, <code>clean_orders.py</code>, <code>pipeline.py</code>,
     <code>query.py</code>, <code>test_pipeline.py</code>, <code>requirements.txt</code> —
     and they sit beside <code>course.html</code> inside the zip.</p>
-    <p>Stuck, or found a mistake? <a href="https://github.com/adambeltz2/Learn-Python-ETL/issues/new?body=Version%201.0.4%20-%20section%3A%20">Open an issue</a>
+    <p>Stuck, or found a mistake? <a href="https://github.com/adambeltz2/Learn-Python-ETL/issues/new?body=Version%201.0.5%20-%20section%3A%20">Open an issue</a>
     with the section, the command you typed, and the exact message.</p>
-    <p class="build-stamp">Version 1.0.4 · built 2026-12-07</p>
+    <p class="build-stamp">Version 1.0.5 · built 2026-12-07</p>
   </footer>
 </main>
 
