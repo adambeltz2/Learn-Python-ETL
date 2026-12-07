@@ -15,7 +15,7 @@ ROOT = HERE.parent / "index.html"
 # The footer stamp on every copy of the page. Bump VERSION by hand when the
 # course changes in a way worth telling a reader about; the date is the day
 # the page was built, so a rebuilt page shows when it was rebuilt.
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 BUILD_DATE = date.today().isoformat()
 
 TABS = [
@@ -250,7 +250,7 @@ def build():
     <p class="eyebrow">Single-file edition</p>
     <h1>Python for ETL</h1>
     <p>a hands-on course for complete beginners</p>
-    <p class="byline">As of 2026-11-29 · single file, no network needed</p>
+    <p class="byline">As of {BUILD_DATE} · single file, no network needed</p>
     <p class="zip-line"><a href="https://adambeltz2.github.io/Learn-Python-ETL/etl-course.zip">Download the whole course as one zip</a> — this page, the scripts and the tests, to keep or read on a phone.</p>
   </div>
 

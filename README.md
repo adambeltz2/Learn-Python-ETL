@@ -21,7 +21,7 @@ Want it on a phone? Download [`etl-course.zip`](etl-course.zip), unzip it, and o
 | `_build/md/` | The course text, one Markdown file per section. **This is the source of truth.** |
 | `_build/build.py` | Turns the Markdown into `index.html` and the site copies. |
 | `_build/build_all.sh` | Rebuild everything: page, zip, served copies. |
-| `site/` | Freebuff Sites deployment config (`worker.js`, `deploy.json`) for the preview URL below. |
+| `site/` | Freebuff Sites deployment config (`worker.js`, `deploy.json`). Not published — GitHub Pages is the live site. |
 | `etl-course.zip` | The `etl-course/` folder as one download. |
 
 ## Run the code
@@ -53,10 +53,14 @@ That script rebuilds the page, refreshes `etl-course.zip`, and copies both into
 `site/public/`. Code examples in the Markdown must stay byte-identical to the shipped
 scripts in `etl-course/` — the course says "type what you see", so a drift there is a bug.
 
-## Live copies
+## Live site
 
-- Preview (safe to share, not the final address): <https://python-for-etl-course-3cycpo-preview.freebuff.site>
-- Production Freebuff site: not published yet.
+<https://adambeltz2.github.io/Learn-Python-ETL/> — the course, served by GitHub Pages
+from `main`. The same URL holds `etl-course.zip`, `etl-course/course.html` and the
+companion scripts.
+
+The Freebuff Sites deployment under `site/` used to mirror this page and was serving an
+outdated 1.0.0. It has been taken offline so there is only one copy to keep current.
 
 ## Licence
 
