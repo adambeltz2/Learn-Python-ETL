@@ -139,7 +139,7 @@ def load(clean, db_path):
         if stored != len(rows):
             raise RuntimeError(
                 f"load verification failed: sent {len(rows)} rows, "
-                f"found {stored} of them in {db_path}"
+                f"found {stored} of them in {Path(db_path).as_posix()}"
             )
         return len(rows)
     finally:
@@ -162,7 +162,7 @@ def main(argv=None):
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)-7s %(message)s"
     )
-    log.info("run_date=%s input=%s", args.run_date, args.input)
+    log.info("run_date=%s input=%s", args.run_date, args.input.as_posix())
 
     orders, customers = extract(args.input)
     log.info("extracted: %d order rows, %d customers", len(orders), len(customers))

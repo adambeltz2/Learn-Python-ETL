@@ -15,7 +15,7 @@ ROOT = HERE.parent / "index.html"
 # The footer stamp on every copy of the page. Bump VERSION by hand when the
 # course changes in a way worth telling a reader about; the date is the day
 # the page was built, so a rebuilt page shows when it was rebuilt.
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 # The stamp is the day the page is built, but it can be pinned with
 # COURSE_BUILD_DATE so a rebuild is byte-identical (CI pins it to the date
 # already baked into the page before diffing).
@@ -162,6 +162,8 @@ figure.fig figcaption{margin:.7rem 0 .2rem;font-size:.8rem;line-height:1.45;colo
 .map-list ul{list-style:none;padding-left:.75rem;margin:.25rem 0 0;border-left:2px solid var(--line)}
 .map-list ul a{font-size:.85rem;color:var(--muted);text-decoration:none}
 @media (max-width:640px){.map-list{columns:1}}
+/* the printed contents: the screen has the header button, paper does not */
+.print-toc{display:none}
 
 footer{margin-top:3.4rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
 footer p{margin:.4rem 0}
@@ -176,6 +178,17 @@ footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-
     --accent:#0b5f52;--accent-soft:#eef2f1;--note:#1d3fb0;--note-soft:#eef1fa;
     --warn:#8a4409;--warn-soft:#faf1e8;--code-bg:#f4f4f3;--code-fg:#111;--inline-bg:#eeeeed}
   .site-header,.skip{display:none}
+  /* a printed page has no contents button, and the header that carries one is
+     hidden above, so the contents become their own first pages */
+  .print-toc{display:block;break-before:page;break-after:page}
+  .print-toc-title{margin:0 0 1rem;font-size:10pt;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted)}
+  .print-toc ol{list-style:none;padding:0;margin:0}
+  .print-toc>ol>li{margin:.9rem 0 0;break-inside:avoid}
+  .print-toc>ol>li>a{font-weight:660}
+  .print-toc ul{list-style:none;padding-left:1rem;margin:.2rem 0 0;font-size:10pt}
+  .print-toc a{color:var(--fg);text-decoration:none}
+  .print-toc ul a{color:var(--muted)}
   body{font-size:11pt}
   .wrap{padding:0}
   a{color:var(--fg)}
@@ -192,7 +205,13 @@ footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-
   h2,h3,h4{break-after:avoid}
   p,li{orphans:3;widows:3}
   .tab>h1{break-before:page}
-  @page{margin:16mm}
+  /* page numbers in the paper footer. Browsers only gained @page margin boxes
+     recently (Chrome and Edge 131+); one that does not understand this simply
+     prints no footer, which is what it did before. Numbers beside the contents
+     entries would need target-counter(), which no browser implements yet. */
+  @page{margin:16mm 16mm 20mm;
+    @bottom-center{content:counter(page) " / " counter(pages);
+      font:9pt/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#555}}
 }
 """
 
@@ -303,6 +322,23 @@ def build():
     )
     nav.append('<li><a href="#tab-map">Map</a></li>')
 
+    # The printed contents, built from the same headings as the screen ones so
+    # the two cannot disagree. The map is left out: on paper this is the map.
+    print_toc_parts = []
+    for key, label, heads in map_groups:
+        sub = "".join(f'<li><a href="#{anchor}">{name}</a></li>' for name, anchor in heads)
+        print_toc_parts.append(
+            f'<li><a href="#tab-{key}">{label}</a>'
+            + (f"<ul>{sub}</ul>" if sub else "")
+            + "</li>"
+        )
+    print_toc = (
+        '<nav class="print-toc" aria-label="Contents">\n'
+        '<p class="print-toc-title">Contents</p>\n'
+        f'<ol>{"".join(print_toc_parts)}</ol>\n'
+        "</nav>"
+    )
+
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -342,6 +378,8 @@ def build():
     <p class="zip-line"><a href="https://adambeltz2.github.io/Learn-Python-ETL/etl-course.zip">Download the whole course as one zip</a> — this page, the scripts and the tests, to keep or read on a phone.</p>
   </div>
 
+{print_toc}
+
 {chr(10).join(sections)}
 
 {map_html}
@@ -365,10 +403,12 @@ def build():
 """
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(html, encoding="utf-8")
+    # newline="\n" because Windows would otherwise write CRLF and every rebuild
+    # there would look like a change to git
+    OUT.write_text(html, encoding="utf-8", newline="\n")
     # The repo root opens the course directly and the zip ships the same bytes,
     # so both copies are written from one string and cannot drift.
-    ROOT.write_text(html, encoding="utf-8")
+    ROOT.write_text(html, encoding="utf-8", newline="\n")
 
     # sanity checks
     assert "[//]:" not in html, "editor marker leaked into html"

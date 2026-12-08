@@ -132,6 +132,8 @@ figure.fig figcaption{margin:.7rem 0 .2rem;font-size:.8rem;line-height:1.45;colo
 .map-list ul{list-style:none;padding-left:.75rem;margin:.25rem 0 0;border-left:2px solid var(--line)}
 .map-list ul a{font-size:.85rem;color:var(--muted);text-decoration:none}
 @media (max-width:640px){.map-list{columns:1}}
+/* the printed contents: the screen has the header button, paper does not */
+.print-toc{display:none}
 
 footer{margin-top:3.4rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
 footer p{margin:.4rem 0}
@@ -146,6 +148,17 @@ footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-
     --accent:#0b5f52;--accent-soft:#eef2f1;--note:#1d3fb0;--note-soft:#eef1fa;
     --warn:#8a4409;--warn-soft:#faf1e8;--code-bg:#f4f4f3;--code-fg:#111;--inline-bg:#eeeeed}
   .site-header,.skip{display:none}
+  /* a printed page has no contents button, and the header that carries one is
+     hidden above, so the contents become their own first pages */
+  .print-toc{display:block;break-before:page;break-after:page}
+  .print-toc-title{margin:0 0 1rem;font-size:10pt;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted)}
+  .print-toc ol{list-style:none;padding:0;margin:0}
+  .print-toc>ol>li{margin:.9rem 0 0;break-inside:avoid}
+  .print-toc>ol>li>a{font-weight:660}
+  .print-toc ul{list-style:none;padding-left:1rem;margin:.2rem 0 0;font-size:10pt}
+  .print-toc a{color:var(--fg);text-decoration:none}
+  .print-toc ul a{color:var(--muted)}
   body{font-size:11pt}
   .wrap{padding:0}
   a{color:var(--fg)}
@@ -162,7 +175,13 @@ footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-
   h2,h3,h4{break-after:avoid}
   p,li{orphans:3;widows:3}
   .tab>h1{break-before:page}
-  @page{margin:16mm}
+  /* page numbers in the paper footer. Browsers only gained @page margin boxes
+     recently (Chrome and Edge 131+); one that does not understand this simply
+     prints no footer, which is what it did before. Numbers beside the contents
+     entries would need target-counter(), which no browser implements yet. */
+  @page{margin:16mm 16mm 20mm;
+    @bottom-center{content:counter(page) " / " counter(pages);
+      font:9pt/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#555}}
 }
 </style>
 </head>
@@ -188,6 +207,11 @@ footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-
     <p class="byline">As of 2026-12-08 · single file, no network needed</p>
     <p class="zip-line"><a href="https://adambeltz2.github.io/Learn-Python-ETL/etl-course.zip">Download the whole course as one zip</a> — this page, the scripts and the tests, to keep or read on a phone.</p>
   </div>
+
+<nav class="print-toc" aria-label="Contents">
+<p class="print-toc-title">Contents</p>
+<ol><li><a href="#tab-start">Start here</a><ul><li><a href="#what-etl-actually-means">What "ETL" actually means</a></li><li><a href="#what-you-will-be-able-to-do-at-the-end">What you will be able to do at the end</a></li><li><a href="#the-route">The route</a></li><li><a href="#setup-step-by-step">Setup, step by step</a></li><li><a href="#how-to-use-this-course">How to use this course</a></li><li><a href="#a-note-on-what-this-course-is-not">A note on what this course is not</a></li></ul></li><li><a href="#tab-plan">Your six weeks</a><ul><li><a href="#what-a-session-looks-like">What a session looks like</a></li><li><a href="#the-three-checkpoints-that-matter">The three checkpoints that matter</a></li><li><a href="#when-a-week-goes-wrong">When a week goes wrong</a></li></ul></li><li><a href="#tab-basics">1 · Basics</a><ul><li><a href="#11-a-program-is-a-list-of-instructions">1.1 A program is a list of instructions</a></li><li><a href="#12-values-and-types">1.2 Values and types</a></li><li><a href="#13-variables">1.3 Variables</a></li><li><a href="#14-f-strings-how-you-will-build-every-message">1.4 f-strings: how you will build every message</a></li><li><a href="#15-strings-your-text-cleaning-toolkit">1.5 Strings: your text-cleaning toolkit</a></li><li><a href="#16-lists-an-ordered-pile-of-things">1.6 Lists: an ordered pile of things</a></li><li><a href="#17-dictionaries-one-record-with-named-fields">1.7 Dictionaries: one record, with named fields</a></li><li><a href="#18-a-list-of-dictionaries-is-a-table">1.8 A list of dictionaries is a table</a></li><li><a href="#19-if-elif-else">1.9 if, elif, else</a></li><li><a href="#110-loops">1.10 Loops</a></li><li><a href="#111-functions-named-reusable-steps">1.11 Functions: named, reusable steps</a></li><li><a href="#112-comprehensions-building-a-list-in-one-line">1.12 Comprehensions: building a list in one line</a></li><li><a href="#113-tallying-sorting-deduplicating">1.13 Tallying, sorting, deduplicating</a></li><li><a href="#114-putting-it-together-your-first-pure-python-cleaning-step">1.14 Putting it together: your first pure-Python cleaning step</a></li><li><a href="#115-libraries-the-code-you-did-not-write">1.15 Libraries: the code you did not write</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#errors-you-will-hit-in-week-one">Errors you will hit in week one</a></li></ul></li><li><a href="#tab-files">2 · Files</a><ul><li><a href="#21-where-your-program-thinks-it-is">2.1 Where your program thinks it is</a></li><li><a href="#22-pathlib-paths-as-objects">2.2 pathlib: paths as objects</a></li><li><a href="#23-reading-a-csv-with-the-standard-library">2.3 Reading a CSV with the standard library</a></li><li><a href="#24-writing-a-csv">2.4 Writing a CSV</a></li><li><a href="#25-json">2.5 JSON</a></li><li><a href="#26-try-except-handling-the-inevitable-bad-value">2.6 try / except: handling the inevitable bad value</a></li><li><a href="#27-raise-fail-loudly-at-the-boundary">2.7 raise: fail loudly at the boundary</a></li><li><a href="#28-logging-instead-of-print">2.8 logging instead of print</a></li><li><a href="#29-secrets-are-not-code">2.9 Secrets are not code</a></li><li><a href="#210-data-to-practise-on">2.10 Data to practise on</a></li><li><a href="#211-a-full-extract-and-write-script">2.11 A full extract-and-write script</a></li><li><a href="#212-exercises">2.12 Exercises</a></li><li><a href="#213-traps-that-will-actually-bite-you">2.13 Traps that will actually bite you</a></li></ul></li><li><a href="#tab-pandas">3 · pandas</a><ul><li><a href="#31-installing-and-importing">3.1 Installing and importing</a></li><li><a href="#32-series-and-dataframe">3.2 Series and DataFrame</a></li><li><a href="#33-reading-files">3.3 Reading files</a></li><li><a href="#34-selecting-and-filtering">3.4 Selecting and filtering</a></li><li><a href="#35-adding-and-changing-columns">3.5 Adding and changing columns</a></li><li><a href="#36-types-the-part-that-saves-you">3.6 Types: the part that saves you</a></li><li><a href="#37-text-operations-with-str">3.7 Text operations with .str</a></li><li><a href="#38-missing-values">3.8 Missing values</a></li><li><a href="#39-duplicates">3.9 Duplicates</a></li><li><a href="#310-joining-tables-merge">3.10 Joining tables (merge)</a></li><li><a href="#311-grouping-and-aggregating">3.11 Grouping and aggregating</a></li><li><a href="#312-sorting">3.12 Sorting</a></li><li><a href="#313-writing-results">3.13 Writing results</a></li><li><a href="#314-the-full-cleaning-script">3.14 The full cleaning script</a></li><li><a href="#315-parsing-dates-is-where-truth-goes-to-die">3.15 Parsing dates is where truth goes to die</a></li><li><a href="#316-pandas-3-what-changed-and-why-it-matters">3.16 pandas 3: what changed and why it matters</a></li><li><a href="#317-habits-that-keep-pandas-fast">3.17 Habits that keep pandas fast</a></li><li><a href="#318-exercises">3.18 Exercises</a></li><li><a href="#319-errors-you-will-hit">3.19 Errors you will hit</a></li></ul></li><li><a href="#tab-databases">4 · Databases</a><ul><li><a href="#41-why-not-just-write-another-csv">4.1 Why not just write another CSV?</a></li><li><a href="#42-sqlite-in-ten-lines">4.2 SQLite in ten lines</a></li><li><a href="#43-what-the-ddl-is-telling-you">4.3 What the DDL is telling you</a></li><li><a href="#44-inserting-many-rows">4.4 Inserting many rows</a></li><li><a href="#45-upsert-the-most-important-sql-you-will-write">4.5 Upsert: the most important SQL you will write</a></li><li><a href="#46-reading-data-back-with-pandas">4.6 Reading data back with pandas</a></li><li><a href="#47-parameterised-queries-always">4.7 Parameterised queries, always</a></li><li><a href="#48-incremental-loads-the-watermark">4.8 Incremental loads: the watermark</a></li><li><a href="#49-connections-transactions-and-closing">4.9 Connections, transactions, and closing</a></li><li><a href="#410-a-lesson-i-learned-the-hard-way-while-writing-this">4.10 A lesson I learned the hard way while writing this</a></li><li><a href="#411-indexes-briefly">4.11 Indexes, briefly</a></li><li><a href="#412-the-sql-you-actually-need">4.12 The SQL you actually need</a></li><li><a href="#413-moving-beyond-sqlite">4.13 Moving beyond SQLite</a></li><li><a href="#414-exercises">4.14 Exercises</a></li><li><a href="#415-errors-you-will-hit">4.15 Errors you will hit</a></li></ul></li><li><a href="#tab-capstone">5 · Capstone</a><ul><li><a href="#51-the-code">5.1 The code</a></li><li><a href="#52-running-it">5.2 Running it</a></li><li><a href="#53-check-the-load-with-sql-not-with-hope">5.3 Check the load with SQL, not with hope</a></li><li><a href="#54-why-it-is-built-this-way">5.4 Why it is built this way</a></li><li><a href="#55-scheduling-it">5.5 Scheduling it</a></li><li><a href="#56-the-checklist-before-you-call-it-done">5.6 The checklist before you call it done</a></li><li><a href="#57-ways-to-extend-it">5.7 Ways to extend it</a></li></ul></li><li><a href="#tab-next">6 · Next steps</a><ul><li><a href="#61-tests-the-cheapest-insurance-you-can-buy">6.1 Tests: the cheapest insurance you can buy</a></li><li><a href="#62-linting-and-formatting">6.2 Linting and formatting</a></li><li><a href="#63-version-control-in-six-commands">6.3 Version control, in six commands</a></li><li><a href="#64-orchestration-when-cron-stops-being-enough">6.4 Orchestration: when cron stops being enough</a></li><li><a href="#65-dbt-when-the-transforms-are-all-sql">6.5 dbt: when the transforms are all SQL</a></li><li><a href="#66-docker-same-environment-everywhere">6.6 Docker: same environment everywhere</a></li><li><a href="#67-pulling-from-an-api">6.7 Pulling from an API</a></li><li><a href="#68-files-in-the-cloud">6.8 Files in the cloud</a></li><li><a href="#69-scale-when-pandas-is-not-enough">6.9 Scale: when pandas is not enough</a></li><li><a href="#610-what-to-learn-next-in-order">6.10 What to learn next, in order</a></li><li><a href="#611-resources-worth-your-time">6.11 Resources worth your time</a></li><li><a href="#612-a-last-piece-of-advice">6.12 A last piece of advice</a></li></ul></li><li><a href="#tab-fix">When it breaks</a><ul><li><a href="#how-to-read-an-error-in-ten-seconds">How to read an error, in ten seconds</a></li><li><a href="#files-and-folders">Files and folders</a></li><li><a href="#pandas">pandas</a></li><li><a href="#the-database">The database</a></li><li><a href="#the-pipeline">The pipeline</a></li><li><a href="#tests">Tests</a></li><li><a href="#nothing-above-matches">Nothing above matches</a></li></ul></li><li><a href="#tab-reference">Reference</a><ul><li><a href="#libraries-and-imports">Libraries and imports</a></li><li><a href="#python-essentials">Python essentials</a></li><li><a href="#files-and-paths">Files and paths</a></li><li><a href="#pandas">pandas</a></li><li><a href="#sql-and-sqlite3">SQL and sqlite3</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#error-decoder">Error decoder</a></li><li><a href="#answer-sketches">Answer sketches</a></li><li><a href="#the-one-paragraph-summary">The one-paragraph summary</a></li></ul></li></ol>
+</nav>
 
 <section class="tab" id="tab-start">
 <p>You have never written a line of code. Six weeks from now you can build a program that reads a folder of messy spreadsheets, cleans them, throws out the broken rows with a written reason, and loads the good ones into a database — safely, so that running it twice does not duplicate anything. That is the job. This course is the shortest honest path to it.</p>
@@ -1385,7 +1409,7 @@ with open(RAW / &quot;orders.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, enc
     writer.writerow([&quot;order_id&quot;, &quot;cust_id&quot;, &quot;order_date&quot;, &quot;amount&quot;, &quot;currency&quot;])
     writer.writerows(orders)
 
-print(f&quot;wrote {RAW / 'orders.csv'} ({len(orders)} rows)&quot;)
+print(f&quot;wrote {(RAW / 'orders.csv').as_posix()} ({len(orders)} rows)&quot;)
 </code></pre>
 <pre tabindex="0"><code class="language-text">wrote data/raw/orders.csv (20 rows)
 </code></pre>
@@ -2539,7 +2563,7 @@ def load(clean, db_path):
         if stored != len(rows):
             raise RuntimeError(
                 f&quot;load verification failed: sent {len(rows)} rows, &quot;
-                f&quot;found {stored} of them in {db_path}&quot;
+                f&quot;found {stored} of them in {Path(db_path).as_posix()}&quot;
             )
         return len(rows)
     finally:
@@ -2562,7 +2586,7 @@ def main(argv=None):
     logging.basicConfig(
         level=logging.INFO, format=&quot;%(asctime)s %(levelname)-7s %(message)s&quot;
     )
-    log.info(&quot;run_date=%s input=%s&quot;, args.run_date, args.input)
+    log.info(&quot;run_date=%s input=%s&quot;, args.run_date, args.input.as_posix())
 
     orders, customers = extract(args.input)
     log.info(&quot;extracted: %d order rows, %d customers&quot;, len(orders), len(customers))
@@ -2710,7 +2734,7 @@ def parse_args(argv=None):
 def main(argv=None):
     args = parse_args(argv)
     if not args.db.exists():
-        print(f&quot;no database at {args.db}&quot;)
+        print(f&quot;no database at {args.db.as_posix()}&quot;)
         print(&quot;run the load first: python pipeline.py --run-date 2026-01-06&quot;)
         return 1
 
@@ -2719,7 +2743,7 @@ def main(argv=None):
         total, last_load = conn.execute(
             &quot;SELECT COUNT(*), MAX(loaded_at) FROM fact_orders&quot;
         ).fetchone()
-        print(f&quot;{args.db}: {total} rows, last loaded {last_load}&quot;)
+        print(f&quot;{args.db.as_posix()}: {total} rows, last loaded {last_load}&quot;)
 
         if args.country:
             frame = pd.read_sql_query(
@@ -4100,9 +4124,9 @@ you will not feel the difference — that is the point.</p>
     <code>make_data.py</code>, <code>clean_orders.py</code>, <code>pipeline.py</code>,
     <code>query.py</code>, <code>test_pipeline.py</code>, <code>requirements.txt</code> —
     and they sit beside <code>course.html</code> inside the zip.</p>
-    <p>Stuck, or found a mistake? <a href="https://github.com/adambeltz2/Learn-Python-ETL/issues/new?body=Version%201.1.0%20-%20section%3A%20">Open an issue</a>
+    <p>Stuck, or found a mistake? <a href="https://github.com/adambeltz2/Learn-Python-ETL/issues/new?body=Version%201.2.0%20-%20section%3A%20">Open an issue</a>
     with the section, the command you typed, and the exact message.</p>
-    <p class="build-stamp">Version 1.1.0 · built 2026-12-08 ·
+    <p class="build-stamp">Version 1.2.0 · built 2026-12-08 ·
     <a href="https://github.com/adambeltz2/Learn-Python-ETL/blob/main/CHANGELOG.md">what changed</a></p>
   </footer>
 </main>

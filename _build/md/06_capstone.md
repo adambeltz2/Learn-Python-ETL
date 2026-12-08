@@ -188,7 +188,7 @@ def load(clean, db_path):
         if stored != len(rows):
             raise RuntimeError(
                 f"load verification failed: sent {len(rows)} rows, "
-                f"found {stored} of them in {db_path}"
+                f"found {stored} of them in {Path(db_path).as_posix()}"
             )
         return len(rows)
     finally:
@@ -211,7 +211,7 @@ def main(argv=None):
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)-7s %(message)s"
     )
-    log.info("run_date=%s input=%s", args.run_date, args.input)
+    log.info("run_date=%s input=%s", args.run_date, args.input.as_posix())
 
     orders, customers = extract(args.input)
     log.info("extracted: %d order rows, %d customers", len(orders), len(customers))
@@ -396,7 +396,7 @@ def parse_args(argv=None):
 def main(argv=None):
     args = parse_args(argv)
     if not args.db.exists():
-        print(f"no database at {args.db}")
+        print(f"no database at {args.db.as_posix()}")
         print("run the load first: python pipeline.py --run-date 2026-01-06")
         return 1
 
@@ -405,7 +405,7 @@ def main(argv=None):
         total, last_load = conn.execute(
             "SELECT COUNT(*), MAX(loaded_at) FROM fact_orders"
         ).fetchone()
-        print(f"{args.db}: {total} rows, last loaded {last_load}")
+        print(f"{args.db.as_posix()}: {total} rows, last loaded {last_load}")
 
         if args.country:
             frame = pd.read_sql_query(

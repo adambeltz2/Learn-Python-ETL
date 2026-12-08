@@ -6,6 +6,31 @@ the build date, so a copy saved months ago can be identified and compared here.
 The course is one page built from `_build/md/`; the number is bumped in
 `_build/build.py` whenever a reader would notice the difference.
 
+## 1.2.0 — 2026-12-08
+
+- **A printed table of contents.** Printing hid the header, and the header held
+  the only contents list — so printing this page produced a stack of paper with
+  no way in. The first pages of a print are now the contents: every section and
+  every heading under it. The paper footer carries `page / pages` in browsers
+  that print page numbers at all (Chrome and Edge 131+); numbers *beside* each
+  contents entry need a print feature no browser has implemented yet, which is
+  noted in `BACKLOG.md`.
+- **The licence travels in the zip.** `etl-course/LICENSE` is written into
+  `etl-course.zip` from the root `LICENSE` on every build, so the copy a reader
+  saves carries the notice MIT asks for. The archive is now built by
+  `_build/make_zip.py`, because Windows has no `zip` command; it stamps every
+  entry with the build date, so rebuilding the same course gives a
+  byte-identical zip and CI diffs the download as well as the page.
+- **Checked on Python 3.14 and Windows.** CI runs the rebuild, the drift check
+  and every test on Python 3.12 and 3.14, on Ubuntu and on Windows. Two things
+  had to change for that to be true rather than merely configured:
+  - The scripts print paths with forward slashes, so a Windows reader now sees
+    `wrote data/raw/orders.csv (20 rows)`, exactly as the page says, instead of
+    `data\raw\orders.csv`.
+  - The build writes LF line endings on purpose and `.gitattributes` keeps the
+    checkout LF, so a rebuild on Windows produces the same bytes as a rebuild on
+    Linux and the "did anything drift?" check means the same thing on both.
+
 ## 1.1.0 — 2026-12-08
 
 - **The other eighteen answers.** All thirty exercises now have a sketch in the

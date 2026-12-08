@@ -16,6 +16,7 @@ because they are examples, not claims.
 """
 
 import html
+import os
 import pathlib
 import re
 import shutil
@@ -57,6 +58,12 @@ def session(tmp_path_factory):
             cwd=folder,
             capture_output=True,
             text=True,
+            # a Windows console defaults to a legacy code page, which would
+            # mangle anything non-ASCII and fail these comparisons for a reason
+            # that has nothing to do with the page
+            encoding="utf-8",
+            errors="replace",
+            env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"},
             timeout=300,
         )
 

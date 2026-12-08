@@ -274,7 +274,7 @@ with open(RAW / "orders.csv", "w", newline="", encoding="utf-8") as f:
     writer.writerow(["order_id", "cust_id", "order_date", "amount", "currency"])
     writer.writerows(orders)
 
-print(f"wrote {RAW / 'orders.csv'} ({len(orders)} rows)")
+print(f"wrote {(RAW / 'orders.csv').as_posix()} ({len(orders)} rows)")
 ```
 
 ```text

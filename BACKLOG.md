@@ -35,9 +35,11 @@ The first two shipped in 1.1.0; the rest are not started.
 | Test the transcripts, not just the scripts | 37 `text` blocks quote what the scripts print, including the three checkpoints. A changed log line leaves the page quoting an output no reader will see, and the current guard cannot catch it | **Shipped** — 1.1.0; `_build/test_transcripts.py` runs the scripts and compares the three checkpoints, the `7 passed` count and every quoted reject-rate error |
 | Answer the other 18 exercises | 30 exercises, 12 sketches, and the labels collide with section numbers. Exercises are the only part that proves a reader can do this without the page open | **Shipped** — 1.1.0; all 30 exercises have a sketch under an `Exercise N.N` heading, linked from the exercise |
 | Finish item 5 above | Four committed copies and a stale-deployment class exist only because Pages serves `main` | Open |
-| Run CI on the version and OS the course recommends | `verify.yml` is Python 3.12 on Ubuntu; `01_start.md` tells novices to install 3.14, most of them on Windows |
-| Print a table of contents | `@media print` hides the header, which is the only contents list, and there are no page numbers |
-| Add `LICENSE` to the zip | MIT requires the notice to travel with copies, and the zip is the copy people keep |
+| Run CI on the version and OS the course recommends | `verify.yml` was Python 3.12 on Ubuntu; `01_start.md` tells novices to install 3.14, most of them on Windows | **Shipped** — 1.2.0; `verify.yml` runs 3.12 and 3.14 on Ubuntu and Windows. Getting it green meant printing paths with forward slashes and writing LF from the build, both of which were real Windows-only aggressions against the page |
+| Print a table of contents | `@media print` hides the header, which is the only contents list, and there are no page numbers | **Shipped** — 1.2.0; the printed page opens with every section and heading, and the paper footer carries `page / pages` in Chrome and Edge 131+ |
+| Add `LICENSE` to the zip | MIT requires the notice to travel with copies, and the zip is the copy people keep | **Shipped** — 1.2.0; `_build/make_zip.py` writes `etl-course/LICENSE` into the archive from the root `LICENSE` |
+| Page numbers beside the printed contents entries | The contents page has no numbers against the headings, so paper still needs a flip-through to find a topic | Open — needs CSS `target-counter()`, which no browser has implemented; it would take a paged-media engine such as Paged.js, and that means JavaScript, which this page does not load |
+| Two headings share the id `pandas` | "When it breaks" and the Reference both have a `## pandas`, so `#pandas` and the contents entry land in the troubleshooting section and the reference table cannot be linked at all | Open — one of the two headings needs renaming in `_build/md/` |
 | A live-versus-committed smoke check | The stale 1.0.0 mirror and the cached 1.0.4 were both invisible locally |
 
 ## Deliberately rejected

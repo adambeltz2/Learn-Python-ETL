@@ -67,6 +67,38 @@ def test_zip_matches_the_page():
         assert f"etl-course/{name}" in names, f"{name} is missing from the zip"
 
 
+def test_zip_carries_the_licence():
+    """MIT requires the notice to travel with the copies people keep."""
+    archive = ROOT / "etl-course.zip"
+    assert archive.exists(), "etl-course.zip is missing — run ./_build/build_all.sh"
+    with zipfile.ZipFile(archive) as zf:
+        assert "etl-course/LICENSE" in zf.namelist(), (
+            "the zip is the copy a reader keeps, and it has no licence in it"
+        )
+        assert zf.read("etl-course/LICENSE") == (ROOT / "LICENSE").read_bytes(), (
+            "the zip's licence has drifted from LICENSE in the repo root"
+        )
+
+
+def test_print_contents_list_every_section():
+    text = page()
+    assert '<nav class="print-toc"' in text, (
+        "paper has no table of contents: the header that carries one is hidden in print"
+    )
+    block = text.split('<nav class="print-toc"', 1)[1].split("</nav>", 1)[0]
+    sections = [
+        anchor
+        for anchor in re.findall(r'<section class="tab" id="([^"]+)"', text)
+        if anchor != "tab-map"  # on paper the contents *are* the map
+    ]
+    assert len(sections) > 5, "the page has no sections"
+    for anchor in sections:
+        assert f'href="#{anchor}"' in block, f"the printed contents omits {anchor}"
+    # the screen has the contents button; printing it as well would be clutter
+    assert ".print-toc{display:none}" in text, "the printed contents show on screen"
+    assert "counter(pages)" in text, "paper pages carry no page numbers"
+
+
 def test_version_stamp_is_current():
     version = re.search(
         r'^VERSION = "([0-9.]+)"', (BUILD / "build.py").read_text(), flags=re.M
@@ -124,6 +156,22 @@ def test_new_sections_are_published():
         assert anchor in text, f"{anchor} is missing from the page"
     assert "Download the whole course as one zip" in text
     assert "issues/new" in text, "the footer feedback link is gone"
+
+
+def test_windows_prints_the_same_paths_as_the_page():
+    """A reader on Windows must see `data/raw/orders.csv`, not `data\\raw\\orders.csv`.
+
+    The scripts print paths with as_posix() for that reason; a str(Path) would
+    print backslashes there and every quoted transcript would be wrong.
+    """
+    # these three print a path the course also quotes, so each has to print it
+    # the way the page shows it on every OS
+    for name in ("make_data.py", "pipeline.py", "query.py"):
+        source = (ROOT / "etl-course" / name).read_text(encoding="utf-8")
+        assert "as_posix()" in source, (
+            f"{name} prints a path the Windows way, so a Windows reader's screen "
+            f"would not match the page"
+        )
 
 
 def test_there_is_only_one_published_copy():

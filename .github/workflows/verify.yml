@@ -6,13 +6,29 @@ on:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    name: ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      # one red cell should not hide the others: a Windows-only failure and a
+      # 3.14-only failure are different bugs
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        # 3.12 is what the page was written on; 3.14 is what 01_start.md tells a
+        # novice to install, on the machine most of them are using
+        python: ["3.12", "3.14"]
+    defaults:
+      run:
+        # Git Bash is on every Windows runner; the build and the steps below are
+        # POSIX shell, and this keeps one copy of them
+        shell: bash
+
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
 
       - name: Install build and test dependencies
         run: |
@@ -27,8 +43,10 @@ jobs:
           export COURSE_BUILD_DATE="$(grep -oE 'built [0-9]{4}-[0-9]{2}-[0-9]{2}' index.html | head -1 | cut -d' ' -f2)"
           test -n "$COURSE_BUILD_DATE"   # fail loudly rather than silently using today's date
           echo "pinning the build to $COURSE_BUILD_DATE"
-          ./_build/build_all.sh
-          git diff --exit-code -- index.html etl-course/course.html
+          bash ./_build/build_all.sh
+          # the zip is built from the same sources and stamped with the same
+          # date, so a fresh one is byte-identical
+          git diff --exit-code -- index.html etl-course/course.html etl-course.zip
 
       - name: Page integrity and transcript tests
         run: python -m pytest -q _build/test_page.py _build/test_transcripts.py

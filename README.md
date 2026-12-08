@@ -20,8 +20,9 @@ Want it on a phone? Download [`etl-course.zip`](etl-course.zip), unzip it, and o
 | `etl-course/` | The companion scripts the course walks through, plus the same `course.html` and a `README.md` with setup steps. |
 | `_build/md/` | The course text, one Markdown file per section. **This is the source of truth.** |
 | `_build/build.py` | Turns the Markdown into `index.html` and `etl-course/course.html`. |
-| `_build/build_all.sh` | Rebuild everything: page, zip, served copies. |
-| `_build/test_page.py` | Integrity tests: copies identical, code blocks match the shipped scripts, zip matches the page, every exercise links to its sketch. |
+| `_build/build_all.sh` | Rebuild everything: page and zip. |
+| `_build/make_zip.py` | Packs `etl-course/` (and the MIT notice) into `etl-course.zip`; Python rather than the `zip` command, so it runs on Windows. |
+| `_build/test_page.py` | Integrity tests: copies identical, code blocks match the shipped scripts, zip matches the page and carries the licence, printed contents covers every section, every exercise links to its sketch. |
 | `_build/test_transcripts.py` | Runs the scripts in a scratch folder and checks the page still quotes what they print: the checkpoints, the pytest count, the reject-rate errors. |
 | `_build/requirements.txt` | The pinned build dependency (`markdown`). |
 | `.github/workflows/` | CI that rebuilds and fails on drift; `pages.yml` can publish from the build. |
@@ -53,15 +54,16 @@ and the site copies are all generated from it, so editing the HTML directly will
 overwritten on the next build.
 
     pip install markdown          # the only build dependency
-    ./_build/build_all.sh
+    bash ./_build/build_all.sh
 
 That script rebuilds the page and refreshes `etl-course.zip`. Then check that
 nothing drifted:
 
     python -m pytest -q _build/test_page.py _build/test_transcripts.py
 
-CI runs those tests plus the pipeline tests on every push, and fails if a committed
-copy no longer matches a fresh build from the Markdown. Code examples in the Markdown must stay byte-identical to the shipped
+CI runs those tests plus the pipeline tests on every push — on Python 3.12 and 3.14,
+Ubuntu and Windows — and fails if a committed copy no longer matches a fresh build
+from the Markdown. Code examples in the Markdown must stay byte-identical to the shipped
 scripts in `etl-course/` — the course says "type what you see", so a drift there is a bug.
 The transcript tests cover the other half of that promise: the console output the
 page quotes has to be output the scripts still print.
