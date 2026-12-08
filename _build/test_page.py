@@ -80,7 +80,7 @@ def test_zip_carries_the_licence():
         )
 
 
-def test_print_contents_list_every_section():
+def test_print_contents_lists_every_section():
     text = page()
     assert '<nav class="print-toc"' in text, (
         "paper has no table of contents: the header that carries one is hidden in print"
