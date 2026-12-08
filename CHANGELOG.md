@@ -6,6 +6,23 @@ the build date, so a copy saved months ago can be identified and compared here.
 The course is one page built from `_build/md/`; the number is bumped in
 `_build/build.py` whenever a reader would notice the difference.
 
+## 1.1.0 — 2026-12-08
+
+- **The other eighteen answers.** All thirty exercises now have a sketch in the
+  Reference, each under its own heading with a link from the exercise itself, so
+  checking your attempt is one click instead of a scroll. The labels read
+  `Exercise 3.4` rather than `Part 3.4`, which used to collide with section numbers.
+  The numbers in the sketches (17 of the 19 rows, four distinct customers, the
+  monthly totals) come from running them against the course data.
+- **Transcript tests.** `_build/test_transcripts.py` runs the scripts in a scratch
+  folder and fails when the page quotes output they no longer print: the three
+  checkpoints, the `7 passed` summary, and every `reject rate N% exceeds the M%
+  limit` line. CI runs it beside the page tests.
+- **A wrong error message, caught by that test.** "When it breaks" quoted
+  `reject rate 21% exceeds the 25% limit - stopping`, which the pipeline cannot
+  produce: 21% passes a 25% limit, and 25% is the default. It now shows the 5%
+  message that `--max-reject-rate 0.05` really prints.
+
 ## 1.0.6 — 2026-12-07
 
 - **One published copy.** `site/` (the closed Freebuff deployment) is gone, along with

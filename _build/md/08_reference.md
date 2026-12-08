@@ -146,9 +146,13 @@ Everything above ships with Python except `pandas`, `numpy` and `pytest`: those 
 
 ## Answer sketches
 
-Short sketches for the exercises that have one obvious shape. There is always another way.
+A sketch for every exercise, in the order you meet them, so no exercise is a puzzle
+with no way to check it. They are sketches, not the only right answer: if yours
+prints the same thing, yours is right.
 
-**Part 1.1** — print ids over 100:
+### Exercise 1.1 · Filter {: #answer-1-1 }
+
+Print the ids of orders over 100:
 
 ```python
 for o in orders:
@@ -156,7 +160,18 @@ for o in orders:
         print(o["order_id"])
 ```
 
-**Part 1.3** — count per customer:
+### Exercise 1.2 · Format {: #answer-1-2 }
+
+```python
+for o in orders:
+    print(f"{o['order_id']} | {o['customer']} | £{o['amount']:.2f}")
+```
+
+`1001 | Ada | £25.00`. The `:.2f` is the part that makes `25.0` print as `25.00`.
+
+### Exercise 1.3 · Tally {: #answer-1-3 }
+
+Count per customer:
 
 ```python
 counts = {}
@@ -164,28 +179,56 @@ for o in orders:
     counts[o["customer"]] = counts.get(o["customer"], 0) + 1
 ```
 
-**Part 1.4** — pence to pounds:
+### Exercise 1.4 · Pence to pounds {: #answer-1-4 }
 
 ```python
 def pence_to_pounds(pence):
     return round(pence / 100, 2)
 ```
 
-**Part 1.6** — dedupe and sort, two ways:
+### Exercise 1.5 · Comprehension {: #answer-1-5 }
+
+```python
+labels = ["LARGE" if o["amount"] > 100 else "small" for o in orders]
+# ['small', 'LARGE', 'LARGE']
+```
+
+The `if`/`else` before the `for` chooses the value; an `if` after the `for` would
+filter. Same keyword, two different jobs.
+
+### Exercise 1.6 · Dedupe and sort {: #answer-1-6 }
 
 ```python
 sorted(set(["b", "a", "b", "c"]))                  # ['a', 'b', 'c']
 sorted(dict.fromkeys(["b", "a", "b", "c"]))         # same, order-stable
 ```
 
-**Part 2.1** — count rows without loading them:
+### Exercise 1.7 · Dict comprehension {: #answer-1-7 }
+
+```python
+counts = {
+    name: sum(1 for o in orders if o["customer"] == name)
+    for name in {o["customer"] for o in orders}
+}
+# {'Ada': 2, 'Grace': 1}
+```
+
+The inner `{o["customer"] for o in orders}` is itself a set comprehension: it
+gives the names once each, which is what the outer loop needs.
+
+The Part 2 exercises run on the script from 2.11, so `rows`, `clean`, `rejects`,
+`RAW` and `OUT` already exist.
+
+### Exercise 2.1 · Count rows {: #answer-2-1 }
 
 ```python
 with open(RAW / "orders.csv", newline="", encoding="utf-8") as f:
     row_count = sum(1 for _ in csv.DictReader(f))
 ```
 
-**Part 2.2** — total, ignoring unparseable:
+### Exercise 2.2 · Total {: #answer-2-2 }
+
+Total, ignoring unparseable values:
 
 ```python
 with open(RAW / "orders.csv", newline="", encoding="utf-8") as f:
@@ -197,14 +240,115 @@ total = sum(
 print(f"{total:.2f}")
 ```
 
-**Part 2.5** — guard on row count:
+### Exercise 2.3 · Filter and write {: #answer-2-3 }
+
+```python
+uk = [
+    r for r in clean
+    if r["currency"].strip().upper() == "GBP"
+    and r["cust_id"].strip().startswith("C00")
+]
+with open(OUT / "uk_orders.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=list(uk[0].keys()))
+    writer.writeheader()
+    writer.writerows(uk)
+print(len(uk))
+```
+
+That is 17 of the 19 clean rows: 1006 has no customer id at all, and `""` does not
+start with `C00`; 1007 belongs to `C999`. Reading the fieldnames off the first row
+keeps the source's column order in the header.
+
+### Exercise 2.4 · Manifest {: #answer-2-4 }
+
+```python
+import json
+from datetime import date
+
+manifest = {
+    "run_date": date.today().isoformat(),
+    "input": "data/raw/orders.csv",
+    "rows": len(rows),
+    "clean": len(clean),
+    "rejected": len(rejects),
+}
+(OUT / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+```
+
+`indent=2` because a human will read this file. The run date, not the run time: a
+manifest a scheduler can diff by day is a manifest it can compare with yesterday.
+
+### Exercise 2.5 · Checks {: #answer-2-5 }
+
+Guard on row count:
 
 ```python
 if len(rows) < 10:
     raise ValueError(f"orders.csv has only {len(rows)} rows - expected at least 10")
 ```
 
-**Part 3.3** — revenue per customer:
+Raise it before the loop, not after: a truncated export should cost one line of
+output, not a half-written output file you then have to undo.
+
+### Exercise 2.6 · Bad path {: #answer-2-6 }
+
+```python
+BASE = Path(__file__).parent      # the folder this script lives in
+RAW = BASE / "data" / "raw"
+```
+
+`Path("data/raw")` is resolved against the folder you *ran from*;
+`Path(__file__).parent` is resolved against the folder the *script* is in. Run
+`python ../etl-course/job.py` from your home folder and the first version raises
+`FileNotFoundError` while the second does not. Cron and Windows shortcuts both
+start a script somewhere else, which is why this is the version that survives.
+
+### Exercise 2.7 · Stretch, JSON {: #answer-2-7 }
+
+```python
+import json
+
+records = json.loads((RAW / "orders.json").read_text(encoding="utf-8"))
+clean = [
+    {**r, "amount": parse_amount(r["amount"])}
+    for r in records
+    if parse_amount(r["amount"]) is not None
+]
+rejects = [r for r in records if parse_amount(r["amount"]) is None]
+```
+
+Only the read changes: `json.loads` hands back the same list of dicts that
+`csv.DictReader` did, so the loop after it is untouched. If the export can repeat
+an id, dedupe first with `{r["order_id"]: r for r in records}`.
+
+The Part 3 exercises use what `clean_orders.py` leaves behind in 3.14: `orders`,
+`clean`, `rejects` and `customers`.
+
+### Exercise 3.1 · Profile {: #answer-3-1 }
+
+```python
+print(clean.shape)                        # (15, 8): 15 rows, 8 columns
+print(clean["customer_id"].nunique())     # 4
+print(clean["order_date"].min())          # 2026-01-02 00:00:00
+print(clean["order_date"].max())          # 2026-02-02 00:00:00
+```
+
+`nunique()` counts distinct values, so four customers bought something.
+`shape` is rows and columns in that order, which is worth knowing before you
+quote either number to anybody.
+
+### Exercise 3.2 · Currency {: #answer-3-2 }
+
+```python
+clean["currency"].value_counts()
+```
+
+After the `.str.upper()` in the cleaning script this is one value: `GBP`, 15 rows.
+Two currencies would mean the amounts are not comparable — adding pounds to
+dollars produces a number, and the number is wrong. Convert to one currency
+before you sum, or keep them apart.
+
+### Exercise 3.3 · Revenue per customer {: #answer-3-3 }
 
 ```python
 (
@@ -214,13 +358,42 @@ if len(rows) < 10:
 )
 ```
 
-**Part 3.6** — rejects by reason:
+### Exercise 3.4 · Big spenders {: #answer-3-4 }
+
+```python
+revenue = (
+    clean.groupby(["customer_id", "name"], as_index=False)
+    .agg(revenue=("amount", "sum"))
+)
+revenue[revenue["revenue"] > 500]      # Katherine Johnson, 1349.98
+```
+
+The filter goes after the groupby, because you are filtering totals, not rows.
+
+### Exercise 3.5 · Monthly {: #answer-3-5 }
+
+```python
+(
+    clean.assign(month=clean["order_date"].dt.to_period("M").astype("string"))
+    .groupby("month", as_index=False)
+    .agg(orders=("order_id", "count"), revenue=("amount", "sum"))
+    .round(2)
+)
+```
+
+2026-01 is 14 orders and 1962.90; 2026-02 is 1 order and 87.49. `to_period("M")`
+is the calendar month; `.dt.month` would quietly merge January 2026 with January
+2027.
+
+### Exercise 3.6 · Rejects {: #answer-3-6 }
+
+Rejects by reason:
 
 ```python
 rejects.groupby("reject_reason").size().reset_index(name="rows")
 ```
 
-**Part 3.7** — quality gate:
+### Exercise 3.7 · Quality gate {: #answer-3-7 }
 
 ```python
 rate = len(rejects) / (len(clean) + len(rejects))
@@ -228,7 +401,123 @@ if rate > 0.10:
     raise ValueError(f"reject rate {rate:.0%} exceeds 10%")
 ```
 
-**Part 4.5** — integrity check:
+### Exercise 3.8 · Stretch, days since signup {: #answer-3-8 }
+
+```python
+customers["signup_date"] = pd.to_datetime(customers["signup_date"], errors="coerce")
+joined = clean.merge(
+    customers[["customer_id", "signup_date"]], on="customer_id", how="left"
+)
+joined["days_since_signup"] = (joined["order_date"] - joined["signup_date"]).dt.days
+joined[["order_id", "days_since_signup"]].head(3)
+# 1001 -> 718, 1002 -> 792, 1003 -> 290
+```
+
+Both columns have to be datetimes before you subtract, or pandas is subtracting
+text. `.dt.days` turns the difference into a whole number you can bucket.
+
+The Part 4 exercises use `data/warehouse.db`. Exercise 4.1 builds `fact_orders`
+from the Parquet file Part 3 wrote; the rest assume it is there.
+
+### Exercise 4.1 · Create and load {: #answer-4-1 }
+
+```python
+import sqlite3
+
+import pandas as pd
+
+clean = pd.read_parquet("data/out/orders_clean.parquet")
+conn = sqlite3.connect("data/warehouse.db")
+conn.execute(
+    """
+    CREATE TABLE IF NOT EXISTS fact_orders (
+        order_id    TEXT PRIMARY KEY,
+        customer_id TEXT NOT NULL,
+        order_date  TEXT NOT NULL,
+        amount      REAL NOT NULL
+    )
+    """
+)
+conn.executemany(
+    "INSERT INTO fact_orders VALUES (?, ?, ?, ?)",
+    [
+        (r.order_id, r.customer_id, r.order_date.date().isoformat(), float(r.amount))
+        for r in clean.itertuples(index=False)
+    ],
+)
+conn.commit()
+print(conn.execute("SELECT COUNT(*) FROM fact_orders").fetchone()[0])   # 15
+conn.close()
+```
+
+`itertuples(index=False)` gives one plain tuple per row, which is exactly what
+`executemany` wants. `float(...)` and `.date().isoformat()` are there because
+SQLite has no pandas types: it takes text, numbers and nulls.
+
+### Exercise 4.2 · Idempotency {: #answer-4-2 }
+
+```bash
+python pipeline.py --run-date 2026-01-06
+python pipeline.py --run-date 2026-01-06
+python -c "import sqlite3; print(sqlite3.connect('data/warehouse.db').execute('select count(*) from fact_orders').fetchone()[0])"
+```
+
+`15` both times. A plain `INSERT` would print `30` on the second run — the
+`PRIMARY KEY` plus `ON CONFLICT(order_id) DO UPDATE` is what makes the rerun safe.
+
+### Exercise 4.3 · Correction {: #answer-4-3 }
+
+Change 1003's amount in `data/raw/orders.csv`, run
+`python pipeline.py --run-date 2026-01-06` again, then ask the warehouse:
+
+```python
+import sqlite3
+
+conn = sqlite3.connect("data/warehouse.db")
+print(
+    conn.execute(
+        "SELECT COUNT(*), MAX(amount) FROM fact_orders WHERE order_id = '1003'"
+    ).fetchone()
+)
+# (1, 999.0): one row, holding the corrected amount
+```
+
+One row, not two. The upsert updated the row it already had.
+
+### Exercise 4.4 · Dimension table {: #answer-4-4 }
+
+```python
+import sqlite3
+
+import pandas as pd
+
+customers = pd.read_csv("data/raw/customers.csv", dtype="string")
+conn = sqlite3.connect("data/warehouse.db")
+conn.execute(
+    """
+    CREATE TABLE IF NOT EXISTS dim_customers (
+        customer_id TEXT PRIMARY KEY,
+        name        TEXT,
+        country     TEXT,
+        signup_date TEXT
+    )
+    """
+)
+conn.executemany(
+    "INSERT INTO dim_customers VALUES (?, ?, ?, ?) "
+    "ON CONFLICT(customer_id) DO UPDATE SET "
+    "name = excluded.name, country = excluded.country, signup_date = excluded.signup_date",
+    list(customers.itertuples(index=False, name=None)),
+)
+conn.commit()
+print(conn.execute("SELECT * FROM dim_customers").fetchall())
+# ('C001', 'Ada Lovelace', 'UK', '2024-01-15'), ...
+```
+
+A dimension is a lookup table, and a lookup table that changes needs the same
+upsert as a fact table — otherwise the second load fails on the primary key.
+
+### Exercise 4.5 · Integrity check {: #answer-4-5 }
 
 ```sql
 SELECT o.order_id
@@ -237,13 +526,51 @@ LEFT JOIN dim_customers c ON c.customer_id = o.customer_id
 WHERE c.customer_id IS NULL;
 ```
 
-**Part 4.7** — refuse negative amounts:
+### Exercise 4.6 · Watermark {: #answer-4-6 }
+
+```bash
+python pipeline.py --run-date 2026-01-06 --since 2026-02-01   # loads 1 row
+python pipeline.py --run-date 2026-01-06 --since 2026-02-03   # loads 0 rows
+```
+
+```python
+last = conn.execute("SELECT MAX(order_date) FROM fact_orders").fetchone()[0]
+print(last)                                    # '2026-02-02'
+```
+
+`--since` is inclusive ("on or after"), so the next run starts the day after
+`MAX(order_date)`: read the watermark, add a day, pass it in. That is the whole
+incremental pattern. Re-running the *same* `--since` sends the same rows again
+and the upsert absorbs them — zero rows comes from moving the watermark forward,
+not from running twice.
+
+### Exercise 4.7 · Gate {: #answer-4-7 }
+
+Refuse negative amounts:
 
 ```python
 if (clean["amount"] < 0).any():
     log.error("negative amounts present")
     return 1
 ```
+
+### Exercise 4.8 · Stretch, index {: #answer-4-8 }
+
+```python
+conn.execute("CREATE INDEX IF NOT EXISTS idx_orders_date ON fact_orders (order_date)")
+print(
+    conn.execute(
+        "EXPLAIN QUERY PLAN SELECT * FROM fact_orders WHERE order_date = '2026-01-03'"
+    ).fetchall()
+)
+# before: [..., 'SCAN fact_orders']
+# after:  [..., 'SEARCH fact_orders USING INDEX idx_orders_date (order_date=?)']
+```
+
+`EXPLAIN QUERY PLAN` is the honest way to answer "did the index help?": it shows
+what SQLite will do, without waiting for a big table. `SCAN` reads every row;
+`SEARCH ... USING INDEX` goes straight to the ones that match. On fifteen rows
+you will not feel the difference — that is the point.
 
 ## The one-paragraph summary
 

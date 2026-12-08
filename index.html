@@ -185,7 +185,7 @@ footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-
     <p class="eyebrow">Single-file edition</p>
     <h1>Python for ETL</h1>
     <p>a hands-on course for complete beginners</p>
-    <p class="byline">As of 2026-12-07 · single file, no network needed</p>
+    <p class="byline">As of 2026-12-08 · single file, no network needed</p>
     <p class="zip-line"><a href="https://adambeltz2.github.io/Learn-Python-ETL/etl-course.zip">Download the whole course as one zip</a> — this page, the scripts and the tests, to keep or read on a phone.</p>
   </div>
 
@@ -1117,15 +1117,16 @@ print(len(dir(pd)))   # how many names the library offers (hundreds; you need te
 <blockquote class="callout callout-tip"><p><strong class="callout-label">Tip</strong> The import lines at the top of a file are its shopping list, and reading them tells you what the file does before you read a single line of logic. <code>csv</code> and <code>pathlib</code> only: plain Python. <code>requests</code>: it calls an API. <code>boto3</code>: AWS. <code>sqlalchemy</code>: a database. <code>pandas</code>: tables. Six lines, and you know what kind of program you are looking at.</p>
 </blockquote>
 <h2 id="exercises">Exercises</h2>
-<p>Do these in <code>part1.py</code>. Solutions are sketches, not the only right answer.</p>
+<p>Do these in <code>part1.py</code>. Solutions are sketches, not the only right answer — each
+exercise links to its own in the Reference.</p>
 <ol>
-<li><strong>Filter.</strong> From <code>orders</code>, print the ids of orders over 100.</li>
-<li><strong>Format.</strong> Print each order as <code>1001 | Ada | £25.00</code> using an f-string with <code>.2f</code>.</li>
-<li><strong>Tally.</strong> Build a dict of order count per customer (not revenue — count).</li>
-<li><strong>Function.</strong> Write <code>def pence_to_pounds(pence)</code> returning a float with 2 decimals.</li>
-<li><strong>Comprehension.</strong> Make a list of <code>"LARGE"</code> / <code>"small"</code> labels, one per order, using a comprehension with a conditional expression: <code>["LARGE" if o["amount"] &gt; 100 else "small" for o in orders]</code>.</li>
-<li><strong>Dedupe and sort.</strong> Given <code>["b", "a", "b", "c"]</code>, produce <code>["a", "b", "c"]</code> two ways.</li>
-<li><strong>Stretch.</strong> Rewrite exercise 3 as a dict comprehension using <code>sum(1 for ...)</code>.</li>
+<li><strong>Filter.</strong> From <code>orders</code>, print the ids of orders over 100. <a href="#answer-1-1">Sketch</a></li>
+<li><strong>Format.</strong> Print each order as <code>1001 | Ada | £25.00</code> using an f-string with <code>.2f</code>. <a href="#answer-1-2">Sketch</a></li>
+<li><strong>Tally.</strong> Build a dict of order count per customer (not revenue — count). <a href="#answer-1-3">Sketch</a></li>
+<li><strong>Function.</strong> Write <code>def pence_to_pounds(pence)</code> returning a float with 2 decimals. <a href="#answer-1-4">Sketch</a></li>
+<li><strong>Comprehension.</strong> Make a list of <code>"LARGE"</code> / <code>"small"</code> labels, one per order, using a comprehension with a conditional expression: <code>["LARGE" if o["amount"] &gt; 100 else "small" for o in orders]</code>. <a href="#answer-1-5">Sketch</a></li>
+<li><strong>Dedupe and sort.</strong> Given <code>["b", "a", "b", "c"]</code>, produce <code>["a", "b", "c"]</code> two ways. <a href="#answer-1-6">Sketch</a></li>
+<li><strong>Stretch.</strong> Rewrite exercise 3 as a dict comprehension using <code>sum(1 for ...)</code>. <a href="#answer-1-7">Sketch</a></li>
 </ol>
 <h2 id="errors-you-will-hit-in-week-one">Errors you will hit in week one</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -1482,13 +1483,13 @@ log.info(&quot;read %d rows: %d clean, %d rejected&quot;, len(rows), len(clean),
 <p>That is a working ETL job — small, but every part is real. In Part 3, pandas does this in four lines and does the joining and aggregating too.</p>
 <h2 id="212-exercises">2.12 Exercises</h2>
 <ol>
-<li><strong>Count.</strong> Print how many rows are in <code>orders.csv</code> without loading the file into a list.</li>
-<li><strong>Total.</strong> Sum the <code>amount</code> column, ignoring unparseable values, and print it to 2 decimals.</li>
-<li><strong>Filter and write.</strong> Write <code>data/out/uk_orders.csv</code> containing only rows where <code>currency</code> is GBP <em>and</em> the customer id starts with <code>C00</code>.</li>
-<li><strong>Manifest.</strong> Write a JSON file recording the run date, input filename, row count, and clean/reject counts.</li>
-<li><strong>Checks.</strong> Raise a clear <code>ValueError</code> if <code>orders.csv</code> has fewer than 10 rows, before doing any work.</li>
-<li><strong>Bad path.</strong> Run your script from a different folder and observe the <code>FileNotFoundError</code>. Then fix it with <code>BASE = Path(__file__).parent</code>.</li>
-<li><strong>Stretch.</strong> Point it at a JSON file instead (<code>json.load</code>), keeping the same clean/reject logic.</li>
+<li><strong>Count.</strong> Print how many rows are in <code>orders.csv</code> without loading the file into a list. <a href="#answer-2-1">Sketch</a></li>
+<li><strong>Total.</strong> Sum the <code>amount</code> column, ignoring unparseable values, and print it to 2 decimals. <a href="#answer-2-2">Sketch</a></li>
+<li><strong>Filter and write.</strong> Write <code>data/out/uk_orders.csv</code> containing only rows where <code>currency</code> is GBP <em>and</em> the customer id starts with <code>C00</code>. <a href="#answer-2-3">Sketch</a></li>
+<li><strong>Manifest.</strong> Write a JSON file recording the run date, input filename, row count, and clean/reject counts. <a href="#answer-2-4">Sketch</a></li>
+<li><strong>Checks.</strong> Raise a clear <code>ValueError</code> if <code>orders.csv</code> has fewer than 10 rows, before doing any work. <a href="#answer-2-5">Sketch</a></li>
+<li><strong>Bad path.</strong> Run your script from a different folder and observe the <code>FileNotFoundError</code>. Then fix it with <code>BASE = Path(__file__).parent</code>. <a href="#answer-2-6">Sketch</a></li>
+<li><strong>Stretch.</strong> Point it at a JSON file instead (<code>json.load</code>), keeping the same clean/reject logic. <a href="#answer-2-7">Sketch</a></li>
 </ol>
 <h2 id="213-traps-that-will-actually-bite-you">2.13 Traps that will actually bite you</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -1983,14 +1984,14 @@ df[&quot;a&quot;][mask] = 1              # does nothing in pandas 3
 <h2 id="318-exercises">3.18 Exercises</h2>
 <p>Using <code>data/raw/orders.csv</code> and <code>customers.csv</code>:</p>
 <ol>
-<li><strong>Profile.</strong> How many rows, how many distinct customers, what is the date range?</li>
-<li><strong>Currency.</strong> After cleaning, how many distinct currencies are there, and what are they? Why is this a red flag if the answer is more than one?</li>
-<li><strong>Revenue per customer.</strong> Produce <code>name, orders, revenue</code> sorted by revenue, highest first.</li>
-<li><strong>Big spenders.</strong> List customers whose total revenue is above 500.</li>
-<li><strong>Monthly.</strong> Revenue per calendar month across all customers.</li>
-<li><strong>Rejects.</strong> Produce a table of reject reason → count, so a support person can see what is broken at the source.</li>
-<li><strong>Quality gate.</strong> Write the reject rate as a percentage and raise <code>ValueError</code> if it is over 10%.</li>
-<li><strong>Stretch.</strong> Add a <code>days_since_signup</code> column by joining <code>signup_date</code> and subtracting from the order date.</li>
+<li><strong>Profile.</strong> How many rows, how many distinct customers, what is the date range? <a href="#answer-3-1">Sketch</a></li>
+<li><strong>Currency.</strong> After cleaning, how many distinct currencies are there, and what are they? Why is this a red flag if the answer is more than one? <a href="#answer-3-2">Sketch</a></li>
+<li><strong>Revenue per customer.</strong> Produce <code>name, orders, revenue</code> sorted by revenue, highest first. <a href="#answer-3-3">Sketch</a></li>
+<li><strong>Big spenders.</strong> List customers whose total revenue is above 500. <a href="#answer-3-4">Sketch</a></li>
+<li><strong>Monthly.</strong> Revenue per calendar month across all customers. <a href="#answer-3-5">Sketch</a></li>
+<li><strong>Rejects.</strong> Produce a table of reject reason → count, so a support person can see what is broken at the source. <a href="#answer-3-6">Sketch</a></li>
+<li><strong>Quality gate.</strong> Write the reject rate as a percentage and raise <code>ValueError</code> if it is over 10%. <a href="#answer-3-7">Sketch</a></li>
+<li><strong>Stretch.</strong> Add a <code>days_since_signup</code> column by joining <code>signup_date</code> and subtracting from the order date. <a href="#answer-3-8">Sketch</a></li>
 </ol>
 <h2 id="319-errors-you-will-hit">3.19 Errors you will hit</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -2308,14 +2309,14 @@ print(duckdb.sql(&quot;SELECT country, SUM(amount) FROM 'data/out/orders_clean.p
 </code></pre>
 <h2 id="414-exercises">4.14 Exercises</h2>
 <ol>
-<li><strong>Create and load.</strong> Load <code>orders_clean.parquet</code> into a <code>fact_orders</code> table in a fresh <code>warehouse.db</code>.</li>
-<li><strong>Idempotency.</strong> Run the load twice and prove the row count did not change.</li>
-<li><strong>Correction.</strong> Change one order's amount in the source, re-run, and confirm the warehouse updated rather than duplicated.</li>
-<li><strong>Dimension table.</strong> Create <code>dim_customers(customer_id PRIMARY KEY, name, country, signup_date)</code> and load it.</li>
-<li><strong>Integrity check.</strong> Write the <code>LEFT JOIN ... WHERE NULL</code> query to find orders whose customer is missing.</li>
-<li><strong>Watermark.</strong> Add a <code>--since</code> filter and prove a second run loads zero rows.</li>
-<li><strong>Gate.</strong> Refuse to load (and exit non-zero) if any <code>amount</code> in the frame is negative.</li>
-<li><strong>Stretch.</strong> Add <code>CREATE INDEX</code> on <code>order_date</code> and compare a date-filtered query before and after.</li>
+<li><strong>Create and load.</strong> Load <code>orders_clean.parquet</code> into a <code>fact_orders</code> table in a fresh <code>warehouse.db</code>. <a href="#answer-4-1">Sketch</a></li>
+<li><strong>Idempotency.</strong> Run the load twice and prove the row count did not change. <a href="#answer-4-2">Sketch</a></li>
+<li><strong>Correction.</strong> Change one order's amount in the source, re-run, and confirm the warehouse updated rather than duplicated. <a href="#answer-4-3">Sketch</a></li>
+<li><strong>Dimension table.</strong> Create <code>dim_customers(customer_id PRIMARY KEY, name, country, signup_date)</code> and load it. <a href="#answer-4-4">Sketch</a></li>
+<li><strong>Integrity check.</strong> Write the <code>LEFT JOIN ... WHERE NULL</code> query to find orders whose customer is missing. <a href="#answer-4-5">Sketch</a></li>
+<li><strong>Watermark.</strong> Add a <code>--since</code> filter and prove a second run loads zero rows. <a href="#answer-4-6">Sketch</a></li>
+<li><strong>Gate.</strong> Refuse to load (and exit non-zero) if any <code>amount</code> in the frame is negative. <a href="#answer-4-7">Sketch</a></li>
+<li><strong>Stretch.</strong> Add <code>CREATE INDEX</code> on <code>order_date</code> and compare a date-filtered query before and after. <a href="#answer-4-8">Sketch</a></li>
 </ol>
 <h2 id="415-errors-you-will-hit">4.15 Errors you will hit</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -3239,8 +3240,8 @@ ls data/raw              # customers.csv  orders.csv
 python3 query.py
 </code></pre>
 <h2 id="the-pipeline">The pipeline</h2>
-<h4 id="reject-rate-21-exceeds-the-25-limit-stopping"><code>reject rate 21% exceeds the 25% limit - stopping</code></h4>
-<p>The guard did its job. Look at what it rejected before changing the limit:</p>
+<h4 id="reject-rate-21-exceeds-the-5-limit-stopping"><code>reject rate 21% exceeds the 5% limit - stopping</code></h4>
+<p>You only see this after tightening the gate with <code>--max-reject-rate</code>; the default is 25%, and 21% of rows rejected gets through it. The guard did its job. Look at what it rejected before changing the limit:</p>
 <pre tabindex="0"><code class="language-bash">head -5 data/out/rejects_2026-01-06.csv
 </code></pre>
 <p>The <code>reject_reason</code> column names the rule that fired (<code>amount_not_numeric</code>, <code>date_not_parseable</code>, <code>unknown_customer</code>, …). Fix the data or fix the rule. Raising <code>--max-reject-rate</code> to get past this is how a pipeline silently loads rubbish — and it is the exact mistake this course is trying to teach you not to make.</p>
@@ -3776,30 +3777,57 @@ python3 query.py
 </tbody>
 </table></div>
 <h2 id="answer-sketches">Answer sketches</h2>
-<p>Short sketches for the exercises that have one obvious shape. There is always another way.</p>
-<p><strong>Part 1.1</strong> — print ids over 100:</p>
+<p>A sketch for every exercise, in the order you meet them, so no exercise is a puzzle
+with no way to check it. They are sketches, not the only right answer: if yours
+prints the same thing, yours is right.</p>
+<h3 id="answer-1-1">Exercise 1.1 · Filter</h3>
+<p>Print the ids of orders over 100:</p>
 <pre tabindex="0"><code class="language-python">for o in orders:
     if o[&quot;amount&quot;] &gt; 100:
         print(o[&quot;order_id&quot;])
 </code></pre>
-<p><strong>Part 1.3</strong> — count per customer:</p>
+<h3 id="answer-1-2">Exercise 1.2 · Format</h3>
+<pre tabindex="0"><code class="language-python">for o in orders:
+    print(f&quot;{o['order_id']} | {o['customer']} | £{o['amount']:.2f}&quot;)
+</code></pre>
+<p><code>1001 | Ada | £25.00</code>. The <code>:.2f</code> is the part that makes <code>25.0</code> print as <code>25.00</code>.</p>
+<h3 id="answer-1-3">Exercise 1.3 · Tally</h3>
+<p>Count per customer:</p>
 <pre tabindex="0"><code class="language-python">counts = {}
 for o in orders:
     counts[o[&quot;customer&quot;]] = counts.get(o[&quot;customer&quot;], 0) + 1
 </code></pre>
-<p><strong>Part 1.4</strong> — pence to pounds:</p>
+<h3 id="answer-1-4">Exercise 1.4 · Pence to pounds</h3>
 <pre tabindex="0"><code class="language-python">def pence_to_pounds(pence):
     return round(pence / 100, 2)
 </code></pre>
-<p><strong>Part 1.6</strong> — dedupe and sort, two ways:</p>
+<h3 id="answer-1-5">Exercise 1.5 · Comprehension</h3>
+<pre tabindex="0"><code class="language-python">labels = [&quot;LARGE&quot; if o[&quot;amount&quot;] &gt; 100 else &quot;small&quot; for o in orders]
+# ['small', 'LARGE', 'LARGE']
+</code></pre>
+<p>The <code>if</code>/<code>else</code> before the <code>for</code> chooses the value; an <code>if</code> after the <code>for</code> would
+filter. Same keyword, two different jobs.</p>
+<h3 id="answer-1-6">Exercise 1.6 · Dedupe and sort</h3>
 <pre tabindex="0"><code class="language-python">sorted(set([&quot;b&quot;, &quot;a&quot;, &quot;b&quot;, &quot;c&quot;]))                  # ['a', 'b', 'c']
 sorted(dict.fromkeys([&quot;b&quot;, &quot;a&quot;, &quot;b&quot;, &quot;c&quot;]))         # same, order-stable
 </code></pre>
-<p><strong>Part 2.1</strong> — count rows without loading them:</p>
+<h3 id="answer-1-7">Exercise 1.7 · Dict comprehension</h3>
+<pre tabindex="0"><code class="language-python">counts = {
+    name: sum(1 for o in orders if o[&quot;customer&quot;] == name)
+    for name in {o[&quot;customer&quot;] for o in orders}
+}
+# {'Ada': 2, 'Grace': 1}
+</code></pre>
+<p>The inner <code>{o["customer"] for o in orders}</code> is itself a set comprehension: it
+gives the names once each, which is what the outer loop needs.</p>
+<p>The Part 2 exercises run on the script from 2.11, so <code>rows</code>, <code>clean</code>, <code>rejects</code>,
+<code>RAW</code> and <code>OUT</code> already exist.</p>
+<h3 id="answer-2-1">Exercise 2.1 · Count rows</h3>
 <pre tabindex="0"><code class="language-python">with open(RAW / &quot;orders.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
     row_count = sum(1 for _ in csv.DictReader(f))
 </code></pre>
-<p><strong>Part 2.2</strong> — total, ignoring unparseable:</p>
+<h3 id="answer-2-2">Exercise 2.2 · Total</h3>
+<p>Total, ignoring unparseable values:</p>
 <pre tabindex="0"><code class="language-python">with open(RAW / &quot;orders.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
     rows = list(csv.DictReader(f))
 
@@ -3808,36 +3836,251 @@ total = sum(
 )
 print(f&quot;{total:.2f}&quot;)
 </code></pre>
-<p><strong>Part 2.5</strong> — guard on row count:</p>
+<h3 id="answer-2-3">Exercise 2.3 · Filter and write</h3>
+<pre tabindex="0"><code class="language-python">uk = [
+    r for r in clean
+    if r[&quot;currency&quot;].strip().upper() == &quot;GBP&quot;
+    and r[&quot;cust_id&quot;].strip().startswith(&quot;C00&quot;)
+]
+with open(OUT / &quot;uk_orders.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+    writer = csv.DictWriter(f, fieldnames=list(uk[0].keys()))
+    writer.writeheader()
+    writer.writerows(uk)
+print(len(uk))
+</code></pre>
+<p>That is 17 of the 19 clean rows: 1006 has no customer id at all, and <code>""</code> does not
+start with <code>C00</code>; 1007 belongs to <code>C999</code>. Reading the fieldnames off the first row
+keeps the source's column order in the header.</p>
+<h3 id="answer-2-4">Exercise 2.4 · Manifest</h3>
+<pre tabindex="0"><code class="language-python">import json
+from datetime import date
+
+manifest = {
+    &quot;run_date&quot;: date.today().isoformat(),
+    &quot;input&quot;: &quot;data/raw/orders.csv&quot;,
+    &quot;rows&quot;: len(rows),
+    &quot;clean&quot;: len(clean),
+    &quot;rejected&quot;: len(rejects),
+}
+(OUT / &quot;manifest.json&quot;).write_text(json.dumps(manifest, indent=2), encoding=&quot;utf-8&quot;)
+</code></pre>
+<p><code>indent=2</code> because a human will read this file. The run date, not the run time: a
+manifest a scheduler can diff by day is a manifest it can compare with yesterday.</p>
+<h3 id="answer-2-5">Exercise 2.5 · Checks</h3>
+<p>Guard on row count:</p>
 <pre tabindex="0"><code class="language-python">if len(rows) &lt; 10:
     raise ValueError(f&quot;orders.csv has only {len(rows)} rows - expected at least 10&quot;)
 </code></pre>
-<p><strong>Part 3.3</strong> — revenue per customer:</p>
+<p>Raise it before the loop, not after: a truncated export should cost one line of
+output, not a half-written output file you then have to undo.</p>
+<h3 id="answer-2-6">Exercise 2.6 · Bad path</h3>
+<pre tabindex="0"><code class="language-python">BASE = Path(__file__).parent      # the folder this script lives in
+RAW = BASE / &quot;data&quot; / &quot;raw&quot;
+</code></pre>
+<p><code>Path("data/raw")</code> is resolved against the folder you <em>ran from</em>;
+<code>Path(__file__).parent</code> is resolved against the folder the <em>script</em> is in. Run
+<code>python ../etl-course/job.py</code> from your home folder and the first version raises
+<code>FileNotFoundError</code> while the second does not. Cron and Windows shortcuts both
+start a script somewhere else, which is why this is the version that survives.</p>
+<h3 id="answer-2-7">Exercise 2.7 · Stretch, JSON</h3>
+<pre tabindex="0"><code class="language-python">import json
+
+records = json.loads((RAW / &quot;orders.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+clean = [
+    {**r, &quot;amount&quot;: parse_amount(r[&quot;amount&quot;])}
+    for r in records
+    if parse_amount(r[&quot;amount&quot;]) is not None
+]
+rejects = [r for r in records if parse_amount(r[&quot;amount&quot;]) is None]
+</code></pre>
+<p>Only the read changes: <code>json.loads</code> hands back the same list of dicts that
+<code>csv.DictReader</code> did, so the loop after it is untouched. If the export can repeat
+an id, dedupe first with <code>{r["order_id"]: r for r in records}</code>.</p>
+<p>The Part 3 exercises use what <code>clean_orders.py</code> leaves behind in 3.14: <code>orders</code>,
+<code>clean</code>, <code>rejects</code> and <code>customers</code>.</p>
+<h3 id="answer-3-1">Exercise 3.1 · Profile</h3>
+<pre tabindex="0"><code class="language-python">print(clean.shape)                        # (15, 8): 15 rows, 8 columns
+print(clean[&quot;customer_id&quot;].nunique())     # 4
+print(clean[&quot;order_date&quot;].min())          # 2026-01-02 00:00:00
+print(clean[&quot;order_date&quot;].max())          # 2026-02-02 00:00:00
+</code></pre>
+<p><code>nunique()</code> counts distinct values, so four customers bought something.
+<code>shape</code> is rows and columns in that order, which is worth knowing before you
+quote either number to anybody.</p>
+<h3 id="answer-3-2">Exercise 3.2 · Currency</h3>
+<pre tabindex="0"><code class="language-python">clean[&quot;currency&quot;].value_counts()
+</code></pre>
+<p>After the <code>.str.upper()</code> in the cleaning script this is one value: <code>GBP</code>, 15 rows.
+Two currencies would mean the amounts are not comparable — adding pounds to
+dollars produces a number, and the number is wrong. Convert to one currency
+before you sum, or keep them apart.</p>
+<h3 id="answer-3-3">Exercise 3.3 · Revenue per customer</h3>
 <pre tabindex="0"><code class="language-python">(
     clean.groupby([&quot;customer_id&quot;, &quot;name&quot;], as_index=False)
     .agg(orders=(&quot;order_id&quot;, &quot;count&quot;), revenue=(&quot;amount&quot;, &quot;sum&quot;))
     .sort_values(&quot;revenue&quot;, ascending=False)
 )
 </code></pre>
-<p><strong>Part 3.6</strong> — rejects by reason:</p>
+<h3 id="answer-3-4">Exercise 3.4 · Big spenders</h3>
+<pre tabindex="0"><code class="language-python">revenue = (
+    clean.groupby([&quot;customer_id&quot;, &quot;name&quot;], as_index=False)
+    .agg(revenue=(&quot;amount&quot;, &quot;sum&quot;))
+)
+revenue[revenue[&quot;revenue&quot;] &gt; 500]      # Katherine Johnson, 1349.98
+</code></pre>
+<p>The filter goes after the groupby, because you are filtering totals, not rows.</p>
+<h3 id="answer-3-5">Exercise 3.5 · Monthly</h3>
+<pre tabindex="0"><code class="language-python">(
+    clean.assign(month=clean[&quot;order_date&quot;].dt.to_period(&quot;M&quot;).astype(&quot;string&quot;))
+    .groupby(&quot;month&quot;, as_index=False)
+    .agg(orders=(&quot;order_id&quot;, &quot;count&quot;), revenue=(&quot;amount&quot;, &quot;sum&quot;))
+    .round(2)
+)
+</code></pre>
+<p>2026-01 is 14 orders and 1962.90; 2026-02 is 1 order and 87.49. <code>to_period("M")</code>
+is the calendar month; <code>.dt.month</code> would quietly merge January 2026 with January
+2027.</p>
+<h3 id="answer-3-6">Exercise 3.6 · Rejects</h3>
+<p>Rejects by reason:</p>
 <pre tabindex="0"><code class="language-python">rejects.groupby(&quot;reject_reason&quot;).size().reset_index(name=&quot;rows&quot;)
 </code></pre>
-<p><strong>Part 3.7</strong> — quality gate:</p>
+<h3 id="answer-3-7">Exercise 3.7 · Quality gate</h3>
 <pre tabindex="0"><code class="language-python">rate = len(rejects) / (len(clean) + len(rejects))
 if rate &gt; 0.10:
     raise ValueError(f&quot;reject rate {rate:.0%} exceeds 10%&quot;)
 </code></pre>
-<p><strong>Part 4.5</strong> — integrity check:</p>
+<h3 id="answer-3-8">Exercise 3.8 · Stretch, days since signup</h3>
+<pre tabindex="0"><code class="language-python">customers[&quot;signup_date&quot;] = pd.to_datetime(customers[&quot;signup_date&quot;], errors=&quot;coerce&quot;)
+joined = clean.merge(
+    customers[[&quot;customer_id&quot;, &quot;signup_date&quot;]], on=&quot;customer_id&quot;, how=&quot;left&quot;
+)
+joined[&quot;days_since_signup&quot;] = (joined[&quot;order_date&quot;] - joined[&quot;signup_date&quot;]).dt.days
+joined[[&quot;order_id&quot;, &quot;days_since_signup&quot;]].head(3)
+# 1001 -&gt; 718, 1002 -&gt; 792, 1003 -&gt; 290
+</code></pre>
+<p>Both columns have to be datetimes before you subtract, or pandas is subtracting
+text. <code>.dt.days</code> turns the difference into a whole number you can bucket.</p>
+<p>The Part 4 exercises use <code>data/warehouse.db</code>. Exercise 4.1 builds <code>fact_orders</code>
+from the Parquet file Part 3 wrote; the rest assume it is there.</p>
+<h3 id="answer-4-1">Exercise 4.1 · Create and load</h3>
+<pre tabindex="0"><code class="language-python">import sqlite3
+
+import pandas as pd
+
+clean = pd.read_parquet(&quot;data/out/orders_clean.parquet&quot;)
+conn = sqlite3.connect(&quot;data/warehouse.db&quot;)
+conn.execute(
+    &quot;&quot;&quot;
+    CREATE TABLE IF NOT EXISTS fact_orders (
+        order_id    TEXT PRIMARY KEY,
+        customer_id TEXT NOT NULL,
+        order_date  TEXT NOT NULL,
+        amount      REAL NOT NULL
+    )
+    &quot;&quot;&quot;
+)
+conn.executemany(
+    &quot;INSERT INTO fact_orders VALUES (?, ?, ?, ?)&quot;,
+    [
+        (r.order_id, r.customer_id, r.order_date.date().isoformat(), float(r.amount))
+        for r in clean.itertuples(index=False)
+    ],
+)
+conn.commit()
+print(conn.execute(&quot;SELECT COUNT(*) FROM fact_orders&quot;).fetchone()[0])   # 15
+conn.close()
+</code></pre>
+<p><code>itertuples(index=False)</code> gives one plain tuple per row, which is exactly what
+<code>executemany</code> wants. <code>float(...)</code> and <code>.date().isoformat()</code> are there because
+SQLite has no pandas types: it takes text, numbers and nulls.</p>
+<h3 id="answer-4-2">Exercise 4.2 · Idempotency</h3>
+<pre tabindex="0"><code class="language-bash">python pipeline.py --run-date 2026-01-06
+python pipeline.py --run-date 2026-01-06
+python -c &quot;import sqlite3; print(sqlite3.connect('data/warehouse.db').execute('select count(*) from fact_orders').fetchone()[0])&quot;
+</code></pre>
+<p><code>15</code> both times. A plain <code>INSERT</code> would print <code>30</code> on the second run — the
+<code>PRIMARY KEY</code> plus <code>ON CONFLICT(order_id) DO UPDATE</code> is what makes the rerun safe.</p>
+<h3 id="answer-4-3">Exercise 4.3 · Correction</h3>
+<p>Change 1003's amount in <code>data/raw/orders.csv</code>, run
+<code>python pipeline.py --run-date 2026-01-06</code> again, then ask the warehouse:</p>
+<pre tabindex="0"><code class="language-python">import sqlite3
+
+conn = sqlite3.connect(&quot;data/warehouse.db&quot;)
+print(
+    conn.execute(
+        &quot;SELECT COUNT(*), MAX(amount) FROM fact_orders WHERE order_id = '1003'&quot;
+    ).fetchone()
+)
+# (1, 999.0): one row, holding the corrected amount
+</code></pre>
+<p>One row, not two. The upsert updated the row it already had.</p>
+<h3 id="answer-4-4">Exercise 4.4 · Dimension table</h3>
+<pre tabindex="0"><code class="language-python">import sqlite3
+
+import pandas as pd
+
+customers = pd.read_csv(&quot;data/raw/customers.csv&quot;, dtype=&quot;string&quot;)
+conn = sqlite3.connect(&quot;data/warehouse.db&quot;)
+conn.execute(
+    &quot;&quot;&quot;
+    CREATE TABLE IF NOT EXISTS dim_customers (
+        customer_id TEXT PRIMARY KEY,
+        name        TEXT,
+        country     TEXT,
+        signup_date TEXT
+    )
+    &quot;&quot;&quot;
+)
+conn.executemany(
+    &quot;INSERT INTO dim_customers VALUES (?, ?, ?, ?) &quot;
+    &quot;ON CONFLICT(customer_id) DO UPDATE SET &quot;
+    &quot;name = excluded.name, country = excluded.country, signup_date = excluded.signup_date&quot;,
+    list(customers.itertuples(index=False, name=None)),
+)
+conn.commit()
+print(conn.execute(&quot;SELECT * FROM dim_customers&quot;).fetchall())
+# ('C001', 'Ada Lovelace', 'UK', '2024-01-15'), ...
+</code></pre>
+<p>A dimension is a lookup table, and a lookup table that changes needs the same
+upsert as a fact table — otherwise the second load fails on the primary key.</p>
+<h3 id="answer-4-5">Exercise 4.5 · Integrity check</h3>
 <pre tabindex="0"><code class="language-sql">SELECT o.order_id
 FROM fact_orders o
 LEFT JOIN dim_customers c ON c.customer_id = o.customer_id
 WHERE c.customer_id IS NULL;
 </code></pre>
-<p><strong>Part 4.7</strong> — refuse negative amounts:</p>
+<h3 id="answer-4-6">Exercise 4.6 · Watermark</h3>
+<pre tabindex="0"><code class="language-bash">python pipeline.py --run-date 2026-01-06 --since 2026-02-01   # loads 1 row
+python pipeline.py --run-date 2026-01-06 --since 2026-02-03   # loads 0 rows
+</code></pre>
+<pre tabindex="0"><code class="language-python">last = conn.execute(&quot;SELECT MAX(order_date) FROM fact_orders&quot;).fetchone()[0]
+print(last)                                    # '2026-02-02'
+</code></pre>
+<p><code>--since</code> is inclusive ("on or after"), so the next run starts the day after
+<code>MAX(order_date)</code>: read the watermark, add a day, pass it in. That is the whole
+incremental pattern. Re-running the <em>same</em> <code>--since</code> sends the same rows again
+and the upsert absorbs them — zero rows comes from moving the watermark forward,
+not from running twice.</p>
+<h3 id="answer-4-7">Exercise 4.7 · Gate</h3>
+<p>Refuse negative amounts:</p>
 <pre tabindex="0"><code class="language-python">if (clean[&quot;amount&quot;] &lt; 0).any():
     log.error(&quot;negative amounts present&quot;)
     return 1
 </code></pre>
+<h3 id="answer-4-8">Exercise 4.8 · Stretch, index</h3>
+<pre tabindex="0"><code class="language-python">conn.execute(&quot;CREATE INDEX IF NOT EXISTS idx_orders_date ON fact_orders (order_date)&quot;)
+print(
+    conn.execute(
+        &quot;EXPLAIN QUERY PLAN SELECT * FROM fact_orders WHERE order_date = '2026-01-03'&quot;
+    ).fetchall()
+)
+# before: [..., 'SCAN fact_orders']
+# after:  [..., 'SEARCH fact_orders USING INDEX idx_orders_date (order_date=?)']
+</code></pre>
+<p><code>EXPLAIN QUERY PLAN</code> is the honest way to answer "did the index help?": it shows
+what SQLite will do, without waiting for a big table. <code>SCAN</code> reads every row;
+<code>SEARCH ... USING INDEX</code> goes straight to the ones that match. On fifteen rows
+you will not feel the difference — that is the point.</p>
 <h2 id="the-one-paragraph-summary">The one-paragraph summary</h2>
 <p>A pipeline is <strong>read → clean text → cast types → dedupe → validate with named reasons → join → derive → aggregate → upsert → log</strong>. It must be safe to run twice, must fail loudly and non-zero on bad data, must write rejects somewhere a human can read, and must leave a log with timestamps. Everything else is detail.</p>
 </section>
@@ -3855,9 +4098,9 @@ WHERE c.customer_id IS NULL;
     <code>make_data.py</code>, <code>clean_orders.py</code>, <code>pipeline.py</code>,
     <code>query.py</code>, <code>test_pipeline.py</code>, <code>requirements.txt</code> —
     and they sit beside <code>course.html</code> inside the zip.</p>
-    <p>Stuck, or found a mistake? <a href="https://github.com/adambeltz2/Learn-Python-ETL/issues/new?body=Version%201.0.6%20-%20section%3A%20">Open an issue</a>
+    <p>Stuck, or found a mistake? <a href="https://github.com/adambeltz2/Learn-Python-ETL/issues/new?body=Version%201.1.0%20-%20section%3A%20">Open an issue</a>
     with the section, the command you typed, and the exact message.</p>
-    <p class="build-stamp">Version 1.0.6 · built 2026-12-07 ·
+    <p class="build-stamp">Version 1.1.0 · built 2026-12-08 ·
     <a href="https://github.com/adambeltz2/Learn-Python-ETL/blob/main/CHANGELOG.md">what changed</a></p>
   </footer>
 </main>

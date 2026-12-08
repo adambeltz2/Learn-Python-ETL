@@ -30,8 +30,8 @@ jobs:
           ./_build/build_all.sh
           git diff --exit-code -- index.html etl-course/course.html
 
-      - name: Page integrity tests
-        run: python -m pytest -q _build/test_page.py
+      - name: Page integrity and transcript tests
+        run: python -m pytest -q _build/test_page.py _build/test_transcripts.py
 
       - name: Pipeline tests
         run: python -m pytest -q etl-course

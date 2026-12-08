@@ -488,14 +488,14 @@ For anything that does not fit in memory, look at **Polars** (multi-core, lazy, 
 
 Using `data/raw/orders.csv` and `customers.csv`:
 
-1. **Profile.** How many rows, how many distinct customers, what is the date range?
-2. **Currency.** After cleaning, how many distinct currencies are there, and what are they? Why is this a red flag if the answer is more than one?
-3. **Revenue per customer.** Produce `name, orders, revenue` sorted by revenue, highest first.
-4. **Big spenders.** List customers whose total revenue is above 500.
-5. **Monthly.** Revenue per calendar month across all customers.
-6. **Rejects.** Produce a table of reject reason → count, so a support person can see what is broken at the source.
-7. **Quality gate.** Write the reject rate as a percentage and raise `ValueError` if it is over 10%.
-8. **Stretch.** Add a `days_since_signup` column by joining `signup_date` and subtracting from the order date.
+1. **Profile.** How many rows, how many distinct customers, what is the date range? [Sketch](#answer-3-1)
+2. **Currency.** After cleaning, how many distinct currencies are there, and what are they? Why is this a red flag if the answer is more than one? [Sketch](#answer-3-2)
+3. **Revenue per customer.** Produce `name, orders, revenue` sorted by revenue, highest first. [Sketch](#answer-3-3)
+4. **Big spenders.** List customers whose total revenue is above 500. [Sketch](#answer-3-4)
+5. **Monthly.** Revenue per calendar month across all customers. [Sketch](#answer-3-5)
+6. **Rejects.** Produce a table of reject reason → count, so a support person can see what is broken at the source. [Sketch](#answer-3-6)
+7. **Quality gate.** Write the reject rate as a percentage and raise `ValueError` if it is over 10%. [Sketch](#answer-3-7)
+8. **Stretch.** Add a `days_since_signup` column by joining `signup_date` and subtracting from the order date. [Sketch](#answer-3-8)
 
 ## 3.19 Errors you will hit
 

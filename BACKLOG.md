@@ -28,13 +28,13 @@ to flip a setting; `Open` means not started.
 
 ## Raised by the 1.0.6 review
 
-Ranked, none started.
+The first two shipped in 1.1.0; the rest are not started.
 
-| Item | Why |
-| --- | --- |
-| Test the transcripts, not just the scripts | 37 `text` blocks quote what the scripts print, including the three checkpoints. A changed log line leaves the page quoting an output no reader will see, and the current guard cannot catch it |
-| Finish item 5 above | Four committed copies and a stale-deployment class exist only because Pages serves `main` |
-| Answer the other 18 exercises | 30 exercises, 12 sketches, and the labels collide with section numbers. Exercises are the only part that proves a reader can do this without the page open |
+| Item | Why | Status |
+| --- | --- | --- |
+| Test the transcripts, not just the scripts | 37 `text` blocks quote what the scripts print, including the three checkpoints. A changed log line leaves the page quoting an output no reader will see, and the current guard cannot catch it | **Shipped** — 1.1.0; `_build/test_transcripts.py` runs the scripts and compares the three checkpoints, the `7 passed` count and every quoted reject-rate error |
+| Answer the other 18 exercises | 30 exercises, 12 sketches, and the labels collide with section numbers. Exercises are the only part that proves a reader can do this without the page open | **Shipped** — 1.1.0; all 30 exercises have a sketch under an `Exercise N.N` heading, linked from the exercise |
+| Finish item 5 above | Four committed copies and a stale-deployment class exist only because Pages serves `main` | Open |
 | Run CI on the version and OS the course recommends | `verify.yml` is Python 3.12 on Ubuntu; `01_start.md` tells novices to install 3.14, most of them on Windows |
 | Print a table of contents | `@media print` hides the header, which is the only contents list, and there are no page numbers |
 | Add `LICENSE` to the zip | MIT requires the notice to travel with copies, and the zip is the copy people keep |

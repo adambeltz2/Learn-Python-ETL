@@ -510,15 +510,16 @@ print(len(dir(pd)))   # how many names the library offers (hundreds; you need te
 
 ## Exercises
 
-Do these in `part1.py`. Solutions are sketches, not the only right answer.
+Do these in `part1.py`. Solutions are sketches, not the only right answer — each
+exercise links to its own in the Reference.
 
-1. **Filter.** From `orders`, print the ids of orders over 100.
-2. **Format.** Print each order as `1001 | Ada | £25.00` using an f-string with `.2f`.
-3. **Tally.** Build a dict of order count per customer (not revenue — count).
-4. **Function.** Write `def pence_to_pounds(pence)` returning a float with 2 decimals.
-5. **Comprehension.** Make a list of `"LARGE"` / `"small"` labels, one per order, using a comprehension with a conditional expression: `["LARGE" if o["amount"] > 100 else "small" for o in orders]`.
-6. **Dedupe and sort.** Given `["b", "a", "b", "c"]`, produce `["a", "b", "c"]` two ways.
-7. **Stretch.** Rewrite exercise 3 as a dict comprehension using `sum(1 for ...)`.
+1. **Filter.** From `orders`, print the ids of orders over 100. [Sketch](#answer-1-1)
+2. **Format.** Print each order as `1001 | Ada | £25.00` using an f-string with `.2f`. [Sketch](#answer-1-2)
+3. **Tally.** Build a dict of order count per customer (not revenue — count). [Sketch](#answer-1-3)
+4. **Function.** Write `def pence_to_pounds(pence)` returning a float with 2 decimals. [Sketch](#answer-1-4)
+5. **Comprehension.** Make a list of `"LARGE"` / `"small"` labels, one per order, using a comprehension with a conditional expression: `["LARGE" if o["amount"] > 100 else "small" for o in orders]`. [Sketch](#answer-1-5)
+6. **Dedupe and sort.** Given `["b", "a", "b", "c"]`, produce `["a", "b", "c"]` two ways. [Sketch](#answer-1-6)
+7. **Stretch.** Rewrite exercise 3 as a dict comprehension using `sum(1 for ...)`. [Sketch](#answer-1-7)
 
 ## Errors you will hit in week one
 

@@ -347,13 +347,13 @@ That is a working ETL job — small, but every part is real. In Part 3, pandas d
 
 ## 2.12 Exercises
 
-1. **Count.** Print how many rows are in `orders.csv` without loading the file into a list.
-2. **Total.** Sum the `amount` column, ignoring unparseable values, and print it to 2 decimals.
-3. **Filter and write.** Write `data/out/uk_orders.csv` containing only rows where `currency` is GBP *and* the customer id starts with `C00`.
-4. **Manifest.** Write a JSON file recording the run date, input filename, row count, and clean/reject counts.
-5. **Checks.** Raise a clear `ValueError` if `orders.csv` has fewer than 10 rows, before doing any work.
-6. **Bad path.** Run your script from a different folder and observe the `FileNotFoundError`. Then fix it with `BASE = Path(__file__).parent`.
-7. **Stretch.** Point it at a JSON file instead (`json.load`), keeping the same clean/reject logic.
+1. **Count.** Print how many rows are in `orders.csv` without loading the file into a list. [Sketch](#answer-2-1)
+2. **Total.** Sum the `amount` column, ignoring unparseable values, and print it to 2 decimals. [Sketch](#answer-2-2)
+3. **Filter and write.** Write `data/out/uk_orders.csv` containing only rows where `currency` is GBP *and* the customer id starts with `C00`. [Sketch](#answer-2-3)
+4. **Manifest.** Write a JSON file recording the run date, input filename, row count, and clean/reject counts. [Sketch](#answer-2-4)
+5. **Checks.** Raise a clear `ValueError` if `orders.csv` has fewer than 10 rows, before doing any work. [Sketch](#answer-2-5)
+6. **Bad path.** Run your script from a different folder and observe the `FileNotFoundError`. Then fix it with `BASE = Path(__file__).parent`. [Sketch](#answer-2-6)
+7. **Stretch.** Point it at a JSON file instead (`json.load`), keeping the same clean/reject logic. [Sketch](#answer-2-7)
 
 ## 2.13 Traps that will actually bite you
 

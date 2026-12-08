@@ -100,9 +100,9 @@ python3 query.py
 
 ## The pipeline
 
-#### `reject rate 21% exceeds the 25% limit - stopping`
+#### `reject rate 21% exceeds the 5% limit - stopping`
 
-The guard did its job. Look at what it rejected before changing the limit:
+You only see this after tightening the gate with `--max-reject-rate`; the default is 25%, and 21% of rows rejected gets through it. The guard did its job. Look at what it rejected before changing the limit:
 
 ```bash
 head -5 data/out/rejects_2026-01-06.csv

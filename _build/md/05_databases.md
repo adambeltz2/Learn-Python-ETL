@@ -276,14 +276,14 @@ print(duckdb.sql("SELECT country, SUM(amount) FROM 'data/out/orders_clean.parque
 
 ## 4.14 Exercises
 
-1. **Create and load.** Load `orders_clean.parquet` into a `fact_orders` table in a fresh `warehouse.db`.
-2. **Idempotency.** Run the load twice and prove the row count did not change.
-3. **Correction.** Change one order's amount in the source, re-run, and confirm the warehouse updated rather than duplicated.
-4. **Dimension table.** Create `dim_customers(customer_id PRIMARY KEY, name, country, signup_date)` and load it.
-5. **Integrity check.** Write the `LEFT JOIN ... WHERE NULL` query to find orders whose customer is missing.
-6. **Watermark.** Add a `--since` filter and prove a second run loads zero rows.
-7. **Gate.** Refuse to load (and exit non-zero) if any `amount` in the frame is negative.
-8. **Stretch.** Add `CREATE INDEX` on `order_date` and compare a date-filtered query before and after.
+1. **Create and load.** Load `orders_clean.parquet` into a `fact_orders` table in a fresh `warehouse.db`. [Sketch](#answer-4-1)
+2. **Idempotency.** Run the load twice and prove the row count did not change. [Sketch](#answer-4-2)
+3. **Correction.** Change one order's amount in the source, re-run, and confirm the warehouse updated rather than duplicated. [Sketch](#answer-4-3)
+4. **Dimension table.** Create `dim_customers(customer_id PRIMARY KEY, name, country, signup_date)` and load it. [Sketch](#answer-4-4)
+5. **Integrity check.** Write the `LEFT JOIN ... WHERE NULL` query to find orders whose customer is missing. [Sketch](#answer-4-5)
+6. **Watermark.** Add a `--since` filter and prove a second run loads zero rows. [Sketch](#answer-4-6)
+7. **Gate.** Refuse to load (and exit non-zero) if any `amount` in the frame is negative. [Sketch](#answer-4-7)
+8. **Stretch.** Add `CREATE INDEX` on `order_date` and compare a date-filtered query before and after. [Sketch](#answer-4-8)
 
 ## 4.15 Errors you will hit
 

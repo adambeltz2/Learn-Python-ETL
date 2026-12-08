@@ -21,7 +21,8 @@ Want it on a phone? Download [`etl-course.zip`](etl-course.zip), unzip it, and o
 | `_build/md/` | The course text, one Markdown file per section. **This is the source of truth.** |
 | `_build/build.py` | Turns the Markdown into `index.html` and `etl-course/course.html`. |
 | `_build/build_all.sh` | Rebuild everything: page, zip, served copies. |
-| `_build/test_page.py` | Integrity tests: copies identical, code blocks match the shipped scripts, zip matches the page. |
+| `_build/test_page.py` | Integrity tests: copies identical, code blocks match the shipped scripts, zip matches the page, every exercise links to its sketch. |
+| `_build/test_transcripts.py` | Runs the scripts in a scratch folder and checks the page still quotes what they print: the checkpoints, the pytest count, the reject-rate errors. |
 | `_build/requirements.txt` | The pinned build dependency (`markdown`). |
 | `.github/workflows/` | CI that rebuilds and fails on drift; `pages.yml` can publish from the build. |
 | `BACKLOG.md` | Ranked follow-ups, what is already shipped, and what was deliberately rejected. |
@@ -57,11 +58,13 @@ overwritten on the next build.
 That script rebuilds the page and refreshes `etl-course.zip`. Then check that
 nothing drifted:
 
-    python -m pytest -q _build/test_page.py
+    python -m pytest -q _build/test_page.py _build/test_transcripts.py
 
-CI runs that test plus the pipeline tests on every push, and fails if a committed
+CI runs those tests plus the pipeline tests on every push, and fails if a committed
 copy no longer matches a fresh build from the Markdown. Code examples in the Markdown must stay byte-identical to the shipped
 scripts in `etl-course/` — the course says "type what you see", so a drift there is a bug.
+The transcript tests cover the other half of that promise: the console output the
+page quotes has to be output the scripts still print.
 
 ## Live site
 

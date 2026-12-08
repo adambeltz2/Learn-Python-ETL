@@ -146,6 +146,17 @@ def test_changelog_covers_the_shipped_version():
     assert f"Version {version} · built " in page(), "the footer stamp is stale"
 
 
+def test_every_exercise_links_to_its_sketch():
+    text = page()
+    linked = set(re.findall(r'href="#answer-(\d+)-(\d+)"', text))
+    sketched = set(re.findall(r'id="answer-(\d+)-(\d+)"', text))
+    assert len(linked) == 30, f"{len(linked)} exercises link to a sketch, expected 30"
+    missing = sorted(linked - sketched)
+    assert not missing, f"exercise links with no sketch behind them: {missing}"
+    orphaned = sorted(sketched - linked)
+    assert not orphaned, f"sketches no exercise points at: {orphaned}"
+
+
 def test_accessibility_basics():
     text = page()
     assert '<a class="skip" href="#top">' in text, "no way past the contents button"
