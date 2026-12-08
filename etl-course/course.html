@@ -2047,8 +2047,8 @@ df[&quot;a&quot;][mask] = 1              # does nothing in pandas 3
 <td>You applied <code>.str</code> to a non-text column, or forgot the column selection</td>
 </tr>
 <tr>
-<td><code>SettingWithCopyWarning</code></td>
-<td>(pandas 2 only) you are chained-assigning; use <code>.loc</code> or <code>.copy()</code></td>
+<td><code>ChainedAssignmentError</code></td>
+<td>pandas 3: a two-step assignment changed nothing; assign with <code>df.loc[mask, "col"] = value</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -3247,8 +3247,15 @@ ls data/raw              # customers.csv  orders.csv
 <p>You asked for <code>validate="many_to_one"</code> and the right-hand table has duplicate keys. Either the lookup is not unique (deduplicate it: <code>drop_duplicates(subset=["customer_id"], keep="last")</code>), or your assumption about the data was wrong. Do not delete the <code>validate=</code> argument to make the error go away; it is telling you a join would have duplicated rows.</p>
 <h4 id="parsererror-error-tokenizing-data-c-error-expected-5-fields-in-line-12-saw-7"><code>ParserError: Error tokenizing data. C error: Expected 5 fields in line 12, saw 7</code></h4>
 <p>A stray comma or an unclosed quote in the CSV — usually one unquoted value containing a comma. Open the file at that line. If you genuinely cannot fix the source, <code>pd.read_csv(path, on_bad_lines="skip")</code> will skip the row, but log how many you skipped or you will silently lose data.</p>
-<h4 id="settingwithcopywarning"><code>SettingWithCopyWarning</code></h4>
-<p>You are assigning into a slice of another DataFrame. Either take a copy first (<code>df = df[mask].copy()</code>) or assign through <code>.loc</code>. It is a warning, not an error, and it is telling you the write may not land where you think.</p>
+<h4 id="chainedassignmenterror-a-value-is-being-set-on-a-copy-of-a-dataframe-or-series"><code>ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series</code></h4>
+<p>You assigned in two steps — <code>df[mask]["amount"] = 0</code>, or <code>df["amount"][mask] = 0</code>. In pandas 3 that never updates <code>df</code>: the first step hands back a copy, the second step writes into the copy, and the copy is thrown away. No exception, no red text — just the old numbers still sitting there.</p>
+<p>If you searched for <code>SettingWithCopyWarning</code>: that warning was removed in pandas 3.0, and this is what replaced it. Advice to "add <code>.copy()</code> to silence it" is about pandas 2 and will not fix anything here.</p>
+<p>Assign in one step, naming the rows and the column together:</p>
+<pre tabindex="0"><code class="language-python">df.loc[mask, &quot;amount&quot;] = 0      # changes df
+df[mask][&quot;amount&quot;] = 0          # changes a temporary copy, then discards it
+</code></pre>
+<p>pandas may print the <code>ChainedAssignmentError</code> warning when it notices, but it is a warning despite the name and it is easy to miss above your own log lines. Treat "I ran the fix and nothing changed" as this bug until you have proved otherwise.</p>
+<p><code>.copy()</code> still has a job — keeping a filtered frame you intend to keep editing (<code>uk = df[df["country"] == "UK"].copy()</code>). It is not a fix for an assignment.</p>
 <h2 id="the-database">The database</h2>
 <h4 id="sqlite3operationalerror-no-such-table-fact_orders"><code>sqlite3.OperationalError: no such table: fact_orders</code></h4>
 <p>The table does not exist yet, so the load never ran against this file — often because <code>--db</code> points somewhere else. Check which file you are opening and whether it has any tables:</p>
@@ -3286,6 +3293,12 @@ python3 query.py
 <h4 id="fixture-tmp_path-not-found"><code>fixture 'tmp_path' not found</code></h4>
 <p>Same cause: pytest is not the thing running the file. Use <code>python -m pytest -q</code>.</p>
 <h2 id="nothing-above-matches">Nothing above matches</h2>
+<p><strong>Compare your file with the shipped one first.</strong> When the output is wrong but nothing crashed, the usual cause is a line typed slightly differently, and the shipped script is the reference answer. It is inside <code>etl-course.zip</code>, linked beside this page. Put your file next to the unzipped folder and compare them:</p>
+<pre tabindex="0"><code class="language-bash">diff -u my_pipeline.py etl-course/pipeline.py     # macOS, Linux, Git Bash
+fc my_pipeline.py etl-course\pipeline.py          # Windows PowerShell or cmd
+</code></pre>
+<p>No output (or <code>FC: no differences encountered</code>) means the two files are identical, so the problem is in your data or your environment, not your typing. One changed line is usually the answer. In VS Code you can skip the terminal: right-click the reference file → <strong>Select for Compare</strong>, right-click yours → <strong>Compare with Selected</strong>.</p>
+<p>If the files really are the same:</p>
 <ul>
 <li>Copy the <strong>last line</strong> of the error, not the whole wall of text, and search for that.</li>
 <li>Comment out half the program and see whether the error survives. Halving repeatedly finds the line in about six tries, however long the file is.</li>
@@ -4124,9 +4137,9 @@ you will not feel the difference — that is the point.</p>
     <code>make_data.py</code>, <code>clean_orders.py</code>, <code>pipeline.py</code>,
     <code>query.py</code>, <code>test_pipeline.py</code>, <code>requirements.txt</code> —
     and they sit beside <code>course.html</code> inside the zip.</p>
-    <p>Stuck, or found a mistake? <a href="https://github.com/adambeltz2/Learn-Python-ETL/issues/new?body=Version%201.2.0%20-%20section%3A%20">Open an issue</a>
+    <p>Stuck, or found a mistake? <a href="https://github.com/adambeltz2/Learn-Python-ETL/issues/new?body=Version%201.2.1%20-%20section%3A%20">Open an issue</a>
     with the section, the command you typed, and the exact message.</p>
-    <p class="build-stamp">Version 1.2.0 · built 2026-12-08 ·
+    <p class="build-stamp">Version 1.2.1 · built 2026-12-08 ·
     <a href="https://github.com/adambeltz2/Learn-Python-ETL/blob/main/CHANGELOG.md">what changed</a></p>
   </footer>
 </main>

@@ -506,4 +506,4 @@ Using `data/raw/orders.csv` and `customers.csv`:
 | `ValueError: Cannot convert non-finite values` | Casting a column containing `NaN` to `int`; use `Int64` or fill first |
 | `MergeError: ... not unique` | `validate=` caught duplicate keys in the lookup table. Good — fix the lookup |
 | `AttributeError: 'str' object has no attribute 'str'` | You applied `.str` to a non-text column, or forgot the column selection |
-| `SettingWithCopyWarning` | (pandas 2 only) you are chained-assigning; use `.loc` or `.copy()` |
+| `ChainedAssignmentError` | pandas 3: a two-step assignment changed nothing; assign with `df.loc[mask, "col"] = value` |

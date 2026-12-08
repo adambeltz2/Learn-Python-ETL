@@ -6,6 +6,23 @@ the build date, so a copy saved months ago can be identified and compared here.
 The course is one page built from `_build/md/`; the number is bumped in
 `_build/build.py` whenever a reader would notice the difference.
 
+## 1.2.1 — 2026-12-08
+
+- **The pandas 3 entry that still described pandas 2.** *When it breaks* told a
+  reader who saw `SettingWithCopyWarning` to add `.copy()` or use `.loc`. That
+  warning was removed in pandas 3.0, and chained assignment now fails silently:
+  `df[mask]["amount"] = 0` leaves the old values in place and raises nothing. The
+  entry is now headed by the message pandas 3 actually prints
+  (`ChainedAssignmentError`), says plainly that the write is discarded, and
+  teaches `df.loc[mask, "amount"] = 0`. The pandas error table in Part 3 points
+  at the same answer.
+- **Compare your file with the shipped one.** Every script already ships in
+  `etl-course.zip`, and nothing told a reader to use them for the commonest
+  beginner problem: output that is wrong with no error to read. The catch-all
+  section of *When it breaks* now opens with a one-line `diff` against the
+  reference script — `fc` on Windows, or VS Code's **Compare with Selected** — and
+  explains what a blank result means versus a one-line difference.
+
 ## 1.2.0 — 2026-12-08
 
 - **A printed table of contents.** Printing hid the header, and the header held

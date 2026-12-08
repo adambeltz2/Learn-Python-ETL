@@ -67,9 +67,22 @@ You asked for `validate="many_to_one"` and the right-hand table has duplicate ke
 
 A stray comma or an unclosed quote in the CSV — usually one unquoted value containing a comma. Open the file at that line. If you genuinely cannot fix the source, `pd.read_csv(path, on_bad_lines="skip")` will skip the row, but log how many you skipped or you will silently lose data.
 
-#### `SettingWithCopyWarning`
+#### `ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series`
 
-You are assigning into a slice of another DataFrame. Either take a copy first (`df = df[mask].copy()`) or assign through `.loc`. It is a warning, not an error, and it is telling you the write may not land where you think.
+You assigned in two steps — `df[mask]["amount"] = 0`, or `df["amount"][mask] = 0`. In pandas 3 that never updates `df`: the first step hands back a copy, the second step writes into the copy, and the copy is thrown away. No exception, no red text — just the old numbers still sitting there.
+
+If you searched for `SettingWithCopyWarning`: that warning was removed in pandas 3.0, and this is what replaced it. Advice to "add `.copy()` to silence it" is about pandas 2 and will not fix anything here.
+
+Assign in one step, naming the rows and the column together:
+
+```python
+df.loc[mask, "amount"] = 0      # changes df
+df[mask]["amount"] = 0          # changes a temporary copy, then discards it
+```
+
+pandas may print the `ChainedAssignmentError` warning when it notices, but it is a warning despite the name and it is easy to miss above your own log lines. Treat "I ran the fix and nothing changed" as this bug until you have proved otherwise.
+
+`.copy()` still has a job — keeping a filtered frame you intend to keep editing (`uk = df[df["country"] == "UK"].copy()`). It is not a fix for an assignment.
 
 ## The database
 
@@ -143,6 +156,17 @@ Run it from inside `etl-course/`, not from your home folder, and make sure pytes
 Same cause: pytest is not the thing running the file. Use `python -m pytest -q`.
 
 ## Nothing above matches
+
+**Compare your file with the shipped one first.** When the output is wrong but nothing crashed, the usual cause is a line typed slightly differently, and the shipped script is the reference answer. It is inside `etl-course.zip`, linked beside this page. Put your file next to the unzipped folder and compare them:
+
+```bash
+diff -u my_pipeline.py etl-course/pipeline.py     # macOS, Linux, Git Bash
+fc my_pipeline.py etl-course\pipeline.py          # Windows PowerShell or cmd
+```
+
+No output (or `FC: no differences encountered`) means the two files are identical, so the problem is in your data or your environment, not your typing. One changed line is usually the answer. In VS Code you can skip the terminal: right-click the reference file → **Select for Compare**, right-click yours → **Compare with Selected**.
+
+If the files really are the same:
 
 - Copy the **last line** of the error, not the whole wall of text, and search for that.
 - Comment out half the program and see whether the error survives. Halving repeatedly finds the line in about six tries, however long the file is.

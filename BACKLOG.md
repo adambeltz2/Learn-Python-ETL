@@ -42,6 +42,17 @@ The first two shipped in 1.1.0; the rest are not started.
 | Two headings share the id `pandas` | "When it breaks" and the Reference both have a `## pandas`, so `#pandas` and the contents entry land in the troubleshooting section and the reference table cannot be linked at all | Open — one of the two headings needs renaming in `_build/md/` |
 | A live-versus-committed smoke check | The stale 1.0.0 mirror and the cached 1.0.4 were both invisible locally |
 
+## Raised by the 1.2.1 fixes
+
+| Item | Why | Status |
+| --- | --- | --- |
+| Troubleshooting matched the pandas the course recommends | The `SettingWithCopyWarning` entry taught the pandas 2 fix, but pandas 3.1.2 (what the course installs) has no such warning and discards the write silently — the exact "looks fine, loads rubbish" failure the course is about | **Shipped** — 1.2.1; the entry is headed by `ChainedAssignmentError`, teaches `.loc`, and the Part 3 error table points the same way |
+| Tell readers to diff against the shipped script | The zip already contains the reference answer, and the commonest stuck case is wrong output with no error to read | **Shipped** — 1.2.1; the catch-all section opens with `diff` / `fc` / VS Code compare |
+| `fix.md` hands Windows readers bash commands | Windows Terminal opens PowerShell, where `head -5` in the reject-rate entry and `source .venv/bin/activate` in the setup section do not exist | Open |
+| Exercise 4.1's parquet prerequisite is not in `fix.md` | It reads `data/out/orders_clean.parquet`, which only exists after Part 3 or `pipeline.py`; skipping ahead gives a `FileNotFoundError` the index does not cover | Open |
+| Runtime requirements allow a new major | `etl-course/requirements.txt` says `pandas>=3.0`, so an install after pandas 4 ships gets behaviour the page was never checked against; the build pins `markdown`, nothing pins pandas | Open |
+| The scripts still call `.copy()` after filtering | 3.16 says it is no longer needed, while `clean_orders.py` and `pipeline.py` still do it. Harmless, but it contradicts the text a reader just read | Open |
+
 ## Deliberately rejected
 
 - **Analytics.** It would cost the one property that makes this page good: zero external requests.
