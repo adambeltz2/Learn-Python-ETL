@@ -44,9 +44,11 @@ jobs:
           test -n "$COURSE_BUILD_DATE"   # fail loudly rather than silently using today's date
           echo "pinning the build to $COURSE_BUILD_DATE"
           bash ./_build/build_all.sh
-          # the zip is built from the same sources and stamped with the same
-          # date, so a fresh one is byte-identical
-          git diff --exit-code -- index.html etl-course/course.html etl-course.zip
+          # Only the page is diffed. The zip's compressed bytes depend on the
+          # zlib the interpreter was built with (3.14 on Windows ships zlib-ng),
+          # so it is checked by the tests instead: the course.html inside it has
+          # to equal the committed one, and the licence has to be in it.
+          git diff --exit-code -- index.html etl-course/course.html
 
       - name: Page integrity and transcript tests
         run: python -m pytest -q _build/test_page.py _build/test_transcripts.py

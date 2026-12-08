@@ -15,12 +15,13 @@ The course is one page built from `_build/md/`; the number is bumped in
   that print page numbers at all (Chrome and Edge 131+); numbers *beside* each
   contents entry need a print feature no browser has implemented yet, which is
   noted in `BACKLOG.md`.
-- **The licence travels in the zip.** `etl-course/LICENSE` is written into
-  `etl-course.zip` from the root `LICENSE` on every build, so the copy a reader
+- **The licence travels in the zip.**   `etl-course/LICENSE` is written into `etl-course.zip` from the root `LICENSE` on every build, so the copy a reader
   saves carries the notice MIT asks for. The archive is now built by
   `_build/make_zip.py`, because Windows has no `zip` command; it stamps every
-  entry with the build date, so rebuilding the same course gives a
-  byte-identical zip and CI diffs the download as well as the page.
+  entry with the build date rather than the build machine's clock, so a rebuild
+  on another day does not change the download. Its compressed bytes still vary
+  with the interpreter's zlib (3.14 on Windows ships zlib-ng), so CI diffs the
+  page and the tests check the archive's contents.
 - **Checked on Python 3.14 and Windows.** CI runs the rebuild, the drift check
   and every test on Python 3.12 and 3.14, on Ubuntu and on Windows. Two things
   had to change for that to be true rather than merely configured:

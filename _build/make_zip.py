@@ -8,7 +8,9 @@ library. Two consequences worth knowing:
   MIT requires the notice to travel with the copies people keep, and the zip is
   the copy people keep.
 * Every entry is stamped with the build date instead of the file's own mtime, so
-  rebuilding the same content produces the same bytes and CI can diff the zip.
+  a rebuild does not change the archive just because it happened on another day.
+  The compressed bytes still depend on the interpreter's zlib, so CI diffs the
+  page and lets the tests check the zip's contents.
 
 Run it through `_build/build_all.sh`, which rebuilds the page first.
 """
