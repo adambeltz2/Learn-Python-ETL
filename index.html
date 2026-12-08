@@ -3998,10 +3998,12 @@ SQLite has no pandas types: it takes text, numbers and nulls.</p>
 python pipeline.py --run-date 2026-01-06
 python -c &quot;import sqlite3; print(sqlite3.connect('data/warehouse.db').execute('select count(*) from fact_orders').fetchone()[0])&quot;
 </code></pre>
-<p><code>15</code> both times. A plain <code>INSERT</code> would print <code>30</code> on the second run — the
-<code>PRIMARY KEY</code> plus <code>ON CONFLICT(order_id) DO UPDATE</code> is what makes the rerun safe.</p>
+<p><code>15</code> both times. A plain <code>INSERT</code> would fail on the second run with <code>UNIQUE
+constraint failed</code>, because <code>order_id</code> is the primary key;
+<code>ON CONFLICT(order_id) DO UPDATE</code> is what turns that failure into an update, and
+that is what makes the rerun safe.</p>
 <h3 id="answer-4-3">Exercise 4.3 · Correction</h3>
-<p>Change 1003's amount in <code>data/raw/orders.csv</code>, run
+<p>Change 1003's amount to <code>999.00</code> in <code>data/raw/orders.csv</code>, run
 <code>python pipeline.py --run-date 2026-01-06</code> again, then ask the warehouse:</p>
 <pre tabindex="0"><code class="language-python">import sqlite3
 

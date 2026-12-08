@@ -462,12 +462,14 @@ python pipeline.py --run-date 2026-01-06
 python -c "import sqlite3; print(sqlite3.connect('data/warehouse.db').execute('select count(*) from fact_orders').fetchone()[0])"
 ```
 
-`15` both times. A plain `INSERT` would print `30` on the second run — the
-`PRIMARY KEY` plus `ON CONFLICT(order_id) DO UPDATE` is what makes the rerun safe.
+`15` both times. A plain `INSERT` would fail on the second run with `UNIQUE
+constraint failed`, because `order_id` is the primary key;
+`ON CONFLICT(order_id) DO UPDATE` is what turns that failure into an update, and
+that is what makes the rerun safe.
 
 ### Exercise 4.3 · Correction {: #answer-4-3 }
 
-Change 1003's amount in `data/raw/orders.csv`, run
+Change 1003's amount to `999.00` in `data/raw/orders.csv`, run
 `python pipeline.py --run-date 2026-01-06` again, then ask the warehouse:
 
 ```python
