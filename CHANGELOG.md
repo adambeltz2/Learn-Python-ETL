@@ -6,6 +6,17 @@ the build date, so a copy saved months ago can be identified and compared here.
 The course is one page built from `_build/md/`; the number is bumped in
 `_build/build.py` whenever a reader would notice the difference.
 
+## 1.2.2 — 2026-12-08
+
+- **Troubleshooting that works in the terminal Windows gives you.** Windows
+  Terminal opens PowerShell, where `head -5` in the reject-rate entry and `wc -l`
+  in the empty-export entry are not commands. Both now show the PowerShell form
+  (`Get-Content … -TotalCount 5`, `(Get-Content …).Count`) beside the bash one, and
+  a tip at the top of the page says that `python3` is `python` on Windows, which
+  covers every other command in the page. The setup section was already right:
+  `01_start.md` step 4 shows `.venv\Scripts\activate` and the execution-policy
+  line that PowerShell needs.
+
 ## 1.2.1 — 2026-12-08
 
 - **The pandas 3 entry that still described pandas 2.** *When it breaks* told a

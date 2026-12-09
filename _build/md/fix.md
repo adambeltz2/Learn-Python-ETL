@@ -2,6 +2,9 @@
 
 *Start here*, step 7 covers setup: Python not on your PATH, the venv not active, the editor saving `hello.txt`. This page is everything after that — the errors you meet once real data is involved. Find your message, do the fix, run the command again.
 
+> [!TIP]
+> Commands here are written for macOS, Linux or Git Bash. In Windows PowerShell the Python command is `python`, not `python3` (*Start here*, step 1), and `head` and `wc` do not exist there — where that matters, the PowerShell line sits under the bash one.
+
 ## How to read an error, in ten seconds
 
 A Python traceback looks scary and is mostly a map. Read it bottom-up:
@@ -118,7 +121,8 @@ python3 query.py
 You only see this after tightening the gate with `--max-reject-rate`; the default is 25%, and 21% of rows rejected gets through it. The guard did its job. Look at what it rejected before changing the limit:
 
 ```bash
-head -5 data/out/rejects_2026-01-06.csv
+head -5 data/out/rejects_2026-01-06.csv                  # macOS, Linux, Git Bash
+Get-Content data/out/rejects_2026-01-06.csv -TotalCount 5 # Windows PowerShell
 ```
 
 The `reject_reason` column names the rule that fired (`amount_not_numeric`, `date_not_parseable`, `unknown_customer`, …). Fix the data or fix the rule. Raising `--max-reject-rate` to get past this is how a pipeline silently loads rubbish — and it is the exact mistake this course is trying to teach you not to make.
@@ -129,7 +133,7 @@ The rows went somewhere else — a different `--db` path, usually. The check com
 
 #### `no input rows at all - is the export broken?`
 
-The file exists but parsed to zero rows: an empty file, a header-only file, or a `--input` folder with the wrong name. `wc -l data/raw/orders.csv` should say 21 lines (header plus 20).
+The file exists but parsed to zero rows: an empty file, a header-only file, or a `--input` folder with the wrong name. `wc -l data/raw/orders.csv` should say 21 lines, header plus 20 — in PowerShell that is `(Get-Content data/raw/orders.csv).Count`.
 
 #### `ModuleNotFoundError: No module named 'pyarrow'`
 
