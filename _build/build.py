@@ -15,7 +15,7 @@ ROOT = HERE.parent / "index.html"
 # The footer stamp on every copy of the page. Bump VERSION by hand when the
 # course changes in a way worth telling a reader about; the date is the day
 # the page was built, so a rebuilt page shows when it was rebuilt.
-VERSION = "1.2.2"
+VERSION = "1.2.3"
 # The stamp is the day the page is built, but it can be pinned with
 # COURSE_BUILD_DATE so a rebuild is byte-identical (CI pins it to the date
 # already baked into the page before diffing).

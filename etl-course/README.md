@@ -8,7 +8,7 @@ menu work offline.
 
 ## Setup
 
-    python3 -m venv .venv
+    python3 -m venv .venv              # Windows: python -m venv .venv
     source .venv/bin/activate          # Windows: .venv\Scripts\activate
     pip install -r requirements.txt
 

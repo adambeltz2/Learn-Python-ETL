@@ -2,7 +2,7 @@
 
 Every concept here gets introduced because you will use it to move data. If a feature of Python is not useful for that, this part leaves it out.
 
-Work in a file called `part1.py` in your project folder. Add to it as you go, and re-run it with `python3 part1.py` after each section.
+Work in a file called `part1.py` in your project folder. Add to it as you go, and re-run it after each section with `python part1.py`. That spelling works on Windows too, as long as the venv from *Start here* step 4 is active — and it should be, for every command in this course.
 
 ## 1.1 A program is a list of instructions
 

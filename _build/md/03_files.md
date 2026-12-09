@@ -4,7 +4,7 @@ Real data does not arrive as variables you typed. It arrives as files: CSV expor
 
 ## 2.1 Where your program thinks it is
 
-When you run `python3 part2.py`, relative paths like `"data/raw/orders.csv"` are resolved from the folder you ran the command in — not from where the file lives. That is the number one reason "it works in my terminal but not in the scheduler".
+When you run `python part2.py`, relative paths like `"data/raw/orders.csv"` are resolved from the folder you ran the command in — not from where the file lives. That is the number one reason "it works in my terminal but not in the scheduler".
 
 ```python
 from pathlib import Path

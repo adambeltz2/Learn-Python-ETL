@@ -6,6 +6,18 @@ the build date, so a copy saved months ago can be identified and compared here.
 The course is one page built from `_build/md/`; the number is bumped in
 `_build/build.py` whenever a reader would notice the difference.
 
+## 1.2.3 — 2026-12-09
+
+- **`python`, everywhere a command appears.** 1.2.2 put a tip on the
+  troubleshooting page, but the schedule and Parts 1 and 2 still spelled the
+  command `python3`, which Windows does not have. The three checkpoints in *Your
+  six weeks* and the run commands for `part1.py` and `part2.py` now say `python`,
+  which is the same program on Windows, macOS and Linux once the venv is active
+  (the schedule now says so, and gives the reason). Nothing breaks for a Linux
+  reader: an active venv answers to `python` as well as `python3`. The setup line
+  in both READMEs keeps `python3 -m venv` for macOS and Linux and shows
+  `python -m venv .venv` beside it for Windows.
+
 ## 1.2.2 — 2026-12-08
 
 - **Troubleshooting that works in the terminal Windows gives you.** Windows

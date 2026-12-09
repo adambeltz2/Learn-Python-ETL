@@ -204,7 +204,7 @@ footer .build-stamp{margin-top:.9rem;font-size:.78rem;letter-spacing:.02em;font-
     <p class="eyebrow">Single-file edition</p>
     <h1>Python for ETL</h1>
     <p>a hands-on course for complete beginners</p>
-    <p class="byline">As of 2026-12-08 · single file, no network needed</p>
+    <p class="byline">As of 2026-12-09 · single file, no network needed</p>
     <p class="zip-line"><a href="https://adambeltz2.github.io/Learn-Python-ETL/etl-course.zip">Download the whole course as one zip</a> — this page, the scripts and the tests, to keep or read on a phone.</p>
   </div>
 
@@ -531,7 +531,7 @@ print(f&quot;Order {order_id}: {amount:.2f} {currency}&quot;)
 <tr>
 <td>0</td>
 <td><em>Start here</em>, steps 0–2b</td>
-<td><code>python3 hello.py</code> prints <code>Order 1001: 25.00 GBP</code></td>
+<td><code>hello.py</code> runs and prints <code>Order 1001: 25.00 GBP</code></td>
 <td>~1</td>
 </tr>
 <tr>
@@ -583,21 +583,23 @@ print(f&quot;Order {order_id}: {amount:.2f} {currency}&quot;)
 <blockquote class="callout callout-tip"><p><strong class="callout-label">Tip</strong> Never end a session in the middle of a broken program. Fix it, or revert to the last version that ran, before you stop. Coming back to a red error you no longer remember is the fastest way to skip a week.</p>
 </blockquote>
 <h2 id="the-three-checkpoints-that-matter">The three checkpoints that matter</h2>
-<p>These are the moments where the course either worked or it did not. Run each one from inside <code>etl-course/</code>, and compare the <em>numbers</em>, not the exact timestamp.</p>
+<p>These are the moments where the course either worked or it did not. Run each one from inside <code>etl-course/</code> with the venv active (your prompt starts with <code>(.venv)</code>), and compare the <em>numbers</em>, not the exact timestamp.</p>
+<blockquote class="callout callout-tip"><p><strong class="callout-label">Tip</strong> The commands use <code>python</code>, not <code>python3</code>. Inside an active venv that is the same program on Windows, macOS and Linux — and on Windows it is the only spelling that exists.</p>
+</blockquote>
 <p><strong>End of week 2</strong> — you can make the practice data:</p>
-<pre tabindex="0"><code class="language-bash">python3 make_data.py
+<pre tabindex="0"><code class="language-bash">python make_data.py
 </code></pre>
 <pre tabindex="0"><code class="language-text">wrote data/raw/orders.csv (20 rows)
 </code></pre>
 <p><strong>End of week 5</strong> — the pipeline loads, and the log line is honest about what it rejected:</p>
-<pre tabindex="0"><code class="language-bash">python3 pipeline.py --run-date 2026-01-06
+<pre tabindex="0"><code class="language-bash">python pipeline.py --run-date 2026-01-06
 </code></pre>
 <pre tabindex="0"><code class="language-text">... INFO    transformed: 15 clean, 4 rejected (21% rejected)
 ... INFO    loaded 15 rows; summary:
 </code></pre>
 <p>Run it a second time. It must still say <code>loaded 15 rows</code>. If it says 30, the upsert is not working and that is the single most important bug in this whole course.</p>
 <p><strong>End of week 5, part two</strong> — the warehouse reads back:</p>
-<pre tabindex="0"><code class="language-bash">python3 query.py
+<pre tabindex="0"><code class="language-bash">python query.py
 </code></pre>
 <pre tabindex="0"><code class="language-text">data/warehouse.db: 15 rows, last loaded 2026-11-29T20:59:36+00:00
 </code></pre>
@@ -616,7 +618,7 @@ print(f&quot;Order {order_id}: {amount:.2f} {currency}&quot;)
 <section class="tab" id="tab-basics">
 <h1 id="part-1-python-basics-through-an-etl-lens">Part 1 · Python basics, through an ETL lens</h1>
 <p>Every concept here gets introduced because you will use it to move data. If a feature of Python is not useful for that, this part leaves it out.</p>
-<p>Work in a file called <code>part1.py</code> in your project folder. Add to it as you go, and re-run it with <code>python3 part1.py</code> after each section.</p>
+<p>Work in a file called <code>part1.py</code> in your project folder. Add to it as you go, and re-run it after each section with <code>python part1.py</code>. That spelling works on Windows too, as long as the venv from <em>Start here</em> step 4 is active — and it should be, for every command in this course.</p>
 <h2 id="11-a-program-is-a-list-of-instructions">1.1 A program is a list of instructions</h2>
 <p>Python runs your file top to bottom, one line at a time, and ignores blank lines. <code>print()</code> shows something on screen. That is the entire mental model you need to start.</p>
 <pre tabindex="0"><code class="language-python">print(&quot;starting&quot;)
@@ -1197,7 +1199,7 @@ exercise links to its own in the Reference.</p>
 <h1 id="part-2-files-formats-and-failing-gracefully">Part 2 · Files, formats, and failing gracefully</h1>
 <p>Real data does not arrive as variables you typed. It arrives as files: CSV exports, JSON from an API, spreadsheets someone emailed. This part is about getting those files into Python, getting results back out, and making sure a broken file produces a clear complaint instead of a silently wrong number.</p>
 <h2 id="21-where-your-program-thinks-it-is">2.1 Where your program thinks it is</h2>
-<p>When you run <code>python3 part2.py</code>, relative paths like <code>"data/raw/orders.csv"</code> are resolved from the folder you ran the command in — not from where the file lives. That is the number one reason "it works in my terminal but not in the scheduler".</p>
+<p>When you run <code>python part2.py</code>, relative paths like <code>"data/raw/orders.csv"</code> are resolved from the folder you ran the command in — not from where the file lives. That is the number one reason "it works in my terminal but not in the scheduler".</p>
 <pre tabindex="0"><code class="language-python">from pathlib import Path
 
 print(Path.cwd())        # the folder Python is running in
@@ -4140,9 +4142,9 @@ you will not feel the difference — that is the point.</p>
     <code>make_data.py</code>, <code>clean_orders.py</code>, <code>pipeline.py</code>,
     <code>query.py</code>, <code>test_pipeline.py</code>, <code>requirements.txt</code> —
     and they sit beside <code>course.html</code> inside the zip.</p>
-    <p>Stuck, or found a mistake? <a href="https://github.com/adambeltz2/Learn-Python-ETL/issues/new?body=Version%201.2.2%20-%20section%3A%20">Open an issue</a>
+    <p>Stuck, or found a mistake? <a href="https://github.com/adambeltz2/Learn-Python-ETL/issues/new?body=Version%201.2.3%20-%20section%3A%20">Open an issue</a>
     with the section, the command you typed, and the exact message.</p>
-    <p class="build-stamp">Version 1.2.2 · built 2026-12-08 ·
+    <p class="build-stamp">Version 1.2.3 · built 2026-12-09 ·
     <a href="https://github.com/adambeltz2/Learn-Python-ETL/blob/main/CHANGELOG.md">what changed</a></p>
   </footer>
 </main>

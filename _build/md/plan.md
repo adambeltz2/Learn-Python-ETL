@@ -6,7 +6,7 @@ Five sessions of about 90 minutes is the shape that works for most people. Forty
 
 | Week | You work through | You are done when | Hours |
 | --- | --- | --- | --- |
-| 0 | *Start here*, steps 0–2b | `python3 hello.py` prints `Order 1001: 25.00 GBP` | ~1 |
+| 0 | *Start here*, steps 0–2b | `hello.py` runs and prints `Order 1001: 25.00 GBP` | ~1 |
 | 1 | Part 1 · Basics, through lists | You can loop over a list and print every value, without looking anything up | 6–8 |
 | 2 | Part 1 · dicts and functions, then Part 2 · Files | You can read a CSV of rows and skip a bad one with a logged reason | 8–10 |
 | 3 | Part 3 · pandas, first half | `orders.csv` opens in pandas and you can count the rows with a missing amount | 8–10 |
@@ -27,12 +27,15 @@ Five sessions of about 90 minutes is the shape that works for most people. Forty
 
 ## The three checkpoints that matter
 
-These are the moments where the course either worked or it did not. Run each one from inside `etl-course/`, and compare the *numbers*, not the exact timestamp.
+These are the moments where the course either worked or it did not. Run each one from inside `etl-course/` with the venv active (your prompt starts with `(.venv)`), and compare the *numbers*, not the exact timestamp.
+
+> [!TIP]
+> The commands use `python`, not `python3`. Inside an active venv that is the same program on Windows, macOS and Linux — and on Windows it is the only spelling that exists.
 
 **End of week 2** — you can make the practice data:
 
 ```bash
-python3 make_data.py
+python make_data.py
 ```
 
 ```text
@@ -42,7 +45,7 @@ wrote data/raw/orders.csv (20 rows)
 **End of week 5** — the pipeline loads, and the log line is honest about what it rejected:
 
 ```bash
-python3 pipeline.py --run-date 2026-01-06
+python pipeline.py --run-date 2026-01-06
 ```
 
 ```text
@@ -55,7 +58,7 @@ Run it a second time. It must still say `loaded 15 rows`. If it says 30, the ups
 **End of week 5, part two** — the warehouse reads back:
 
 ```bash
-python3 query.py
+python query.py
 ```
 
 ```text
